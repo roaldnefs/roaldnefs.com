@@ -5,7 +5,7 @@
 By Roald Nefs, November 12, 2026. Source: https://roaldnefs.com/posts/2026/11/your-coding-agent-runs-as-you/
 
 ## Introduction
-This post is the written version of the talk I gave at aiGrunn in Groningen on 13 November 2026. I build with coding agents every day, and my other job is breaking into things. This is where those two meet.
+This post is the written version of the talk I gave at aiGrunn in Groningen on 13 November 2026. If you would rather watch than read, the [recording is on YouTube](https://www.youtube.com/watch?v=zl8k_aF1VR0). I build with coding agents every day, and my other job is breaking into things. This is where those two meet.
 
 In a few years we went from pasting code snippets out of a chat, to autocomplete in the editor, to agents that run commands on our own laptops. The next steps are already here: agents that run on a machine that is not yours, triggered by an issue or an alert, and agents that work with other agents. Robert Brennan of OpenHands used this framing in his talk ["Sandboxes Aren't Optional"](https://www.youtube.com/watch?v=iH_wV8BbS24) at the AI Engineer World's Fair 2026, and I agree with his conclusion. Where the agent runs, and what it can reach there, is becoming the security question.
 
