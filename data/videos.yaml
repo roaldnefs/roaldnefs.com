@@ -1,6 +1,11 @@
 # Public talk recordings on YouTube, newest first. `id` is the YouTube video ID,
 # `description` a one-sentence summary, `date` the day the recording was published, and the thumbnail lives in
 # static/images/videos/<id>.jpg.
+- id: zl8k_aF1VR0
+  title: "--dangerously-skip-permissions"
+  description: "Why a coding agent on your laptop has every key you have, and a side-by-side comparison of sandboxing it locally, in Docker, a VM, a CI/CD runner or Kubernetes."
+  channel: pyGrunn and aiGrunn
+  date: 2026-12-03
 - id: HH47sE9umsA
   title: "Auto's hacken voor beginners: van keyless entry tot CAN-bus exploits"
   description: "A Dutch-language session on car hacking with cheap hardware: rolljam and relay attacks on keyless entry, and spoofing CAN frames on an instrument cluster."

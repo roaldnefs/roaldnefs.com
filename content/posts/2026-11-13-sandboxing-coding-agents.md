@@ -17,7 +17,7 @@ faq:
     answer: "The problem is the same in the Code tab of the Claude Desktop app, and so is the advice. Local sessions there run Claude Code on your machine with direct access to your files, and its Bypass permissions mode is the equivalent of `--dangerously-skip-permissions`, which the documentation says to use only in sandboxed containers or VMs. Cowork is different: it runs Claude's code in an isolated, temporary environment on Anthropic's servers, but Claude can still read the folders you connect, and computer use has no sandbox between Claude and your screen."
 ---
 ## Introduction
-This post is the written version of the talk I gave at aiGrunn in Groningen on 13 November 2026. I build with coding agents every day, and my other job is breaking into things. This is where those two meet.
+This post is the written version of the talk I gave at aiGrunn in Groningen on 13 November 2026. If you would rather watch than read, the [recording is on YouTube](https://www.youtube.com/watch?v=zl8k_aF1VR0). I build with coding agents every day, and my other job is breaking into things. This is where those two meet.
 
 In a few years we went from pasting code snippets out of a chat, to autocomplete in the editor, to agents that run commands on our own laptops. The next steps are already here: agents that run on a machine that is not yours, triggered by an issue or an alert, and agents that work with other agents. Robert Brennan of OpenHands used this framing in his talk ["Sandboxes Aren't Optional"](https://www.youtube.com/watch?v=iH_wV8BbS24) at the AI Engineer World's Fair 2026, and I agree with his conclusion. Where the agent runs, and what it can reach there, is becoming the security question.
 
