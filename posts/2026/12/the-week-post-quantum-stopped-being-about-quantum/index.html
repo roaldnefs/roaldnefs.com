@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <meta charset="utf-8">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  
+  var analyticsConsent = "denied";
+  try {
+    if (localStorage.getItem("consent") === "granted") analyticsConsent = "granted";
+  } catch (e) {}
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: analyticsConsent
+  });
+  gtag("js", new Date());
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WXSC6L3R"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#04090f">
+
+<title>The Week Post-Quantum Stopped Being About Quantum — Roald Nefs</title>
+<meta name="description" content="AI models found weaknesses in cryptography we use today, and the NSA wants a faster move to post-quantum. What happened and what to do now.">
+
+<meta name="author" content="Roald Nefs">
+
+<meta property="og:site_name" content="Roald Nefs">
+<meta property="og:title" content="The Week Post-Quantum Stopped Being About Quantum">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://roaldnefs.com/posts/2026/12/the-week-post-quantum-stopped-being-about-quantum/">
+<meta property="og:description" content="AI models found weaknesses in cryptography we use today, and the NSA wants a faster move to post-quantum. What happened and what to do now.">
+<meta property="og:image" content="https://roaldnefs.com/covers/the-week-post-quantum-stopped-being-about-quantum.png">
+<meta property="article:published_time" content="2026-12-08T20:00:00&#43;01:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Week Post-Quantum Stopped Being About Quantum">
+<meta name="twitter:description" content="AI models found weaknesses in cryptography we use today, and the NSA wants a faster move to post-quantum. What happened and what to do now.">
+<meta name="twitter:image" content="https://roaldnefs.com/covers/the-week-post-quantum-stopped-being-about-quantum.png">
+
+<link rel="canonical" href="https://roaldnefs.com/posts/2026/12/the-week-post-quantum-stopped-being-about-quantum/">
+<link rel="alternate" hreflang="en" href="https://roaldnefs.com/posts/2026/12/the-week-post-quantum-stopped-being-about-quantum/">
+<link rel="alternate" hreflang="x-default" href="https://roaldnefs.com/posts/2026/12/the-week-post-quantum-stopped-being-about-quantum/">
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Roald Nefs","url":"https://roaldnefs.com/about/"},"dateModified":"2026-12-08T20:00:00+01:00","datePublished":"2026-12-08T20:00:00+01:00","description":"AI models found weaknesses in cryptography we use today, and the NSA wants a faster move to post-quantum. What happened and what to do now.","headline":"The Week Post-Quantum Stopped Being About Quantum","image":"https://roaldnefs.com/covers/the-week-post-quantum-stopped-being-about-quantum.png","inLanguage":"en","mainEntityOfPage":"https://roaldnefs.com/posts/2026/12/the-week-post-quantum-stopped-being-about-quantum/","url":"https://roaldnefs.com/posts/2026/12/the-week-post-quantum-stopped-being-about-quantum/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://roaldnefs.com/posts/","name":"Blog","position":1},{"@type":"ListItem","item":"https://roaldnefs.com/categories/information-security/","name":"Information Security","position":2},{"@type":"ListItem","item":"https://roaldnefs.com/posts/2026/12/the-week-post-quantum-stopped-being-about-quantum/","name":"The Week Post-Quantum Stopped Being About Quantum","position":3}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"WireGuard may be affected. Its handshake uses Curve25519 and nothing else, and the algorithms are fixed in the protocol, so peers cannot switch to another one. Curve25519 is one of the 256-bit curves the NSA advisory asks teams to flag, although it is not confirmed that it is weakened. WireGuard has an optional 256-bit pre-shared key for this situation. Generate one with wg genpsk and set it as PresharedKey in the [Peer] section on both sides. Use a separate key for every pair of peers, and send it over a channel that does not depend on the same curves. A key you add today does not protect traffic that was recorded before."},"name":"What about WireGuard?"}]}</script>
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
+
+
+  <link rel="alternate" type="text/markdown" href="https://roaldnefs.com/posts/2026/12/the-week-post-quantum-stopped-being-about-quantum/index.md" title="Roald Nefs">
+
+
+<link rel="preload" href="/fonts/urbanist-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+
+  
+  <link rel="stylesheet" href="/css/main.min.1d58263062aba209fb80b0033ec57d4e4e1d71dde7bef51aab69cae5ee3bc29a.css" integrity="sha256-HVgmMGKrogn7gLADPsV9Tk4dcd3nvvUaq2nK5e47wpo=">
+
+
+
+  
+  <script src="/js/main.min.523bd8ec03609585bebb76be684c52cbad46201504206251443d81e8d9a9ab32.js" integrity="sha256-UjvY7ANglYW&#43;u3a&#43;aExSy61GIBUEIGJRRD2B6NmpqzI=" defer></script>
+
+
+</head>
+<body class="has-aside">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="backdrop" aria-hidden="true"></div>
+  <header class="site-header">
+  <div class="site-header-bg" aria-hidden="true"></div>
+  <div class="container site-header-inner">
+    <a class="wordmark" href="/">Roald Nefs</a>
+    <nav class="site-nav" aria-label="Primary">
+      
+        
+      
+        
+          
+          <a href="/posts/" class="nav-link" aria-current="page">Blog</a>
+        
+      
+        
+          
+          <a href="/videos/" class="nav-link">Videos</a>
+        
+      
+        
+          
+          <a href="/training/" class="nav-link">Training</a>
+        
+      
+        
+          
+          <a href="/tools/" class="nav-link">Tools</a>
+        
+      
+        
+          
+          <a href="/about/" class="nav-link">About</a>
+        
+      
+        
+      
+        
+      
+        
+      
+    </nav>
+    <div class="site-header-actions">
+      <a class="btn header-cta" href="/training/#book-a-session">Book a workshop</a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="menu" id="menu">
+    <nav class="menu-links" aria-label="Menu">
+      
+        
+          
+          <a href="/">Home<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+        
+      
+        
+          
+          <a href="/posts/">Blog<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+        
+      
+        
+          
+          <a href="/videos/">Videos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+        
+      
+        
+          
+          <a href="/training/">Training<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+        
+      
+        
+          
+          <a href="/tools/">Tools<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+        
+      
+        
+          
+          <a href="/about/">About<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+        
+      
+        
+      
+        
+      
+        
+      
+    </nav>
+    <div class="menu-follow">
+      <span>Follow</span>
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+          <a href="https://github.com/roaldnefs" rel="me noopener" target="_blank" aria-label="GitHub"><svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2c-3.33.73-4.03-1.6-4.03-1.6-.55-1.38-1.33-1.75-1.33-1.75-1.08-.74.08-.73.08-.73 1.2.08 1.83 1.23 1.83 1.23 1.08 1.83 2.8 1.3 3.5 1 .1-.78.42-1.3.77-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.3.47-2.38 1.23-3.22-.12-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.4 11.4 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.92 1.23 3.22 0 4.6-2.8 5.63-5.47 5.92.42.36.82 1.1.82 2.22v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .3"/></svg></a>
+        
+      
+        
+          <a href="https://www.linkedin.com/in/roaldnefs/" rel="me noopener" target="_blank" aria-label="LinkedIn"><svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.8 0 0 .77 0 1.72v20.56C0 23.23.8 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg></a>
+        
+      
+        
+          <a href="https://infosec.exchange/@roald" rel="me noopener" target="_blank" aria-label="Mastodon"><svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.27 5.32c-.36-2.67-2.7-4.78-5.5-5.19C17.3.06 15.48 0 12.14 0h-.03c-3.34 0-4.05.06-4.52.13-2.72.4-5.18 2.3-5.77 5-.28 1.33-.31 2.8-.26 4.15.07 1.95.08 3.89.26 5.83.12 1.28.33 2.56.6 3.82.5 2.33 2.83 4.27 5.11 5.06 2.45.85 5.08.99 7.61.4.28-.06.55-.14.82-.23.6-.2 1.3-.42 1.81-.8a.06.06 0 0 0 .03-.05v-1.76a.05.05 0 0 0-.07-.05c-1.57.37-3.18.56-4.8.56-2.78 0-3.53-1.32-3.74-1.87a5.76 5.76 0 0 1-.33-1.5.05.05 0 0 1 .06-.05c1.55.37 3.13.56 4.72.56.38 0 .76 0 1.14-.01 1.6-.04 3.28-.13 4.85-.43.04 0 .08-.01.11-.02 2.48-.48 4.84-1.97 5.08-5.74.01-.15.04-1.56.04-1.71.01-.53.18-3.74-.03-5.7zm-3.9 9.46h-2.42V8.9c0-1.24-.52-1.87-1.56-1.87-1.15 0-1.72.74-1.72 2.22v3.2h-2.4v-3.2c0-1.47-.58-2.22-1.73-2.22-1.04 0-1.56.63-1.56 1.87v5.88H5.56V8.72c0-1.23.31-2.22.94-2.94.65-.72 1.5-1.1 2.56-1.1 1.22 0 2.15.47 2.77 1.4l.6 1.01.6-1.01c.63-.93 1.55-1.4 2.77-1.4 1.05 0 1.9.38 2.56 1.1.63.72.94 1.71.94 2.94v6.06z"/></svg></a>
+        
+      
+    </div>
+  </div>
+</header>
+
+  <main id="main">
+    
+
+
+<article>
+  
+    <header class="post-hero">
+      <img class="post-hero-art" src="/covers/the-week-post-quantum-stopped-being-about-quantum.svg" alt="" width="1600" height="900" fetchpriority="high">
+      <div class="container post-hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/posts/">Blog</a>
+          
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            <a href="/categories/information-security/">Information Security</a>
+          
+        </nav>
+        <h1 class="post-title reveal">The Week Post-Quantum Stopped Being About Quantum</h1>
+        <dl class="post-meta">
+          <div>
+            <dt>Author</dt>
+            <dd>Roald Nefs</dd>
+          </div>
+          <div>
+            <dt>Published</dt>
+            <dd><time datetime="2026-12-08">Dec 8, 2026</time></dd>
+          </div>
+          <div>
+            <dt>Reading time</dt>
+            <dd>15 min</dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+  
+
+  <div class="container post-layout">
+    <div class="post-main">
+      
+        <details class="toc-box">
+          <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>On this page</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <nav id="TableOfContents">
+  <ul>
+    <li><a href="#introduction">Introduction</a></li>
+    <li><a href="#what-happened">What happened</a>
+      <ul>
+        <li><a href="#july-some-background">July: some background</a></li>
+        <li><a href="#30-november-the-lattice-papers">30 November: the lattice papers</a></li>
+        <li><a href="#2-december-the-warning">2 December: the warning</a></li>
+        <li><a href="#3-december-nist-and-the-browsers">3 December: NIST and the browsers</a></li>
+        <li><a href="#5-december-the-joint-statement">5 December: the joint statement</a></li>
+      </ul>
+    </li>
+    <li><a href="#what-post-quantum-cryptography-is">What post-quantum cryptography is</a>
+      <ul>
+        <li><a href="#harvest-now-decrypt-later">Harvest now, decrypt later</a></li>
+        <li><a href="#the-standards">The standards</a></li>
+      </ul>
+    </li>
+    <li><a href="#what-the-nsa-and-nist-now-advise">What the NSA and NIST now advise</a>
+      <ul>
+        <li><a href="#the-nsa-advisory">The NSA advisory</a></li>
+        <li><a href="#nist">NIST</a></li>
+        <li><a href="#the-netherlands">The Netherlands</a></li>
+        <li><a href="#what-vendors-are-doing">What vendors are doing</a></li>
+      </ul>
+    </li>
+    <li><a href="#what-i-dont-know-yet">What I don&rsquo;t know yet</a></li>
+    <li><a href="#what-to-do-now">What to do now</a>
+      <ul>
+        <li><a href="#the-checklist">The checklist</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </details>
+      
+      <div class="prose">
+        <h2 id="introduction">Introduction</h2>
+<p>On 2 December 2026 the NSA told the owners of National Security Systems to &ldquo;immediately accelerate&rdquo; the move to post-quantum cryptography<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>. It did not say what had been found. Three days later Anthropic and OpenAI explained part of it<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup>.</p>
+<p>A lot of the early coverage said AI had broken the new post-quantum algorithms. That is the wrong way around. Anthropic did publish an attack on post-quantum cryptography, but nobody can run it. The findings the labs kept private are about the algorithms we already use, and those are the reason the NSA wants everyone to move.</p>
+<aside class="callout callout-tldr">
+  <span class="callout-prefix">tl;dr:</span>
+  <div class="callout-body"><ul>
+<li>AI did not break encryption. Models at Anthropic and OpenAI found weaknesses in some of the algorithms we use today. Which ones is not public.</li>
+<li>Anthropic&rsquo;s published attack on post-quantum lattices is far too expensive to run.</li>
+<li>The NSA asks for faster migration. NIST keeps its standards and will retire RSA and elliptic curves earlier.</li>
+<li>For now: turn on hybrid key exchange and find the P-256 CA keys in your certificate chains before 15 March 2027, when Chrome plans to stop trusting them.</li>
+</ul>
+</div>
+</aside>
+
+<p>In this post I go through what happened, what post-quantum cryptography is, what the NSA and NIST advise, and what is still unknown.</p>
+<h2 id="what-happened">What happened</h2>
+<p>The order of events was confusing. First came a paper, then a government warning, and only then an explanation of what the warning was about.</p>
+<p><img src="/images/posts/2026/12/08/timeline.svg" alt="Timeline from the first AI cryptanalysis results in July to the joint statement on 5 December"></p>
+<h3 id="july-some-background">July: some background</h3>
+<p>On 28 July Anthropic published two cryptanalysis results from an unreleased model: a key-recovery attack on HAWK, a post-quantum signature candidate, and a faster attack on AES reduced to 7 rounds<sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup>. Neither is a deployed standard, and Matthew Green pointed out that the HAWK attack was still exponential and shown on a weakened instance<sup id="fnref1:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup>. But it did show that a model can come up with new cryptanalysis.</p>
+<h3 id="30-november-the-lattice-papers">30 November: the lattice papers</h3>
+<p>Anthropic posted four mathematics papers with machine-checked proofs, found by an internal Claude model<sup id="fnref:4"><a href="#fn:4" class="footnote-ref" role="doc-noteref">4</a></sup>. One of them gives a quantum algorithm for certain module-lattice problems, the problems ML-KEM and ML-DSA are built on. That caused the alarmed headlines.</p>
+<p>ML-KEM is not broken. A panel of 21 cryptographers, the Cryptography Incident Review Group (CIRG), reviewed the work before release and calls the cost of the attack &ldquo;galactic&rdquo;. Even 2^1000 quantum operations are not enough against the smallest parameter sets<sup id="fnref:5"><a href="#fn:5" class="footnote-ref" role="doc-noteref">5</a></sup>.</p>
+<p>The speedup depends on a parameter called ring degree. The standards keep ring degree at 256 and get their security from module rank, and in that rank the attack is still exponential<sup id="fnref:6"><a href="#fn:6" class="footnote-ref" role="doc-noteref">6</a></sup>. The UK NCSC came to the same conclusion and left its guidance unchanged<sup id="fnref:7"><a href="#fn:7" class="footnote-ref" role="doc-noteref">7</a></sup>.</p>
+<h3 id="2-december-the-warning">2 December: the warning</h3>
+<p>Two days later the NSA published its advisory. The reason it gave was that AI companies had disclosed discoveries that affect some cryptography in use today<sup id="fnref1:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>.</p>
+<p>The same day ONCD, NSA and CISA put out a joint statement. They see no &ldquo;immediate and widespread threat&rdquo; and ask everyone to upgrade quickly anyway<sup id="fnref:8"><a href="#fn:8" class="footnote-ref" role="doc-noteref">8</a></sup>. Neither document names a company, an algorithm or the discovery, so for three days most people assumed it was about the lattice papers.</p>
+<h3 id="3-december-nist-and-the-browsers">3 December: NIST and the browsers</h3>
+<p>NIST said it remains confident in its post-quantum standards, and promised a &ldquo;revised and more aggressive deprecation timeline&rdquo; for the old algorithms<sup id="fnref:9"><a href="#fn:9" class="footnote-ref" role="doc-noteref">9</a></sup>.</p>
+<p>Chrome announced that it intends to stop trusting certificate authority keys on ECDSA P-256 from 15 March 2027<sup id="fnref:10"><a href="#fn:10" class="footnote-ref" role="doc-noteref">10</a></sup>. Mozilla said Firefox will prefer P-384 over X25519 and P-256 when hybrid post-quantum key exchange is not available, without giving a release date<sup id="fnref:11"><a href="#fn:11" class="footnote-ref" role="doc-noteref">11</a></sup>.</p>
+<h3 id="5-december-the-joint-statement">5 December: the joint statement</h3>
+<p>Anthropic and OpenAI published the same statement on both websites<sup id="fnref1:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup>. Researchers at each company, testing unreleased models, separately found weaknesses in part of the cryptography the internet relies on. The weaknesses are in the underlying mathematics and &ldquo;have always existed&rdquo;. They do not affect NIST&rsquo;s post-quantum standards and have nothing to do with the lattice papers. These are the discoveries the government meant on 2 December. Methods and dates stay private.</p>
+<p>Both labs also moved their own post-quantum migration to the first half of 2027<sup id="fnref2:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup>. To me that says more than the statement does.</p>
+<p>So there are two findings, and they are easy to mix up:</p>
+<p><img src="/images/posts/2026/12/08/two-findings.svg" alt="The published lattice papers and the undisclosed findings compared"></p>
+<table>
+  <thead>
+      <tr>
+          <th></th>
+          <th>Lattice papers (30 Nov)</th>
+          <th>Undisclosed findings (5 Dec)</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Target</td>
+          <td>Math under the new standards</td>
+          <td>Some cryptography in use today</td>
+      </tr>
+      <tr>
+          <td>Needs a quantum computer</td>
+          <td>Yes</td>
+          <td>Not stated</td>
+      </tr>
+      <tr>
+          <td>Practical</td>
+          <td>No</td>
+          <td>Not stated</td>
+      </tr>
+      <tr>
+          <td>Reviewed by</td>
+          <td>CIRG, NCSC, NIST, IBM</td>
+          <td>Governments only</td>
+      </tr>
+  </tbody>
+</table>
+<p>The advisory is about the second one.</p>
+<h2 id="what-post-quantum-cryptography-is">What post-quantum cryptography is</h2>
+<p>Post-quantum cryptography (PQC) is normal cryptography. It runs on the hardware you already have and arrives as a software update. The name is about the attacker it has to resist, a quantum computer.</p>
+<p>Public-key cryptography does two jobs on the internet: agreeing on a secret key, and signing things like certificates, software updates and firmware. Today both jobs use RSA and elliptic curves, which depend on factoring and discrete logarithms being hard. Shor&rsquo;s algorithm solves both on a large, error-corrected quantum computer.</p>
+<p>That computer does not exist yet, but the estimates of what it takes keep dropping. In 2019 breaking RSA-2048 was estimated at about 20 million physical qubits. In 2025 Craig Gidney got it under one million<sup id="fnref:12"><a href="#fn:12" class="footnote-ref" role="doc-noteref">12</a></sup>. Symmetric cryptography is much less affected. AES-256 and SHA-384 remain fine.</p>
+<h3 id="harvest-now-decrypt-later">Harvest now, decrypt later</h3>
+<p>Why migrate before the attack exists? Because an attacker can record your encrypted traffic today and decrypt it later. Anything that has to stay secret for years is already at risk, and the NSA says adversaries are doing this<sup id="fnref2:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>.</p>
+<p><img src="/images/posts/2026/12/08/harvest-now.svg" alt="Harvest now, decrypt later: record today, store for years, decrypt later"></p>
+<p>Signatures are different. Nobody can forge an old handshake afterwards, but once a signature scheme breaks, certificates and firmware can be forged from then on. Signing keys built into hardware are the slowest to replace.</p>
+<h3 id="the-standards">The standards</h3>
+<table>
+  <thead>
+      <tr>
+          <th>Standard</th>
+          <th>Name</th>
+          <th>Job</th>
+          <th>Built on</th>
+          <th>Status</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>FIPS 203</td>
+          <td>ML-KEM (Kyber)</td>
+          <td>Key exchange</td>
+          <td>Module lattices</td>
+          <td>Final, Aug 2024</td>
+      </tr>
+      <tr>
+          <td>FIPS 204</td>
+          <td>ML-DSA (Dilithium)</td>
+          <td>Signatures</td>
+          <td>Module lattices</td>
+          <td>Final, Aug 2024</td>
+      </tr>
+      <tr>
+          <td>FIPS 205</td>
+          <td>SLH-DSA (SPHINCS+)</td>
+          <td>Signatures</td>
+          <td>Hash functions</td>
+          <td>Final, Aug 2024</td>
+      </tr>
+      <tr>
+          <td>FIPS 206</td>
+          <td>FN-DSA (Falcon)</td>
+          <td>Compact signatures</td>
+          <td>NTRU lattices</td>
+          <td>In development</td>
+      </tr>
+      <tr>
+          <td>Planned</td>
+          <td>HQC</td>
+          <td>Key exchange backup</td>
+          <td>Error-correcting codes</td>
+          <td>Selected Mar 2025</td>
+      </tr>
+  </tbody>
+</table>
+<p>Two of the three final standards are built on lattices, so a practical lattice attack would hit both. SLH-DSA and HQC are the alternatives on other math, and CIRG asks NIST to standardize more of those<sup id="fnref1:5"><a href="#fn:5" class="footnote-ref" role="doc-noteref">5</a></sup>.</p>
+<p>Most deployments today are hybrid. They combine a classical algorithm with a post-quantum one, such as X25519 with ML-KEM-768 in TLS 1.3, and an attacker has to break both.</p>
+<p><img src="/images/posts/2026/12/08/hybrid.svg" alt="Hybrid key exchange combines X25519 and ML-KEM-768 into one session key"></p>
+<p>That also covers the case where the classical half is the weak one. If X25519 turns out to be affected by the undisclosed findings, the session key is still safe as long as ML-KEM holds.</p>
+<p>PQC is also not quantum key distribution. QKD needs its own hardware and fiber, and the NSA does not recommend it for National Security Systems<sup id="fnref:13"><a href="#fn:13" class="footnote-ref" role="doc-noteref">13</a></sup>.</p>
+<h2 id="what-the-nsa-and-nist-now-advise">What the NSA and NIST now advise</h2>
+<p>No official deadline has moved yet. The urgency has, and the agencies now name AI next to quantum computers as a reason to migrate.</p>
+<p>These were the rules before last week:</p>
+<ul>
+<li>NIST IR 8547 (final, October 2026): RSA, ECDSA and EdDSA are deprecated after 2030 and disallowed after 2035<sup id="fnref:14"><a href="#fn:14" class="footnote-ref" role="doc-noteref">14</a></sup>.</li>
+<li>Executive Order 14412 (June 2026): federal high value assets and high-impact systems use PQC for key establishment by the end of 2030 and for signatures by the end of 2031<sup id="fnref:15"><a href="#fn:15" class="footnote-ref" role="doc-noteref">15</a></sup>.</li>
+<li>CNSA 2.0: the NSA&rsquo;s list of post-quantum algorithms for National Security Systems<sup id="fnref:16"><a href="#fn:16" class="footnote-ref" role="doc-noteref">16</a></sup>.</li>
+</ul>
+<h3 id="the-nsa-advisory">The NSA advisory</h3>
+<p>The advisory is seven pages and lists six actions<sup id="fnref1:16"><a href="#fn:16" class="footnote-ref" role="doc-noteref">16</a></sup>:</p>
+<ol>
+<li>Inventory where cryptography is used: TLS, IPsec, SSH, PKI, code signing, Wi-Fi, identity credentials.</li>
+<li>Move TLS to 1.3 and enable post-quantum hybrids. Remove weak curves and old Diffie-Hellman groups.</li>
+<li>Set up post-quantum CAs and roots of trust. Classical roots in the meantime use RSA-3072 or P-384.</li>
+<li>Replace certificates and re-sign software, firmware and update packages.</li>
+<li>Apply vendor updates that enable PQC.</li>
+<li>Isolate and monitor what cannot be upgraded, and plan its replacement.</li>
+</ol>
+<p>What to watch out for:</p>
+<ul>
+<li>The advisory asks teams to flag elliptic curves other than P-384 and P-521, plus EdDSA. RSA of 3072 bits or more is not on that list<sup id="fnref2:16"><a href="#fn:16" class="footnote-ref" role="doc-noteref">16</a></sup>.</li>
+<li>It sets no new dates, and the CNSA 2.0 algorithms are unchanged.</li>
+<li>It is written for National Security Systems. For everyone else it is advice.</li>
+</ul>
+<p>The joint statement from ONCD, NSA and CISA adds no technical requirements. It does expect these AI capabilities to spread, also to criminals and adversaries<sup id="fnref1:8"><a href="#fn:8" class="footnote-ref" role="doc-noteref">8</a></sup>.</p>
+<h3 id="nist">NIST</h3>
+<p>NIST stands by FIPS 203, 204 and 205 and asks organizations to speed up, starting with high-risk and critical systems<sup id="fnref1:9"><a href="#fn:9" class="footnote-ref" role="doc-noteref">9</a></sup>. The earlier deprecation timeline is new, and it comes only five weeks after IR 8547 was finalized. As of 8 December there are no new dates.</p>
+<h3 id="the-netherlands">The Netherlands</h3>
+<p>The Dutch NCSC and the Quantumveilige Cryptografie NL programme responded on 3 December<sup id="fnref:17"><a href="#fn:17" class="footnote-ref" role="doc-noteref">17</a></sup>. They advise to follow the European roadmap, replace the cryptography in high-risk systems first and start on the rest now, because the transition takes time. High-risk means systems with data that stays confidential for a long time, such as medical records, and systems for vital processes. The NCSC adds that developments in AI may shorten the time before existing methods become vulnerable. It sets no dates of its own.</p>
+<p>For the how, there is the PQC migration handbook by the AIVD, CWI and TNO<sup id="fnref:18"><a href="#fn:18" class="footnote-ref" role="doc-noteref">18</a></sup>. It is from December 2024, so it predates all of this, but it is the most practical guide I know of. It is 120 pages and walks through the migration in three steps: find out where you are vulnerable, plan, and migrate. It also lists &ldquo;no-regret moves&rdquo; that are useful whatever happens: map what your suppliers do for you, keep an inventory of your cryptography, review your cryptography policy, do a risk assessment, estimate the costs and keep track of regulation.</p>
+<p>I checked the advice in this post against the handbook, and added what it does differently to the end of this post.</p>
+<h3 id="what-vendors-are-doing">What vendors are doing</h3>
+<p>Chrome&rsquo;s date is the first of several. Anthropic and OpenAI want to be done in the first half of 2027<sup id="fnref3:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup>, and Cloudflare moved its deadline for all products and internal infrastructure from 2029 to the end of 2027<sup id="fnref:19"><a href="#fn:19" class="footnote-ref" role="doc-noteref">19</a></sup>.</p>
+<p><img src="/images/posts/2026/12/08/deadlines.svg" alt="The dates to plan around, from Chrome in March 2027 to NIST after 2035"></p>
+<aside class="callout callout-warning">
+  <span class="callout-prefix">warning:</span>
+  <div class="callout-body">Chrome plans to stop trusting P-256 CA keys on <strong>15 March 2027</strong>, long before the federal dates in 2030. That is the date I would plan around.</div>
+</aside>
+
+<h2 id="what-i-dont-know-yet">What I don&rsquo;t know yet</h2>
+<p>Very little is public about the finding that matters most. The labs and the agencies have said what I described above. The rest is reporting and guesswork.</p>
+<p>Reported, but not confirmed:</p>
+<ul>
+<li>The findings do not compromise RSA-2048, according to two unnamed sources of the Financial Times<sup id="fnref:20"><a href="#fn:20" class="footnote-ref" role="doc-noteref">20</a></sup>.</li>
+<li>The NSA asked the labs to pause cryptography research, according to the New York Times<sup id="fnref:21"><a href="#fn:21" class="footnote-ref" role="doc-noteref">21</a></sup>, and is considering broader limits on AI cryptography research, according to Reuters<sup id="fnref:22"><a href="#fn:22" class="footnote-ref" role="doc-noteref">22</a></sup>.</li>
+<li>The CTO of the UK NCSC said on the record that the discovery is new, valid and unrelated to the lattice papers<sup id="fnref:23"><a href="#fn:23" class="footnote-ref" role="doc-noteref">23</a></sup>. It is the only confirmation from another government.</li>
+<li>Bruce Schneier wrote on 3 December that a reliable source told him P-256 &ldquo;was broken&rdquo;<sup id="fnref:24"><a href="#fn:24" class="footnote-ref" role="doc-noteref">24</a></sup>.</li>
+</ul>
+<p>Then the guesses. Filippo Valsorda noticed that the curves missing from the NSA list are P-256 and the Curve25519 family, and concludes that the finding is probably a classical attack on the 256-bit curves<sup id="fnref:25"><a href="#fn:25" class="footnote-ref" role="doc-noteref">25</a></sup>. He says himself that he wrote the post quickly and that the NSA has not confirmed it. I think it is a reasonable guess, but no official source names an algorithm, and the joint statement says neither &ldquo;quantum&rdquo; nor &ldquo;classical&rdquo;. There are also rumors about a much bigger breakthrough. I have seen nothing that supports them.</p>
+<p>Schneier makes a different point: the post-quantum algorithms are newer and less studied, so they could be more exposed to AI cryptanalysis than the old ones<sup id="fnref1:24"><a href="#fn:24" class="footnote-ref" role="doc-noteref">24</a></sup>. That is fair. It is also why I would use hybrids, where an attacker has to break both.</p>
+<p>The questions I would most like answered:</p>
+<ol>
+<li>Which algorithms, curves and key sizes are affected?</li>
+<li>Did both labs find the same thing? If so, other labs will probably find it too, including ones that will not report it.</li>
+<li>Does the attack need a quantum computer, and what does it cost? For SHA-1 it took from 2005 to 2017 to get from weakened to broken in practice.</li>
+<li>When were the weaknesses found? That decides how much recorded traffic is at risk.</li>
+<li>Who has verified it? The lattice papers went through CIRG. No independent cryptographer has been named for the undisclosed findings.</li>
+<li>What are NIST&rsquo;s new dates?</li>
+<li>How well do P-384 and RSA-3072 hold up against the undisclosed methods?</li>
+</ol>
+<p>The migration is a risk too. New post-quantum code will have new bugs and side channels, and doing it in a hurry does not help.</p>
+<p>I will update this post when NIST publishes its dates or when someone names an algorithm.</p>
+<h2 id="what-to-do-now">What to do now</h2>
+<p>I would not wait for the details. They may never be published, and everyone who has seen them gives the same advice.</p>
+<ol>
+<li><strong>Check what your servers negotiate.</strong> Hybrid key exchange is the cheapest fix for harvest now, decrypt later. With OpenSSL 3.5 or newer:
+<div class="code">
+  <div class="code-head">
+    <span>bash</span>
+    <button type="button" class="code-copy" hidden>Copy</button>
+  </div>
+  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Does the server accept the hybrid post-quantum group?</span>
+</span></span><span style="display:flex;"><span>openssl s_client -connect example.com:443 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -groups X25519MLKEM768 &lt;/dev/null 2&gt;/dev/null <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  | grep -i <span style="color:#e6db74">&#34;group&#34;</span></span></span></code></pre></div>
+</div>
+Then measure what real clients get. Silent fallback to classical-only is common.</li>
+<li><strong>Find the P-256 keys in your certificate chains.</strong>
+<div class="code">
+  <div class="code-head">
+    <span>bash</span>
+    <button type="button" class="code-copy" hidden>Copy</button>
+  </div>
+  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Print the key type and curve of every cert the server sends</span>
+</span></span><span style="display:flex;"><span>openssl s_client -connect example.com:443 -showcerts &lt;/dev/null 2&gt;/dev/null <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  | awk <span style="color:#e6db74">&#39;/BEGIN CERT/,/END CERT/&#39;</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  | openssl crl2pkcs7 -nocrl -certfile /dev/stdin <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  | openssl pkcs7 -print_certs -text -noout <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  | grep -E <span style="color:#e6db74">&#34;Subject:|Public Key Algorithm|ASN1 OID|Public-Key&#34;</span></span></span></code></pre></div>
+</div>
+<code>prime256v1</code> on an intermediate is the thing to replace. Servers usually do not send the root, so check that one in your trust store.</li>
+<li><strong>Check SSH too.</strong> OpenSSH 9.9 and newer have a hybrid ML-KEM key exchange.
+<div class="code">
+  <div class="code-head">
+    <span>bash</span>
+    <button type="button" class="code-copy" hidden>Copy</button>
+  </div>
+  <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ssh -Q kex | grep -i mlkem</span></span></code></pre></div>
+</div>
+</li>
+<li><strong>Inventory the rest.</strong> TLS, VPN, SSH, PKI, code and firmware signing, identity credentials. Write down algorithm, key size, product, version and owner.</li>
+<li><strong>Start with the keys that sign other keys.</strong> CAs, code signing and firmware roots of trust take the longest.</li>
+<li><strong>Ask your vendors for dates in writing.</strong></li>
+<li><strong>Put PQC in your procurement requirements.</strong> Anything that will still be in service after 2030 needs it, especially hardware with a fixed root of trust.</li>
+</ol>
+<p>And as a bonus: make swapping an algorithm a configuration change. Then the next disclosure is much less work.</p>
+<p>The AIVD handbook adds a few things to this list<sup id="fnref1:18"><a href="#fn:18" class="footnote-ref" role="doc-noteref">18</a></sup>:</p>
+<ul>
+<li>An attacker can force the fallback to classical-only by pretending not to support the hybrid. Make the hybrid mandatory on internal systems, where you control both ends.</li>
+<li><code>X25519MLKEM768</code> is security level 3. The handbook recommends level 5 where possible and calls level 3 acceptable.</li>
+<li>For the inventory it points to the CBOM, a bill of materials for cryptography that CycloneDX supports since version 1.6.</li>
+<li>For planning it uses Mosca&rsquo;s inequality: the time your data has to stay secret plus the time the migration takes has to be shorter than the time until the cryptography breaks.</li>
+<li>It calls the bonus tip crypto-agility and has a whole section on it.</li>
+</ul>
+<h3 id="the-checklist">The checklist</h3>
+<p>The same advice as a checklist, ordered by when it has to be done.</p>
+<p>This week:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Public servers accept <code>X25519MLKEM768</code>.</li>
+<li><input disabled="" type="checkbox"> I know which share of real client connections uses the hybrid.</li>
+<li><input disabled="" type="checkbox"> <code>ssh -Q kex</code> shows an ML-KEM key exchange on servers and clients.</li>
+<li><input disabled="" type="checkbox"> TLS libraries, SSH, browsers and operating systems are up to date.</li>
+</ul>
+<p>Before 15 March 2027:</p>
+<ul>
+<li><input disabled="" type="checkbox"> No certificate chain we serve has a CA key on P-256, the root included.</li>
+<li><input disabled="" type="checkbox"> Internal CAs are checked as well.</li>
+<li><input disabled="" type="checkbox"> Replacement certificates are ordered and tested.</li>
+</ul>
+<p>In the first half of 2027:</p>
+<ul>
+<li><input disabled="" type="checkbox"> There is an inventory of our cryptography, with an owner for every entry.</li>
+<li><input disabled="" type="checkbox"> Systems with data that has to stay secret for years are marked and go first.</li>
+<li><input disabled="" type="checkbox"> The hybrid is mandatory on internal systems.</li>
+<li><input disabled="" type="checkbox"> There is a plan for CAs, code signing and firmware roots of trust.</li>
+<li><input disabled="" type="checkbox"> Every vendor has given post-quantum dates in writing.</li>
+<li><input disabled="" type="checkbox"> Post-quantum support is a requirement in procurement.</li>
+<li><input disabled="" type="checkbox"> Someone owns the migration and reports on it.</li>
+</ul>
+<p>If you do not run infrastructure yourself, keep your browser, operating system and apps updated. That is how post-quantum protection reaches you.</p>
+<p>The cryptography we rely on today turned out to be weaker than we thought. The replacement is already standardized, and a lot of web traffic already uses it.</p>
+<div class="footnotes" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn:1">
+<p>NSA, &ldquo;NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems&rdquo;, press release, 2 December 2026: <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" rel="noopener noreferrer" target="_blank">https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/</a>.&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a>&#160;<a href="#fnref1:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a>&#160;<a href="#fnref2:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>Anthropic and OpenAI, &ldquo;Joint statement from Anthropic and OpenAI on recent advances in cryptography&rdquo;, 5 December 2026: <a href="https://www.anthropic.com/news/joint-statement-cryptography" rel="noopener noreferrer" target="_blank">https://www.anthropic.com/news/joint-statement-cryptography</a> and <a href="https://openai.com/index/joint-statement-recent-advances-cryptography/" rel="noopener noreferrer" target="_blank">https://openai.com/index/joint-statement-recent-advances-cryptography/</a>.&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a>&#160;<a href="#fnref1:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a>&#160;<a href="#fnref2:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a>&#160;<a href="#fnref3:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:3">
+<p>Matthew Green, &ldquo;Some notes about Anthropic&rsquo;s new results&rdquo;, A Few Thoughts on Cryptographic Engineering, 29 July 2026: <a href="https://blog.cryptographyengineering.com/2026/07/29/some-notes-about-anthropics-new-results/" rel="noopener noreferrer" target="_blank">https://blog.cryptographyengineering.com/2026/07/29/some-notes-about-anthropics-new-results/</a>.&#160;<a href="#fnref:3" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a>&#160;<a href="#fnref1:3" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:4">
+<p>Anthropic, the four lattice papers and their Lean proofs in the formal-math repository, 30 November 2026: <a href="https://github.com/anthropics/formal-math/tree/main/lattices" rel="noopener noreferrer" target="_blank">https://github.com/anthropics/formal-math/tree/main/lattices</a>.&#160;<a href="#fnref:4" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:5">
+<p>Cryptography Incident Review Group, &ldquo;Initial assessment of Anthropic&rsquo;s findings on lattice cryptography&rdquo;, 30 November 2026: <a href="https://cirg.org/statements/1/" rel="noopener noreferrer" target="_blank">https://cirg.org/statements/1/</a>.&#160;<a href="#fnref:5" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a>&#160;<a href="#fnref1:5" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:6">
+<p>Vadim Lyubashevsky, post on Anthropic&rsquo;s findings and post-quantum security, IBM Research, December 2026: <a href="https://research.ibm.com/blog/anthropic-pqc-security" rel="noopener noreferrer" target="_blank">https://research.ibm.com/blog/anthropic-pqc-security</a>.&#160;<a href="#fnref:6" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:7">
+<p>Ollie Whitehouse, &ldquo;NCSC statement on recent post-quantum cryptography research&rdquo;, UK NCSC, 1 December 2026: <a href="https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research" rel="noopener noreferrer" target="_blank">https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research</a>.&#160;<a href="#fnref:7" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:8">
+<p>ONCD, NSA and CISA, &ldquo;Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities&rdquo;, 2 December 2026: <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" rel="noopener noreferrer" target="_blank">https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities</a>.&#160;<a href="#fnref:8" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a>&#160;<a href="#fnref1:8" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:9">
+<p>NIST, &ldquo;NIST Statement on Implications of Recent Research on Cryptographic Security&rdquo;, 3 December 2026: <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security" rel="noopener noreferrer" target="_blank">https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security</a>.&#160;<a href="#fnref:9" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a>&#160;<a href="#fnref1:9" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:10">
+<p>Google, &ldquo;Keeping HTTPS Connections Safe in Chrome&rdquo;, 3 December 2026: <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" rel="noopener noreferrer" target="_blank">https://blog.google/security/keeping-https-connections-safe-in-chrome/</a>.&#160;<a href="#fnref:10" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:11">
+<p>Dennis Jackson and John Schanck, &ldquo;Accelerating our post-quantum transition&rdquo;, Mozilla, 3 December 2026: <a href="https://blog.mozilla.org/en/mozilla/post-quantum-transition/" rel="noopener noreferrer" target="_blank">https://blog.mozilla.org/en/mozilla/post-quantum-transition/</a>.&#160;<a href="#fnref:11" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:12">
+<p>Craig Gidney, &ldquo;How to factor 2048 bit RSA integers with less than a million noisy qubits&rdquo;, arXiv:2505.15917, May 2025: <a href="https://arxiv.org/abs/2505.15917" rel="noopener noreferrer" target="_blank">https://arxiv.org/abs/2505.15917</a>.&#160;<a href="#fnref:12" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:13">
+<p>NSA, &ldquo;Quantum Cryptographic Solutions are Limited Compared to Post-Quantum Algorithms&rdquo;, June 2026: <a href="https://www.nsa.gov/Cybersecurity/Post-Quantum-Cryptography-Resource-Hub/Article-Display/Article/4616320/quantum-cryptographic-solutions-are-limited-compared-to-post-quantum-algorithms/" rel="noopener noreferrer" target="_blank">https://www.nsa.gov/Cybersecurity/Post-Quantum-Cryptography-Resource-Hub/Article-Display/Article/4616320/quantum-cryptographic-solutions-are-limited-compared-to-post-quantum-algorithms/</a>.&#160;<a href="#fnref:13" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:14">
+<p>NIST, &ldquo;Transition to Post-Quantum Cryptography Standards&rdquo;, NIST IR 8547, October 2026: <a href="https://csrc.nist.gov/pubs/ir/8547/final" rel="noopener noreferrer" target="_blank">https://csrc.nist.gov/pubs/ir/8547/final</a>.&#160;<a href="#fnref:14" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:15">
+<p>The White House, &ldquo;Securing the Nation Against Advanced Cryptographic Attacks&rdquo;, Executive Order 14412, 22 June 2026: <a href="https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/" rel="noopener noreferrer" target="_blank">https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/</a>.&#160;<a href="#fnref:15" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:16">
+<p>NSA, &ldquo;Immediate Actions to Push Toward Post-Quantum&rdquo;, Cybersecurity Advisory PP-26-4956, December 2026: <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF" rel="noopener noreferrer" target="_blank">https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF</a>.&#160;<a href="#fnref:16" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a>&#160;<a href="#fnref1:16" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a>&#160;<a href="#fnref2:16" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:17">
+<p>NCSC and Quantumveilige Cryptografie NL, &ldquo;Ga aan de slag met de migratie naar post-quantumcryptografie&rdquo;, 3 December 2026: <a href="https://www.ncsc.nl/nieuws/ga-aan-de-slag-met-de-migratie-naar-post-quantumcryptografie" rel="noopener noreferrer" target="_blank">https://www.ncsc.nl/nieuws/ga-aan-de-slag-met-de-migratie-naar-post-quantumcryptografie</a>.&#160;<a href="#fnref:17" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:18">
+<p>AIVD, CWI and TNO, &ldquo;Het PQC-migratiehandboek: richtlijnen voor het migreren naar post-quantumcryptografie&rdquo;, second edition, December 2024: <a href="https://www.aivd.nl/documenten/2024/12/3/het-pqc-migratie-handboek" rel="noopener noreferrer" target="_blank">https://www.aivd.nl/documenten/2024/12/3/het-pqc-migratie-handboek</a>.&#160;<a href="#fnref:18" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a>&#160;<a href="#fnref1:18" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:19">
+<p>Cloudflare, &ldquo;Cloudflare will be fully post-quantum in 2027&rdquo;, 3 December 2026: <a href="https://blog.cloudflare.com/project-quantum-leap/" rel="noopener noreferrer" target="_blank">https://blog.cloudflare.com/project-quantum-leap/</a>.&#160;<a href="#fnref:19" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:20">
+<p>Financial Times, 3 December 2026: <a href="https://www.ft.com/content/319cf763-44ce-4597-bfd6-518d73038f39" rel="noopener noreferrer" target="_blank">https://www.ft.com/content/319cf763-44ce-4597-bfd6-518d73038f39</a>.&#160;<a href="#fnref:20" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:21">
+<p>The New York Times, 3 December 2026: <a href="https://www.nytimes.com/2026/12/03/us/cybersecurity-encryption-ai-nsa.html" rel="noopener noreferrer" target="_blank">https://www.nytimes.com/2026/12/03/us/cybersecurity-encryption-ai-nsa.html</a>.&#160;<a href="#fnref:21" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:22">
+<p>Reuters, 6 December 2026: <a href="https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/" rel="noopener noreferrer" target="_blank">https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/</a>.&#160;<a href="#fnref:22" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:23">
+<p>The Record, report on the UK NCSC and the cryptography discovery, December 2026: <a href="https://therecord.media/uk-cryptography-cyber-encryption" rel="noopener noreferrer" target="_blank">https://therecord.media/uk-cryptography-cyber-encryption</a>.&#160;<a href="#fnref:23" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:24">
+<p>Bruce Schneier, &ldquo;NSA Urging Rapid Transition to Post-Quantum Cryptography&rdquo;, Schneier on Security, 3 December 2026: <a href="https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html" rel="noopener noreferrer" target="_blank">https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html</a>.&#160;<a href="#fnref:24" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a>&#160;<a href="#fnref1:24" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:25">
+<p>Filippo Valsorda, &ldquo;What to Make of the NSA Advisory&rdquo;, 2 December 2026: <a href="https://words.filippo.io/nsa-advisory/" rel="noopener noreferrer" target="_blank">https://words.filippo.io/nsa-advisory/</a>.&#160;<a href="#fnref:25" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+
+      </div>
+  <section class="prose faq">
+    <h2 id="faq">Frequently asked questions</h2>
+    
+      <h3>What about WireGuard?</h3>
+      <p>WireGuard may be affected. Its handshake uses Curve25519 and nothing else, and the algorithms are fixed in the protocol, so peers cannot switch to another one. Curve25519 is one of the 256-bit curves the NSA advisory asks teams to flag, although it is not confirmed that it is weakened. WireGuard has an optional 256-bit pre-shared key for this situation. Generate one with <code>wg genpsk</code> and set it as <code>PresharedKey</code> in the <code>[Peer]</code> section on both sides. Use a separate key for every pair of peers, and send it over a channel that does not depend on the same curves. A key you add today does not protect traffic that was recorded before.</p>
+    
+  </section>
+      
+    </div>
+    
+      <aside class="post-aside">
+        
+          <nav class="toc" aria-label="On this page" data-toc>
+            <p class="toc-title"><span>On this page</span></p>
+            <nav id="TableOfContents">
+  <ul>
+    <li><a href="#introduction">Introduction</a></li>
+    <li><a href="#what-happened">What happened</a>
+      <ul>
+        <li><a href="#july-some-background">July: some background</a></li>
+        <li><a href="#30-november-the-lattice-papers">30 November: the lattice papers</a></li>
+        <li><a href="#2-december-the-warning">2 December: the warning</a></li>
+        <li><a href="#3-december-nist-and-the-browsers">3 December: NIST and the browsers</a></li>
+        <li><a href="#5-december-the-joint-statement">5 December: the joint statement</a></li>
+      </ul>
+    </li>
+    <li><a href="#what-post-quantum-cryptography-is">What post-quantum cryptography is</a>
+      <ul>
+        <li><a href="#harvest-now-decrypt-later">Harvest now, decrypt later</a></li>
+        <li><a href="#the-standards">The standards</a></li>
+      </ul>
+    </li>
+    <li><a href="#what-the-nsa-and-nist-now-advise">What the NSA and NIST now advise</a>
+      <ul>
+        <li><a href="#the-nsa-advisory">The NSA advisory</a></li>
+        <li><a href="#nist">NIST</a></li>
+        <li><a href="#the-netherlands">The Netherlands</a></li>
+        <li><a href="#what-vendors-are-doing">What vendors are doing</a></li>
+      </ul>
+    </li>
+    <li><a href="#what-i-dont-know-yet">What I don&rsquo;t know yet</a></li>
+    <li><a href="#what-to-do-now">What to do now</a>
+      <ul>
+        <li><a href="#the-checklist">The checklist</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+          </nav>
+        
+        
+          <div class="aside-box">
+            <p class="aside-box-head">
+              <img class="author-avatar" src="/images/authors/roald-nefs-avatar.webp" alt="" width="135" height="180" loading="lazy">
+              <span>Written by <a href="/about/" rel="author">Roald Nefs</a></span>
+            </p>
+            <p>CTO at Warpnet and Enlite, working across security, platform engineering and AI. I co-organize BSides Groningen and run hands-on workshops on automotive security and hardware hacking.</p>
+            <a class="btn btn--sm" href="/training/#book-a-session">Book a workshop</a>
+          </div>
+        
+      </aside>
+    
+  </div>
+</article>
+
+
+  
+  <section class="more">
+    <div class="carousel" data-carousel>
+  <div class="container carousel-head">
+    <div>
+      <p class="eyebrow">Keep reading</p>
+      <h2 class="section-title">More posts</h2>
+    </div>
+    <div class="carousel-arrows">
+      <button type="button" data-carousel-prev aria-label="Previous posts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 12H1m0 0 6-6m-6 6 6 6"/></svg></button>
+      <button type="button" data-carousel-next aria-label="Next posts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12h22m0 0-6-6m6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <div class="container">
+    <div class="carousel-track" data-carousel-track tabindex="0" role="group" aria-label="More posts">
+      
+        <article class="card">
+  <span class="card-media">
+    <img src="/covers/does-an-faq-help-ai-assistants-find-your-blog-post.svg" alt="" width="1600" height="900" loading="lazy">
+    
+      <span class="card-tags">
+        
+        <span class="label">AI</span>
+      </span>
+    
+  </span>
+  <span class="card-body">
+    <h3 class="card-title"><a href="/posts/2026/11/does-an-faq-help-ai-assistants-find-your-blog-post/">Does an FAQ Help AI Assistants Find Your Blog Post?</a></h3>
+    <span class="card-summary">An AI assistant is often the first reader of a blog post. I looked at what generative engine optimization is, what the research says works, and whether an FAQ …</span>
+    <span class="author">
+  <img class="author-avatar" src="/images/authors/roald-nefs-avatar.webp" alt="" width="135" height="180" loading="lazy">
+  <span class="author-text">
+    <span class="author-name">Roald Nefs</span>
+    <time datetime="2026-11-14">November 14, 2026</time>
+  </span>
+</span>
+
+  </span>
+</article>
+
+      
+        <article class="card">
+  <span class="card-media">
+    <img src="/covers/slides-as-a-single-html-file.svg" alt="" width="1600" height="900" loading="lazy">
+    
+      <span class="card-tags">
+        
+        <span class="label">Software engineering</span>
+      </span>
+    
+  </span>
+  <span class="card-body">
+    <h3 class="card-title"><a href="/posts/2026/11/slides-as-a-single-html-file/">Slides as a Single HTML File</a></h3>
+    <span class="card-summary">I want to spend my time on what a talk says, not on building PowerPoints. deckfile puts the slides, the engine and the theme in one HTML file that opens …</span>
+    <span class="author">
+  <img class="author-avatar" src="/images/authors/roald-nefs-avatar.webp" alt="" width="135" height="180" loading="lazy">
+  <span class="author-text">
+    <span class="author-name">Roald Nefs</span>
+    <time datetime="2026-11-14">November 14, 2026</time>
+  </span>
+</span>
+
+  </span>
+</article>
+
+      
+        <article class="card">
+  <span class="card-media">
+    <img src="/covers/a-can-bus-console-in-a-browser-tab.svg" alt="" width="1600" height="900" loading="lazy">
+    
+      <span class="card-tags">
+        
+        <span class="label">Hardware hacking</span>
+      </span>
+    
+  </span>
+  <span class="card-body">
+    <h3 class="card-title"><a href="/posts/2026/11/a-can-bus-console-in-a-browser-tab/">A CAN Bus Console in a Browser Tab</a></h3>
+    <span class="card-summary">WebUSB CAN is a CAN bus console that runs in a browser tab. It talks to a candleLight or CANable adapter over WebUSB, without drivers or installs, and ships …</span>
+    <span class="author">
+  <img class="author-avatar" src="/images/authors/roald-nefs-avatar.webp" alt="" width="135" height="180" loading="lazy">
+  <span class="author-text">
+    <span class="author-name">Roald Nefs</span>
+    <time datetime="2026-11-13">November 13, 2026</time>
+  </span>
+</span>
+
+  </span>
+</article>
+
+      
+        <article class="card">
+  <span class="card-media">
+    <img src="/covers/your-coding-agent-runs-as-you.svg" alt="" width="1600" height="900" loading="lazy">
+    
+      <span class="card-tags">
+        <span class="label label--primary">Featured</span>
+        <span class="label">AI</span>
+      </span>
+    
+  </span>
+  <span class="card-body">
+    <h3 class="card-title"><a href="/posts/2026/11/your-coding-agent-runs-as-you/">Your Coding Agent Runs as You</a></h3>
+    <span class="card-summary">A coding agent on your laptop runs as your user, with every key you have. This is the written version of my aiGrunn talk on why that needs a sandbox, what a …</span>
+    <span class="author">
+  <img class="author-avatar" src="/images/authors/roald-nefs-avatar.webp" alt="" width="135" height="180" loading="lazy">
+  <span class="author-text">
+    <span class="author-name">Roald Nefs</span>
+    <time datetime="2026-11-12">November 12, 2026</time>
+  </span>
+</span>
+
+  </span>
+</article>
+
+      
+        <article class="card">
+  <span class="card-media">
+    <img src="/covers/building-a-car-hacking-test-bench.svg" alt="" width="1600" height="900" loading="lazy">
+    
+      <span class="card-tags">
+        <span class="label label--primary">Featured</span>
+        <span class="label">Automotive</span>
+      </span>
+    
+  </span>
+  <span class="card-body">
+    <h3 class="card-title"><a href="/posts/2026/01/building-a-car-hacking-test-bench/">Building a Car Hacking Test Bench</a></h3>
+    <span class="card-summary">Modern cars are computers on wheels, dozens of ECUs, multiple busses, wireless interfaces, and a threat model that keeps expanding. For the past few years I …</span>
+    <span class="author">
+  <img class="author-avatar" src="/images/authors/roald-nefs-avatar.webp" alt="" width="135" height="180" loading="lazy">
+  <span class="author-text">
+    <span class="author-name">Roald Nefs</span>
+    <time datetime="2026-01-04">January 4, 2026</time>
+  </span>
+</span>
+
+  </span>
+</article>
+
+      
+        <article class="card">
+  <span class="card-media">
+    <img src="/covers/how-to-extract-an-appimage-and-add-it-to-the-ubuntu-sidebar.svg" alt="" width="1600" height="900" loading="lazy">
+    
+      <span class="card-tags">
+        <span class="label label--primary">Featured</span>
+        
+      </span>
+    
+  </span>
+  <span class="card-body">
+    <h3 class="card-title"><a href="/posts/2024/12/how-to-extract-an-appimage-and-add-it-to-the-ubuntu-sidebar/">How to extract an AppImage and add it to the Ubuntu Sidebar</a></h3>
+    <span class="card-summary">In this post, we&rsquo;ll guide you through extracting an AppImage and integrating it into the Ubuntu sidebar for easy access. As an example, we&rsquo;ll use …</span>
+    <span class="author">
+  <img class="author-avatar" src="/images/authors/roald-nefs-avatar.webp" alt="" width="135" height="180" loading="lazy">
+  <span class="author-text">
+    <span class="author-name">Roald Nefs</span>
+    <time datetime="2024-12-25">December 25, 2024</time>
+  </span>
+</span>
+
+  </span>
+</article>
+
+      
+    </div>
+  </div>
+</div>
+
+  </section>
+
+
+  </main>
+  <footer class="site-footer">
+  <div class="container site-footer-inner">
+    <div class="footer-brand">
+      <a class="wordmark" href="/">Roald Nefs</a>
+      <ul class="footer-follow">
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+            <li><a href="https://github.com/roaldnefs" rel="me noopener" target="_blank"><svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2c-3.33.73-4.03-1.6-4.03-1.6-.55-1.38-1.33-1.75-1.33-1.75-1.08-.74.08-.73.08-.73 1.2.08 1.83 1.23 1.83 1.23 1.08 1.83 2.8 1.3 3.5 1 .1-.78.42-1.3.77-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.3.47-2.38 1.23-3.22-.12-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.4 11.4 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.92 1.23 3.22 0 4.6-2.8 5.63-5.47 5.92.42.36.82 1.1.82 2.22v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .3"/></svg><span>GitHub</span></a></li>
+          
+        
+          
+            <li><a href="https://www.linkedin.com/in/roaldnefs/" rel="me noopener" target="_blank"><svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.8 0 0 .77 0 1.72v20.56C0 23.23.8 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg><span>LinkedIn</span></a></li>
+          
+        
+          
+            <li><a href="https://infosec.exchange/@roald" rel="me noopener" target="_blank"><svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.27 5.32c-.36-2.67-2.7-4.78-5.5-5.19C17.3.06 15.48 0 12.14 0h-.03c-3.34 0-4.05.06-4.52.13-2.72.4-5.18 2.3-5.77 5-.28 1.33-.31 2.8-.26 4.15.07 1.95.08 3.89.26 5.83.12 1.28.33 2.56.6 3.82.5 2.33 2.83 4.27 5.11 5.06 2.45.85 5.08.99 7.61.4.28-.06.55-.14.82-.23.6-.2 1.3-.42 1.81-.8a.06.06 0 0 0 .03-.05v-1.76a.05.05 0 0 0-.07-.05c-1.57.37-3.18.56-4.8.56-2.78 0-3.53-1.32-3.74-1.87a5.76 5.76 0 0 1-.33-1.5.05.05 0 0 1 .06-.05c1.55.37 3.13.56 4.72.56.38 0 .76 0 1.14-.01 1.6-.04 3.28-.13 4.85-.43.04 0 .08-.01.11-.02 2.48-.48 4.84-1.97 5.08-5.74.01-.15.04-1.56.04-1.71.01-.53.18-3.74-.03-5.7zm-3.9 9.46h-2.42V8.9c0-1.24-.52-1.87-1.56-1.87-1.15 0-1.72.74-1.72 2.22v3.2h-2.4v-3.2c0-1.47-.58-2.22-1.73-2.22-1.04 0-1.56.63-1.56 1.87v5.88H5.56V8.72c0-1.23.31-2.22.94-2.94.65-.72 1.5-1.1 2.56-1.1 1.22 0 2.15.47 2.77 1.4l.6 1.01.6-1.01c.63-.93 1.55-1.4 2.77-1.4 1.05 0 1.9.38 2.56 1.1.63.72.94 1.71.94 2.94v6.06z"/></svg><span>Mastodon</span></a></li>
+          
+        
+        <li><a href="/rss.xml"><svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.199 24C19.199 13.467 10.533 4.8 0 4.8V0c13.165 0 24 10.835 24 24h-4.801zM3.291 17.415a3.3 3.3 0 1 1 0 6.591 3.3 3.3 0 0 1 0-6.591zM15.502 24h-4.533c0-6.05-4.918-10.967-10.969-10.967V8.5c8.546 0 15.502 6.954 15.502 15.5z"/></svg><span>RSS</span></a></li>
+      </ul>
+    </div>
+    <div class="footer-cols">
+      <nav class="footer-col" aria-label="Pages">
+        <h2 class="footer-heading">Pages</h2>
+        <ul class="footer-links">
+          
+            
+          
+            
+              
+              <li><a href="/posts/" aria-current="page">Blog</a></li>
+            
+          
+            
+              
+              <li><a href="/videos/">Videos</a></li>
+            
+          
+            
+              
+              <li><a href="/training/">Training</a></li>
+            
+          
+            
+              
+              <li><a href="/tools/">Tools</a></li>
+            
+          
+            
+              
+              <li><a href="/about/">About</a></li>
+            
+          
+            
+          
+            
+          
+            
+          
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h2 class="footer-heading">Companies</h2>
+        <ul class="footer-links">
+          
+            <li><a href="https://warpnet.nl" rel="noopener noreferrer" target="_blank">Warpnet</a></li>
+          
+            <li><a href="https://enlite.nl" rel="noopener noreferrer" target="_blank">Enlite</a></li>
+          
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">Agents</h2>
+        <ul class="footer-links">
+          <li><a href="/rss.xml">rss.xml</a></li>
+          <li><a href="/sitemap.md">sitemap.md</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">Legal</h2>
+        <ul class="footer-links">
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/cookies/">Cookies</a></li>
+          
+            <li><button type="button" data-consent-open>Cookie settings</button></li>
+          
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="container site-footer-note">© 2026 Roald Nefs</div>
+</footer>
+
+  <div class="consent" role="region" aria-label="Cookie consent" data-consent hidden>
+  <p>This site uses Google Analytics to see which posts get read. Cookies are only set if you accept. See the <a href="/cookies/">cookie statement</a>.</p>
+  <div class="consent-actions">
+    <button class="btn btn--sm" type="button" data-consent-choice="granted">Accept</button>
+    <button class="btn btn--sm btn--ghost" type="button" data-consent-choice="denied">Decline</button>
+  </div>
+  <button class="consent-close" type="button" aria-label="Close and decline" data-consent-choice="denied">&times;</button>
+</div>
+
+</body>
+</html>

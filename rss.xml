@@ -8,7 +8,17 @@
     <language>en-us</language>
     <managingEditor>info@roaldnefs.com (Roald Nefs)</managingEditor>
     <webMaster>info@roaldnefs.com (Roald Nefs)</webMaster>
-    <lastBuildDate>Sat, 14 Nov 2026 17:00:00 +0100</lastBuildDate><atom:link href="https://roaldnefs.com/rss.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Tue, 08 Dec 2026 20:00:00 +0100</lastBuildDate><atom:link href="https://roaldnefs.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The Week Post-Quantum Stopped Being About Quantum</title>
+      <link>https://roaldnefs.com/posts/2026/12/the-week-post-quantum-stopped-being-about-quantum/</link>
+      <pubDate>Tue, 08 Dec 2026 20:00:00 +0100</pubDate>
+      <author>info@roaldnefs.com (Roald Nefs)</author>
+      <guid>https://roaldnefs.com/posts/2026/12/the-week-post-quantum-stopped-being-about-quantum/</guid>
+      <description>AI did not break encryption, but models at Anthropic and OpenAI found weaknesses in some of the algorithms we use today, and it is not public which ones. I go through what happened, what post-quantum cryptography is, what the NSA and NIST now advise, and what to do now.</description>
+      <featured>yes</featured>
+    </item>
+    
     <item>
       <title>Does an FAQ Help AI Assistants Find Your Blog Post?</title>
       <link>https://roaldnefs.com/posts/2026/11/does-an-faq-help-ai-assistants-find-your-blog-post/</link>
