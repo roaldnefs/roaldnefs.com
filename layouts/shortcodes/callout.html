@@ -3,6 +3,7 @@
 {{- if eq $type "warning" -}}{{- $prefix = "warning:" -}}{{- end -}}
 {{- if eq $type "error" -}}{{- $prefix = "error:" -}}{{- end -}}
 {{- if eq $type "info" -}}{{- $prefix = "info:" -}}{{- end -}}
+{{- if eq $type "tldr" -}}{{- $prefix = "tl;dr:" -}}{{- end -}}
 <aside class="callout callout-{{ $type }}">
   <span class="callout-prefix">{{ $prefix }}</span>
   <div class="callout-body">{{ .Inner | markdownify }}</div>

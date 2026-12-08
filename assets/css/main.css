@@ -1762,6 +1762,29 @@ button {
   margin: 0.5rem 0;
 }
 
+/* Task lists (- [ ] item) render as a checklist */
+.prose li:has(> input[type="checkbox"]) {
+  position: relative;
+  list-style: none;
+}
+
+.prose li > input[type="checkbox"] {
+  appearance: none;
+  position: absolute;
+  top: 0.4em;
+  left: -1.375rem;
+  width: 0.9375rem;
+  height: 0.9375rem;
+  margin: 0;
+  border: 1px solid var(--primary);
+  background: var(--glass);
+  opacity: 1;
+}
+
+.prose li > input[type="checkbox"]:checked {
+  background: var(--primary);
+}
+
 .prose img {
   margin: 2.5rem auto;
   background: #fff;
