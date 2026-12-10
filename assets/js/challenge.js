@@ -98,7 +98,7 @@
     li.querySelector('a').textContent = h2.textContent;
     li.querySelector('a').href = '#' + h2.id;
     sectionsEl.appendChild(li);
-    return { boxes: sectionBoxes, bar: li.querySelector('i'), num: li.querySelector('.snum') };
+    return { boxes: sectionBoxes, row: li, bar: li.querySelector('i'), num: li.querySelector('.snum') };
   });
 
   // Ranks keyed on fraction of max, so they stay sane as challenges are added.
@@ -183,7 +183,9 @@
     for (const s of sections) {
       const on = s.boxes.filter(active);
       const done = on.filter((cb) => cb.checked).length;
-      s.bar.style.width = (done / on.length * 100) + '%';
+      // A section with nothing on the current route drops out of the panel.
+      s.row.hidden = !on.length;
+      s.bar.style.width = (on.length ? done / on.length * 100 : 0) + '%';
       s.num.textContent = done + '/' + on.length;
     }
     if (maxed && !wasMaxed && silent !== true) confetti();
@@ -269,10 +271,14 @@
   // ---------- Routes: short hides every challenge without data-short ----------
   const ROUTE_KEY = store + '-route';
   const routeButtons = [...document.querySelectorAll('.route')];
+  const fullOnly = [...document.querySelectorAll('[data-full-only]')];
+  // The route a first visit starts on: full, unless the page sets data-route.
+  const defaultRoute = storeEl && storeEl.dataset.route === 'short' ? 'short' : 'full';
   const describe = (list) => {
     const minutes = list.reduce((a, c) => a + c.minutes, 0);
     const pts = list.reduce((a, c) => a + c.boxes.reduce((b, cb) => b + +cb.dataset.pts, 0), 0);
-    const time = minutes < 60 ? 'about ' + minutes + ' min' : 'about ' + (Math.round(minutes / 30) / 2) + ' hours';
+    const hours = Math.round(minutes / 30) / 2;
+    const time = minutes < 90 ? 'about ' + minutes + ' min' : 'about ' + hours + (hours === 1 ? ' hour' : ' hours');
     return list.length + ' challenges \u00b7 ' + time + ' \u00b7 ' + pts + ' points';
   };
   const shortMeta = el('routeShortMeta');
@@ -282,18 +288,29 @@
 
   function setRoute(route, save) {
     for (const c of challenges) c.node.hidden = route === 'short' && !c.short;
+    // Headings and intros that belong to full-route challenges only.
+    for (const n of fullOnly) n.hidden = route === 'short';
     for (const b of routeButtons) b.setAttribute('aria-checked', String(b.dataset.route === route));
     if (save) { try { localStorage.setItem(ROUTE_KEY, route); } catch (e) {} }
     update(true);
   }
   routeButtons.forEach((b) => b.addEventListener('click', () => setRoute(b.dataset.route, true)));
 
+  // A link to a challenge that the current route hides switches to the full
+  // route first, so the jump has somewhere to land.
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#challenge-"]');
+    const target = link && document.getElementById(link.hash.slice(1));
+    const node = target && target.closest('.challenge');
+    if (node && node.hidden) setRoute('full', true);
+  });
+
   // A link with ?route=short (or full) picks the route, handy for a workshop.
   let route = new URLSearchParams(location.search).get('route');
   if (route !== 'short' && route !== 'full') {
     try { route = localStorage.getItem(ROUTE_KEY); } catch (e) {}
   }
-  setRoute(route === 'short' ? 'short' : 'full', false);
+  setRoute(route === 'short' || route === 'full' ? route : defaultRoute, false);
 
   // ---------- Gauge: sweep to the end stop and back when it first comes into view ----------
   const gauge = document.querySelector('.gauge');
