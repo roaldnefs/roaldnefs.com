@@ -396,7 +396,10 @@ body:has(.vcc) { overflow-x: clip; }
 .vcc .answer button { height: 2.25rem; padding-inline: 1rem; background: rgba(255, 255, 255, 0.1); color: var(--fg); font-size: 0.8125rem; font-weight: 600; text-transform: uppercase; transition: background-color 0.15s; }
 .vcc .answer button:hover { background: rgba(255, 255, 255, 0.18); }
 .vcc .answer .pts { margin-left: auto; color: var(--primary); font-family: var(--font-mono); font-size: 0.8125rem; }
-.vcc .answer-msg { margin: 0.5rem 0 0; min-height: 1.1rem; font-family: var(--font-mono); font-size: 0.8125rem; }
+/* .prose p outranks a single class, so the margin is set at the same depth;
+   an empty message takes no room until there is something to say */
+.vcc .prose .answer-msg { margin: 0.5rem 0 0; font-family: var(--font-mono); font-size: 0.8125rem; }
+.vcc .prose .answer-msg:empty { margin: 0; }
 .vcc .answer-msg.ok { color: var(--primary); }
 .vcc .answer-msg.no { color: var(--warning); }
 .vcc .mission li.ask.solved { background: rgb(var(--primary-rgb) / 0.08); }
@@ -515,6 +518,162 @@ body:has(.vcc) { overflow-x: clip; }
 .vcc .celebration.show { display: block; animation: reveal 0.9s var(--ease-out); }
 .vcc .celebration .title { margin-bottom: 0.25rem; color: #fff; font-size: 1.5rem; font-weight: 350; }
 .vcc .celebration p:last-child { margin-bottom: 0; }
+
+/* ---------- Think Like an Attacker ---------- */
+/* Hero: a kicker above the title, a glow behind it, stats and links as strips */
+.vcc .vcc-hero--attacker::before { content: ""; position: absolute; top: -2rem; left: 50%; z-index: -1; width: min(64rem, 100vw); height: 30rem; background: radial-gradient(ellipse 45% 50% at 50% 42%, rgb(var(--primary-rgb) / 0.22), transparent 72%); transform: translateX(-50%); pointer-events: none; }
+.vcc .hero-kicker { display: inline-flex; flex-wrap: wrap; justify-content: center; margin: 0 0 1.75rem; border: 1px solid rgb(var(--primary-rgb) / 0.4); background: rgba(4, 9, 15, 0.6); color: var(--primary); font-family: var(--font-mono); font-size: 0.6875rem; line-height: 1.75rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.vcc .hero-kicker span { padding-inline: 0.875rem; }
+.vcc .hero-kicker span + span { border-left: 1px solid rgb(var(--primary-rgb) / 0.4); }
+.vcc .hero-kicker span:first-child { background: var(--primary); color: var(--on-primary); font-weight: 700; }
+/* the title runs from the colour of the system to the colour of the person */
+.vcc .vcc-hero--attacker .vcc-title span { background-image: linear-gradient(90deg, var(--primary) 5%, #fff 50%, #f8c98a 95%); filter: drop-shadow(0 0 2.5rem rgb(var(--primary-rgb) / 0.35)); }
+.vcc .vcc-hero--attacker .lede { max-width: 36rem; }
+.vcc .vcc-hero--attacker .vcc-stats { display: inline-flex; gap: 0; margin-top: 3rem; border-block: 1px solid var(--line); }
+.vcc .vcc-hero--attacker .vcc-stats div { padding: 1rem 1.25rem; }
+.vcc .vcc-hero--attacker .vcc-stats div + div { border-left: 1px solid var(--line); }
+.vcc .vcc-hero--attacker .vcc-nav { display: inline-flex; gap: 0.125rem; padding: 0.25rem; border: 1px solid var(--line); background: var(--glass); }
+.vcc .vcc-hero--attacker .vcc-nav a { padding: 0.375rem 0.875rem; transition: color 0.15s, background-color 0.15s; }
+.vcc .vcc-hero--attacker .vcc-nav a:hover { background: rgba(255, 255, 255, 0.07); }
+@media (min-width: 640px) { .vcc .vcc-hero--attacker .vcc-stats div { padding: 1.125rem 2.5rem; } }
+
+/* Score gauge: one arc that runs from the colour of the system to the colour
+   of the person, with a mark at every rank and the score in the middle */
+.vcc .gauge--attacker { max-width: 16rem; filter: none; }
+.vcc .a-glow { fill: url(#aGlow); animation: a-breathe 5s ease-in-out infinite; transform-origin: 120px 120px; }
+@keyframes a-breathe { 50% { opacity: 0.55; transform: scale(0.96); } }
+.vcc .a-ticks { fill: none; stroke: rgba(255, 255, 255, 0.22); stroke-width: 4; stroke-dasharray: 0.3 1.7; }
+.vcc .a-marks path { stroke: rgba(255, 255, 255, 0.7); stroke-width: 1.5; }
+.vcc .a-marks path:last-child { stroke: #f8c98a; stroke-width: 2; }
+.vcc .a-face { fill: url(#aFace); stroke: rgb(var(--primary-rgb) / 0.22); }
+.vcc .a-orbit { fill: none; stroke: rgba(255, 255, 255, 0.16); stroke-dasharray: 1 9; stroke-linecap: round; transform-origin: 120px 120px; animation: a-orbit 60s linear infinite; }
+@keyframes a-orbit { to { transform: rotate(360deg); } }
+.vcc .gauge--attacker .g-track { stroke: rgba(255, 255, 255, 0.07); stroke-width: 6; stroke-linecap: round; }
+.vcc .gauge--attacker .g-fill { stroke: url(#aFill); stroke-width: 6; stroke-linecap: round; filter: drop-shadow(0 0 5px rgb(var(--primary-rgb) / 0.75)); }
+.vcc .gauge--attacker .g-needle { transform-origin: 120px 120px; }
+.vcc .a-dot { fill: #fff; filter: drop-shadow(0 0 5px #fff); }
+.vcc .a-dot-halo { fill: rgb(var(--primary-rgb) / 0.25); stroke: rgb(var(--primary-rgb) / 0.6); }
+.vcc .score .gauge--attacker .digits { inset: 0; justify-content: center; font-family: var(--font-sans); }
+.vcc .score .gauge--attacker .g-label { margin-bottom: 0.25rem; color: var(--primary); font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.16em; text-transform: uppercase; }
+.vcc .score .gauge--attacker .total { font-size: 3.25rem; font-weight: 250; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.vcc .score .gauge--attacker .of { margin-top: 0.375rem; font-family: var(--font-mono); font-size: 0.6875rem; }
+@media (prefers-reduced-motion: reduce) { .vcc .a-glow, .vcc .a-orbit { animation: none; } }
+
+/* "From car to web": the bridge after each block */
+.vcc .bridge { --tone: 248 201 138; margin: 3rem 0 1rem; padding: 1.25rem; border: 1px solid rgb(var(--tone) / 0.35); background: radial-gradient(ellipse 70% 90% at 100% 0%, rgb(var(--tone) / 0.1), transparent 70%), var(--glass); }
+.vcc .bridge-head { display: grid; gap: 0.75rem; margin-bottom: 1.25rem; }
+.vcc .prose .bridge-title { margin: 0; color: #fff; font-size: 1.375rem; font-weight: 350; line-height: 1.25; }
+.vcc .bridge-title span { display: block; margin-bottom: 0.25rem; color: rgb(var(--tone)); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; }
+.vcc .prose .bridge-tags { display: flex; flex-wrap: wrap; gap: 0.375rem; margin: 0; }
+.vcc .bridge-tags span, .vcc .prose .bridge-tags a { padding: 0.0625rem 0.5rem; border: 1px solid rgb(var(--primary-rgb) / 0.45); background: rgb(var(--primary-rgb) / 0.08); color: var(--primary); font-family: var(--font-mono); font-size: 0.6875rem; line-height: 1.6; }
+.vcc .prose .bridge-pairs { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.vcc .prose .bridge-pairs li { display: grid; gap: 1px; margin: 0; padding: 0; border: 1px solid var(--line); background: var(--line); }
+.vcc .prose .bridge-pairs p { margin: 0; padding: 0.75rem 0.875rem; background: #070b13; font-size: 0.9375rem; line-height: 1.55; }
+.vcc .bridge-pairs p span { display: block; margin-bottom: 0.125rem; font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.vcc .bridge-car { color: var(--muted); }
+.vcc .bridge-car span { color: var(--muted); }
+.vcc .bridge-web span { color: var(--primary); }
+.vcc .prose .bridge-note { margin: 1rem 0 0; color: var(--muted); font-size: 0.875rem; font-style: italic; }
+.vcc .bridge-ask { margin-top: 1.25rem; padding: 0.875rem 1rem; border-left: 2px solid rgb(var(--tone)); background: rgba(0, 0, 0, 0.35); }
+.vcc .bridge-ask span { display: block; color: rgb(var(--tone)); font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.vcc .prose .bridge-ask p { margin: 0; color: #fff; font-size: 1.0625rem; font-weight: 600; line-height: 1.45; }
+@media (min-width: 640px) {
+  .vcc .bridge { padding: 1.75rem; }
+  .vcc .prose .bridge-pairs li { grid-template-columns: 1fr 1fr; }
+}
+
+/* The six levers as a grid of cards */
+.vcc .levers { display: grid; gap: 0.75rem; margin: 1.5rem 0; }
+.vcc .lever { padding: 1rem 1.125rem; border: 1px solid var(--line); background: var(--glass); transition: border-color 0.2s; }
+.vcc .lever:hover { border-color: rgb(var(--primary-rgb) / 0.45); }
+.vcc .prose .lever-name { margin: 0 0 0.375rem; color: var(--primary); font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.vcc .prose .lever-quote { margin: 0; color: var(--fg); font-size: 0.9375rem; font-style: italic; line-height: 1.5; }
+@media (min-width: 640px) { .vcc .levers { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 860px) { .vcc .levers { grid-template-columns: repeat(3, 1fr); } }
+
+/* Example email inside a challenge, and a target file without a photo */
+.vcc .mail-figure { margin: 1.5rem 0; border: 1px solid rgb(var(--primary-rgb) / 0.3); }
+.vcc .mail-figure .mail-body p { margin-bottom: 0; }
+.vcc .target-main--plain { display: block; }
+.vcc .shot-narrow { max-width: 20rem; }
+.vcc .mail-figure .mail-time { white-space: nowrap; }
+.vcc .prose ul.score-sections li[hidden] { display: none; }
+/* four columns need room: the table scrolls sideways on a phone, like the other tables */
+.vcc .prose table.owasp { min-width: 46rem; }
+.vcc .prose table.owasp td:first-child { white-space: normal; min-width: 11rem; color: #fff; }
+.vcc .prose table.owasp td:nth-child(2) { white-space: nowrap; font-family: var(--font-mono); font-size: 0.875rem; }
+
+/* Overview: the session at a glance */
+.vcc .facts { display: grid; gap: 1px; margin: 1.5rem 0 2rem; border: 1px solid var(--line); background: var(--line); }
+.vcc .facts div { padding: 0.875rem 1rem; background: #070b13; }
+.vcc .facts dt { margin-bottom: 0.125rem; color: var(--primary); font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.vcc .facts dd { margin: 0; color: var(--fg); font-size: 0.9375rem; line-height: 1.5; }
+@media (min-width: 560px) { .vcc .facts { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 860px) { .vcc .facts { grid-template-columns: repeat(3, 1fr); } }
+
+/* Overview: each part of the simulated car next to its counterpart on the web */
+.vcc .map { margin: 1.5rem 0; border: 1px solid var(--line); background: var(--line); }
+.vcc .map-head { display: none; }
+.vcc .map-row { display: grid; gap: 1px; margin-top: 1px; }
+.vcc .map-row:first-of-type { margin-top: 0; }
+.vcc .prose .map-row p { position: relative; margin: 0; padding: 0.75rem 1rem; background: #070b13; color: var(--muted); font-size: 0.875rem; line-height: 1.5; }
+.vcc .map-row b { display: block; color: var(--fg); font-size: 0.9375rem; font-weight: 600; }
+.vcc .prose .map-row p:last-child { background: #0a1120; color: var(--fg-prose); }
+.vcc .map-row p:last-child b { color: var(--primary); }
+.vcc .map-row p:first-child::before, .vcc .map-row p:last-child::before { content: "Car"; display: block; color: var(--muted); font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.vcc .map-row p:last-child::before { content: "Web"; color: var(--primary); }
+@media (min-width: 640px) {
+  .vcc .map-head, .vcc .map-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; }
+  .vcc .map-head span { padding: 0.625rem 1rem; background: #0d1422; color: var(--muted); font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .vcc .map-head span:last-child { color: var(--primary); }
+  .vcc .map-row { margin-top: 1px; }
+  .vcc .map-row p:first-child::before, .vcc .map-row p:last-child::before { display: none; }
+  /* an arrow on the seam, pointing from the car to the web */
+  .vcc .map-row p:last-child::after { content: "\2192"; position: absolute; top: 50%; left: -0.75rem; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border: 1px solid var(--line); border-radius: 50%; background: #070b13; color: var(--primary); font-size: 0.75rem; transform: translateY(-50%); }
+}
+
+/* Part 1: small diagrams of the bus, two of them side by side */
+.vcc .diagram-pair { display: grid; gap: 0 1rem; }
+@media (min-width: 640px) { .vcc .diagram-pair { grid-template-columns: 1fr 1fr; } }
+.vcc .d-chip { fill: #16233f; stroke: var(--primary); }
+.vcc .d-chip-you { fill: #2a2216; stroke: #f8c98a; }
+.vcc .d-chiptext { fill: #fff; font-family: var(--font-mono); font-size: 12px; }
+.vcc .d-arrow { fill: var(--primary); }
+
+/* Per-challenge tags: an OWASP category in part 1, a skill in part 2 */
+.vcc .prose .ch-tags { display: flex; flex-wrap: wrap; gap: 0.375rem; margin: -0.25rem 0 1rem; }
+.vcc .ch-tags span, .vcc .prose .ch-tags a { padding: 0.0625rem 0.5rem; border: 1px solid rgb(var(--primary-rgb) / 0.35); background: rgb(var(--primary-rgb) / 0.06); color: var(--primary); font-family: var(--font-mono); font-size: 0.6875rem; line-height: 1.6; }
+.vcc .ch-tags--person span { border-color: rgba(248, 201, 138, 0.35); background: rgba(248, 201, 138, 0.06); color: #f8c98a; }
+
+/* A tag that names an OWASP category links to it */
+.vcc .prose .ch-tags a, .vcc .prose .bridge-tags a { font-weight: 400; text-decoration: none; transition: border-color 0.15s, background-color 0.15s, color 0.15s; }
+.vcc .ch-tags a b, .vcc .bridge-tags a b { margin-right: 0.25rem; color: #fff; font-weight: 400; }
+.vcc .ch-tags a::after, .vcc .bridge-tags a::after, .vcc .owasp-code b::after, .vcc table.owasp td:first-child a::after { content: "\2197"; margin-left: 0.375rem; opacity: 0.6; }
+.vcc .prose .ch-tags a:hover, .vcc .prose .bridge-tags a:hover { border-color: var(--primary); background: rgb(var(--primary-rgb) / 0.18); color: #fff; }
+
+/* The ten categories as a grid: the name goes to OWASP, the numbers to the challenge */
+.vcc .prose ol.owasp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; margin: 1.5rem 0; padding: 0; border: 1px solid var(--line); background: var(--line); list-style: none; }
+.vcc .prose ol.owasp-grid li { display: flex; flex-direction: column; gap: 0.75rem; margin: 0; padding: 0.875rem 1rem; background: #070b13; transition: background-color 0.2s; }
+.vcc .prose ol.owasp-grid li:hover { background: #0c1424; }
+.vcc .prose a.owasp-code { display: block; color: #fff; font-size: 0.875rem; font-weight: 600; line-height: 1.35; text-decoration: none; }
+.vcc .owasp-code b { display: block; margin-bottom: 0.25rem; color: var(--primary); font-family: var(--font-mono); font-size: 1.25rem; font-weight: 400; line-height: 1.2; }
+.vcc .prose a.owasp-code:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.vcc .prose .owasp-where { margin: auto 0 0; color: var(--muted); font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.5; }
+.vcc .owasp-where i { font-style: normal; opacity: 0.5; }
+.vcc .owasp-extra .owasp-code b { color: #f8c98a; }
+@media (min-width: 560px) { .vcc .prose ol.owasp-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 860px) { .vcc .prose ol.owasp-grid { grid-template-columns: repeat(5, 1fr); } }
+.vcc .prose table.owasp td:first-child a { color: #fff; }
+.vcc .prose table.owasp td:first-child a:hover { color: var(--primary); }
+
+/* Take-home questions */
+.vcc .prose ol.takehome { display: grid; gap: 0.75rem; margin: 1.5rem 0; padding: 0; list-style: none; }
+.vcc .prose ol.takehome li { margin: 0; padding: 0.875rem 1rem; border: 1px solid var(--line); border-left: 2px solid #f8c98a; background: var(--glass); }
+.vcc .takehome span { display: block; color: #f8c98a; font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.vcc .prose .takehome p { margin: 0; color: #fff; font-weight: 600; line-height: 1.45; }
+@media (min-width: 640px) { .vcc .prose ol.takehome { grid-template-columns: repeat(2, 1fr); } }
+.vcc .solution blockquote { margin: 0.75rem 0; }
+.vcc .solution blockquote p { margin: 0; }
 
 /* ---------- Motion ---------- */
 .vcc .rv { opacity: 0; transform: translateY(18px); transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out); }

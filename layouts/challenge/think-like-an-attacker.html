@@ -1,0 +1,908 @@
+{{ define "main" }}
+<article class="vcc" data-store="attacker-challenges" data-route="short">
+
+  <section class="vcc-hero vcc-hero--attacker">
+    <div class="hero-bus" id="heroBus" aria-hidden="true" data-words='["244  00 00 00 32 C8","From: Platform Security","0AA  00 00 00 00 19","Subject: Action required","Re: your pull request","188  03","git push origin main","7E8  03 7F 22 33","npm install","GET /api/orders/1042","Authorization: Bearer","Are you at your desk?","19 02 FF","LGTM, merging","Reply-To: noreply","Sent from my phone"]'></div>
+    <p class="hero-kicker"><span>Workshop</span><span>2 hours</span><span>OWASP Top 10:2025</span></p>
+    <h1 class="vcc-title">Think Like an <span>Attacker</span></h1>
+    <p class="lede">A hands-on security workshop for development teams. First you attack a simulated car, to see how an attacker tests a system. Then you write a pretext, to see how an attacker tests a person.</p>
+    <div class="hero-actions">
+      <a class="btn btn--lg" href="#part-1">Start with part 1</a>
+      <a class="btn btn--lg btn--ghost" href="https://roaldnefs.github.io/webusb-can/" target="_blank" rel="noopener">Launch simulator</a>
+    </div>
+    <dl class="vcc-stats">
+      <div><dd id="statChallenges">19</dd><dt>Challenges</dt></div>
+      <div><dd id="statObjectives">57</dd><dt>Objectives</dt></div>
+      <div><dd id="statPoints">825</dd><dt>Points</dt></div>
+    </dl>
+    <figure class="hero-shot">
+      <img src="/images/think-like-an-attacker/hero.png" width="1600" height="900" alt="The two targets of the workshop next to each other: the instrument cluster of the simulated car, and a phishing email about leaked credentials sent to a developer.">
+    </figure>
+    <nav class="vcc-nav" aria-label="On this page">
+      <a href="#start-here">Overview</a>
+      <a href="#part-1">Part 1: the system</a>
+      <a href="#part-2">Part 2: the person</a>
+      <a href="#take-home">Take-home</a>
+      <a href="#reference">Reference</a>
+    </nav>
+  </section>
+
+  <div class="prose">
+
+  <h2 id="start-here">Overview</h2>
+  <p>This page is the workbook for a two-hour session. The trainers introduce each block and add the stories from practice. You do the exercises here, in a browser and its developer tools.</p>
+  <dl class="facts">
+    <div><dt>Duration</dt><dd>2 hours, with one break</dd></div>
+    <div><dt>Audience</dt><dd>Developers. No security background needed</dd></div>
+    <div><dt>Format</dt><dd>Hands-on, in small groups</dd></div>
+    <div><dt>You need</dt><dd>A laptop with a browser. Nothing to install</dd></div>
+    <div><dt>Targets</dt><dd>A simulator, and one volunteer</dd></div>
+    <div><dt>Framework</dt><dd><a href="#owasp-map">OWASP Top 10:2025</a></dd></div>
+  </dl>
+
+  <h3 id="car-to-web">Why a car, if you build web applications?</h3>
+  <p>The simulated car is a small distributed system: components that send each other messages over a network and act on what they receive. A web application is the same thing with other names. Every part of the simulator has a counterpart you work with every day, and every weakness you find in the car exists in web applications too.</p>
+  <div class="map" role="table" aria-label="The simulated car next to a web application">
+    <div class="map-head" role="row"><span role="columnheader">In the simulated car</span><span role="columnheader">In your web application</span></div>
+    <div class="map-row" role="row"><p role="cell"><b>CAN bus</b>The network all parts of the car share</p><p role="cell"><b>The network</b>The traffic between browser, API and services</p></div>
+    <div class="map-row" role="row"><p role="cell"><b>Frame</b>One short message, with an ID and data bytes</p><p role="cell"><b>HTTP request</b>One call, with a URL and a body</p></div>
+    <div class="map-row" role="row"><p role="cell"><b>Instrument cluster</b>Shows what the frames tell it</p><p role="cell"><b>Frontend</b>Shows what the API tells it</p></div>
+    <div class="map-row" role="row"><p role="cell"><b>Diagnostic computer</b>Answers requests, some only after a key</p><p role="cell"><b>Backend or API</b>Answers requests, some only after login</p></div>
+    <div class="map-row" role="row"><p role="cell"><b>Sniffer and Send bar</b>Read the traffic, send your own frame</p><p role="cell"><b>Network tab and curl</b>Read the traffic, send your own request</p></div>
+    <div class="map-row" role="row"><p role="cell"><b>Security Access</b>A seed and a key before protected functions</p><p role="cell"><b>Authentication</b>A login or token before protected endpoints</p></div>
+    <div class="map-row" role="row"><p role="cell"><b>Trouble codes</b>The record of what went wrong</p><p role="cell"><b>Logs and alerts</b>The record of what went wrong</p></div>
+  </div>
+  <p>After each block a panel called <a href="#bridge-1">From car to web</a> makes this translation for what you just did, and names the <a href="#owasp">OWASP Top 10</a> categories it belongs to. The simulator itself is described on the <a href="{{ "/playground/virtual-cluster/" | relURL }}">Virtual Cluster page</a>.</p>
+  <h3 id="structure">How the session is built</h3>
+  <p>In <strong>part 1</strong> the target is a simulated car dashboard. You read its network, send it forged messages and take a secret out of its code. There is no login page and no framework in the way, so each weakness is easy to see. After every block you translate what you did to web applications, and then to your own code.</p>
+  <p>In <strong>part 2</strong> the target is a person who volunteered for it. You write the message an attacker would send them, review the message of another group, and work out what would have stopped both.</p>
+  <ol class="loop">
+    <li><span class="loop-num">01</span><strong>Listen</strong><p>Read what the system gives away.</p></li>
+    <li><span class="loop-num">02</span><strong>Speak</strong><p>Send it something forged.</p></li>
+    <li><span class="loop-num">03</span><strong>Break in</strong><p>Take the secret, hide the traces.</p></li>
+    <li><span class="loop-num">04</span><strong>Pretext</strong><p>Do the same to a person.</p></li>
+    <li class="loop-end"><span class="loop-num">05</span><strong>Defend</strong><p>Write down what stops it.</p></li>
+  </ol>
+  <p>You work together in both parts. The trainers form the groups at the start of the session.</p>
+
+  <h2 id="route">Choose your route</h2>
+  <p>The session route has what fits in two hours. The other route adds four challenges for groups that finish early, or for afterwards. You can switch at any time and your progress is kept.</p>
+  <div class="routes" role="radiogroup" aria-label="Route">
+    <button type="button" class="route" role="radio" aria-checked="true" data-route="short">
+      <span class="route-name">Session</span>
+      <span class="route-meta" id="routeShortMeta">15 challenges</span>
+      <span class="route-desc">Both parts, as done in the room.</span>
+      <span class="route-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    </button>
+    <button type="button" class="route" role="radio" aria-checked="false" data-route="full">
+      <span class="route-name">With extras</span>
+      <span class="route-meta" id="routeFullMeta">19 challenges</span>
+      <span class="route-desc">Adds odometer fraud, fuzzing, the VIN and fingerprinting.</span>
+      <span class="route-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </button>
+  </div>
+
+  <h2 id="score">Your score</h2>
+  <p>Tick an objective when you have done it. Questions with an answer box are checked by the page, the rest you tick yourself. Your progress is stored in this browser only and is not sent anywhere.</p>
+  <div class="score" data-ranks='[[0,"Bystander"],[0.15,"Eavesdropper"],[0.35,"Spoofer"],[0.55,"Intruder"],[0.80,"Pretexter"],[1,"Defender"]]'>
+    <button class="reset" id="scoreReset" type="button">Reset all</button>
+    <div class="gauge gauge--attacker">
+      <svg viewBox="0 0 240 240" aria-hidden="true">
+        <defs>
+          <radialGradient id="aFace" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#16213a"/><stop offset=".65" stop-color="#0a101c"/><stop offset="1" stop-color="#05080e"/></radialGradient>
+          <linearGradient id="aFill" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="210" y2="0"><stop offset="0" stop-color="#3f6bf5"/><stop offset=".45" stop-color="#7aa2ff"/><stop offset=".75" stop-color="#e6eeff"/><stop offset="1" stop-color="#f8c98a"/></linearGradient>
+          <radialGradient id="aGlow"><stop offset="0" stop-color="#7aa2ff" stop-opacity=".3"/><stop offset="1" stop-color="#7aa2ff" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle class="a-glow" cx="120" cy="120" r="118"/>
+        <path class="a-ticks" d="M23.9 175.5A111 111 0 1 1 216.1 175.5" pathLength="120"/>
+        <g class="a-marks"><path d="M15.6 109.0L3.6 107.8"/><path d="M58.3 35.1L51.2 25.3"/><path d="M141.8 17.3L144.3 5.6"/><path d="M219.9 87.6L231.3 83.8"/><path d="M210.9 172.5L221.3 178.5"/></g>
+        <circle class="a-face" cx="120" cy="120" r="88"/>
+        <circle class="a-orbit" cx="120" cy="120" r="78"/>
+        <path class="g-track" d="M33.4 170.0A100 100 0 1 1 206.6 170.0" pathLength="100"/>
+        <path class="g-fill" id="scoreFill" d="M33.4 170.0A100 100 0 1 1 206.6 170.0" pathLength="100" stroke-dasharray="0 100"/>
+        <g class="g-needle" id="scoreNeedle"><circle class="a-dot-halo" cx="120" cy="20" r="10"/><circle class="a-dot" cx="120" cy="20" r="4.5"/></g>
+      </svg>
+      <div class="digits">
+        <span class="g-label">Score</span>
+        <span class="total" id="scoreTotal">0</span>
+        <span class="of">of <span id="scoreMax">0</span> points</span>
+      </div>
+    </div>
+    <div class="score-side">
+      <p class="eyebrow">Your rank</p>
+      <p class="rank" id="scoreRank">Bystander</p>
+      <p class="count"><span id="scoreCount">0</span> of <span id="scoreOf">0</span> objectives done</p>
+      <ul class="score-sections" id="scoreSections"></ul>
+    </div>
+    <div class="celebration" id="celebration" role="status" aria-live="polite" data-title-full="Defender" data-text-full="Every challenge done, extras included. You tested a system and a person the way an attacker would, and wrote down what stops both." data-title-short="Session complete" data-text-short="You went through both parts, the system and the person. Switch to the route with extras for four more challenges on the simulator.">
+      <p class="title" id="celebrationTitle">Defender</p>
+      <p id="celebrationText">You tested a system and a person the way an attacker would.</p>
+    </div>
+  </div>
+
+  <!-- ============ PART 1 ============ -->
+  <h2 id="part-1">Part 1: the system</h2>
+  <p>The target is a small simulated car: an engine, a gearbox, four doors, an instrument cluster and one diagnostic computer.</p>
+
+  <h3 id="can-bus">The car network in short</h3>
+  <p>A modern car has dozens of small computers: one for the engine, one for the brakes, one for the doors, one for the dashboard. Connecting each of them to every other one would take far too much wiring. So they all share one pair of wires, the <strong>CAN bus</strong> (Controller Area Network).</p>
+  <figure class="diagram">
+    <div class="diagram-scroll">
+    <svg viewBox="0 0 800 250" role="img" aria-labelledby="net-title net-desc">
+      <title id="net-title">One shared network in the car</title>
+      <desc id="net-desc">Engine, brakes, doors and the diagnostic computer are all connected to one line, the CAN bus. The instrument cluster is connected to the same line, and so are you with the simulator.</desc>
+      <path class="d-stub1" d="M130 70V125M310 70V125M490 70V125M670 70V125M310 125V180M560 125V180"/>
+      <path class="d-bus d-glow" d="M60 125H740"/>
+      <path class="d-flow" d="M60 125H740"/>
+      <g class="d-term1"><rect x="52" y="118" width="8" height="14"/><rect x="740" y="118" width="8" height="14"/></g>
+      <g class="d-dot1"><circle cx="130" cy="125" r="3.5"/><circle cx="310" cy="125" r="3.5"/><circle cx="490" cy="125" r="3.5"/><circle cx="670" cy="125" r="3.5"/><circle cx="560" cy="125" r="3.5"/></g>
+      <rect class="d-ecu " x="80" y="40" width="100" height="30"/><text class="d-text" text-anchor="middle" x="130" y="60">Engine</text><rect class="d-ecu " x="260" y="40" width="100" height="30"/><text class="d-text" text-anchor="middle" x="310" y="60">Brakes</text><rect class="d-ecu " x="440" y="40" width="100" height="30"/><text class="d-text" text-anchor="middle" x="490" y="60">Doors</text><rect class="d-ecu " x="610" y="40" width="120" height="30"/><text class="d-text" text-anchor="middle" x="670" y="60">Diagnostics</text>
+      <rect class="d-ecu d-target d-glow" x="250" y="180" width="140" height="30"/><text class="d-text" text-anchor="middle" x="320" y="200">Instrument cluster</text>
+      <rect class="d-ecu d-you" x="510" y="180" width="100" height="30"/><text class="d-text" text-anchor="middle" x="560" y="200">You</text>
+      <text class="d-label" x="60" y="108">CAN bus</text>
+      <text class="d-legend" text-anchor="middle" x="320" y="232">shows what the frames tell it</text>
+      <text class="d-legend" text-anchor="middle" x="560" y="232">the simulator puts you here</text>
+    </svg>
+    </div>
+    <figcaption>One line that every computer in the car is connected to. In the simulator you are connected to it too.</figcaption>
+  </figure>
+  <p>On that bus the computers talk in short messages called <strong>frames</strong>. A frame has an <strong>ID</strong> that says what the message is about, such as speed or the doors, and up to 8 bytes of data. The length of the data is called the <strong>DLC</strong>. This is one frame, the way the simulator shows it:</p>
+  <div class="frame" role="img" aria-label="A frame with ID 244, a DLC of 8 and the eight data bytes 00 00 00 1A 2B 00 05 34.">
+    <span class="hl">244<small>ID: what it is about</small></span>
+    <span class="hl">8<small>DLC: number of bytes</small></span>
+    <span class="hl grow">00 00 00 1A 2B 00 05 34<small>Data: up to 8 bytes, here the speed</small></span>
+  </div>
+  <p>CAN was designed in the 1980s for a closed car, where every device on the wire could be trusted. That gives it two properties that matter for everything that follows:</p>
+  <ul>
+    <li><strong>Every device receives every frame.</strong> A frame is broadcast to the whole bus and is not encrypted. Each device picks out the IDs it needs.</li>
+    <li><strong>A frame does not say who sent it.</strong> There is no sender address and no signature. Any device can send any ID.</li>
+  </ul>
+  <div class="diagram-pair">
+    <figure class="diagram">
+      <div class="diagram-scroll">
+      <svg viewBox="0 0 400 290" role="img" aria-labelledby="hear-title hear-desc">
+        <title id="hear-title">Every device receives every frame</title>
+        <desc id="hear-desc">The engine sends a frame with ID 0AA onto the bus. The cluster, the doors and you all receive the same frame.</desc>
+        <text class="d-label" x="30" y="28">1 · Everyone hears it</text>
+        <path class="d-stub1" d="M200 85V150M90 150V212M200 150V212M310 150V212"/>
+        <path class="d-bus d-glow" d="M30 150H370"/>
+        <path class="d-arrow" d="M90 220l-5 -8h10Z"/><path class="d-arrow" d="M200 220l-5 -8h10Z"/><path class="d-arrow" d="M310 220l-5 -8h10Z"/>
+        <rect class="d-ecu " x="150" y="55" width="100" height="30"/><text class="d-text" text-anchor="middle" x="200" y="75">Engine</text>
+        <rect class="d-chip" x="177" y="105" width="46" height="20" rx="2"/><text class="d-chiptext" text-anchor="middle" x="200" y="119">0AA</text><rect class="d-chip" x="67" y="172" width="46" height="20" rx="2"/><text class="d-chiptext" text-anchor="middle" x="90" y="186">0AA</text><rect class="d-chip" x="177" y="172" width="46" height="20" rx="2"/><text class="d-chiptext" text-anchor="middle" x="200" y="186">0AA</text>
+        <rect class="d-chip" x="287" y="172" width="46" height="20" rx="2"/><text class="d-chiptext" text-anchor="middle" x="310" y="186">0AA</text><rect class="d-ecu d-target" x="40" y="220" width="100" height="30"/><text class="d-text" text-anchor="middle" x="90" y="240">Cluster</text><rect class="d-ecu " x="150" y="220" width="100" height="30"/><text class="d-text" text-anchor="middle" x="200" y="240">Doors</text><rect class="d-ecu d-you" x="260" y="220" width="100" height="30"/><text class="d-text" text-anchor="middle" x="310" y="240">You</text>
+      </svg>
+      </div>
+      <figcaption>The engine sends its RPM once. Every device on the bus gets it, and so do you.</figcaption>
+    </figure>
+    <figure class="diagram">
+      <div class="diagram-scroll">
+      <svg viewBox="0 0 400 290" role="img" aria-labelledby="who-title who-desc">
+        <title id="who-title">A frame does not say who sent it</title>
+        <desc id="who-desc">The engine and you both send a frame with ID 0AA. The cluster receives two frames that look the same and cannot tell which one is real.</desc>
+        <text class="d-label" x="30" y="28">2 · Nobody knows who said it</text>
+        <path class="d-stub1" d="M110 85V150M200 150V212"/>
+        <path class="d-stub2" d="M290 85V150"/>
+        <path class="d-bus d-glow" d="M30 150H370"/>
+        <path class="d-arrow" d="M200 220l-5 -8h10Z"/>
+        <rect class="d-ecu " x="60" y="55" width="100" height="30"/><text class="d-text" text-anchor="middle" x="110" y="75">Engine</text><rect class="d-ecu d-you" x="240" y="55" width="100" height="30"/><text class="d-text" text-anchor="middle" x="290" y="75">You</text>
+        <rect class="d-chip" x="87" y="105" width="46" height="20" rx="2"/><text class="d-chiptext" text-anchor="middle" x="110" y="119">0AA</text><rect class="d-chip d-chip-you" x="267" y="105" width="46" height="20" rx="2"/><text class="d-chiptext" text-anchor="middle" x="290" y="119">0AA</text><rect class="d-chip" x="146" y="172" width="46" height="20" rx="2"/><text class="d-chiptext" text-anchor="middle" x="169" y="186">0AA</text><rect class="d-chip d-chip-you" x="208" y="172" width="46" height="20" rx="2"/><text class="d-chiptext" text-anchor="middle" x="231" y="186">0AA</text>
+        <rect class="d-ecu d-target" x="150" y="220" width="100" height="30"/><text class="d-text" text-anchor="middle" x="200" y="240">Cluster</text>
+        <text class="d-legend" text-anchor="middle" x="200" y="274">two frames that look the same</text>
+      </svg>
+      </div>
+      <figcaption>Your frame has the same ID as the one from the engine. The cluster cannot tell them apart.</figcaption>
+    </figure>
+  </div>
+  <p>That is all you need for this session. The Virtual Cluster page has the full explanation, with more diagrams: <a href="{{ "/playground/virtual-cluster/#can-primer" | relURL }}">An introduction to CAN</a>.</p>
+
+  <h3 id="launch">Launch the simulator</h3>
+  <p>The simulator is <a href="https://github.com/roaldnefs/webusb-can" target="_blank" rel="noopener">webusb-can</a>, a CAN tool that runs in the browser. Open it in a second window and keep this page next to it.</p>
+  <p><a class="btn" href="https://roaldnefs.github.io/webusb-can/" target="_blank" rel="noopener">Launch simulator</a></p>
+  <dl class="steps">
+    <dt>01</dt><dd>Open the simulator on a laptop. Any modern browser works. If a "WebUSB not supported" notice appears, close it: the simulator does not need it.</dd>
+    <dt>02</dt><dd>Click <strong>Start simulator</strong> in the top bar. You don't need <em>Connect device</em>, that is for a real USB adapter.</dd>
+    <dt>03</dt><dd>Drive with the arrow keys: <kbd>↑</kbd> accelerate, <kbd>↓</kbd> brake, <kbd>←</kbd> <kbd>→</kbd> turn signals.</dd>
+    <dt>04</dt><dd>Switch off <strong>Bogus traffic</strong> in the <em>Simulated car</em> panel. It adds decoy frames, and in this session you only need the real ones.</dd>
+  </dl>
+  <figure class="shot">
+    <img src="/images/virtual-cluster/ui-car.png" width="963" height="635" loading="lazy" alt="The Simulated car panel: a rev counter and a speedometer, a display with gear, doors and odometer, four warning lamps, and buttons for signals, brake, accelerate and doors.">
+    <figcaption>The car. Rev counter on the left, speedometer on the right, four warning lamps under the display. <strong>Bogus traffic</strong> is the checkbox at the bottom.</figcaption>
+  </figure>
+  <p>Every challenge has hints and a full solution. The <a href="{{ "/playground/virtual-cluster/" | relURL }}">Virtual Cluster page</a> has a longer introduction to CAN and a tour of the whole tool.</p>
+
+  <!-- ============ SECTION 1 ============ -->
+  <header class="section-head" data-num="01">
+    <p class="eyebrow section-label">Block 1 · The system talks out loud</p>
+    <h2 id="section-1" class="vcc-section-title">Listen</h2>
+  </header>
+  <p>In this block you only watch. The large panel on the right of the simulator has two views of the same traffic. The <strong>Log</strong> lists every frame in order. The <strong>Sniffer</strong> keeps one row per ID and lights up a byte when it changes.</p>
+  <figure class="shot">
+    <img src="/images/virtual-cluster/ui-sniffer.png" width="1611" height="519" loading="lazy" alt="The Sniffer view: one row per ID with the columns Cycle, Count, DLC, Data and ASCII. Some data bytes are highlighted.">
+    <figcaption>The <strong>Sniffer</strong>. <em>Cycle</em> is the time between two frames of the same ID, in milliseconds. A byte lights up when it has just changed.</figcaption>
+  </figure>
+
+  <article class="challenge" data-min="2" data-short>
+  <h3 id="challenge-01">Challenge 01 // First contact</h3>
+  <p class="ch-tags"><a href="https://owasp.org/Top10/2025/A04_2025-Cryptographic_Failures/" target="_blank" rel="noopener" title="OWASP Top 10:2025, A04: Cryptographic Failures"><b>A04</b> Cryptographic Failures</a></p>
+  <p>Start the simulator, open the <strong>Sniffer</strong> and look at the traffic. Then hold <kbd>↑</kbd> and watch which rows start to move. Notice what you did not have to do: log in, ask permission or decrypt anything.</p>
+  <p class="criterion"><span>Done when</span> you can point at the frame that carries the speed of the car.</p>
+  <ul class="mission">
+    <li><label><input type="checkbox"><span class="task">Start the simulator and see frames arrive</span><span class="pts">+10</span></label></li>
+    <li><label><input type="checkbox"><span class="task">Find one ID that repeats many times a second, and one that shows up about once a second</span><span class="pts">+10</span></label></li>
+    <li class="ask" data-answer="251cd365f3cbd78dd8f4f673ce7f05e4e9d10b5c30f066fe0a9cd8a1c0beb15c" data-mode="loose"><input type="checkbox" hidden><div class="task">Which ID carries <strong>vehicle speed</strong>?</div><form class="answer"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. 7DF" aria-label="Your answer"><button type="submit">Check</button><span class="pts">+15</span></form><p class="answer-msg" aria-live="polite"></p></li>
+  </ul>
+  <div class="help">
+    <details class="hint"><summary>Hint 1</summary><div><p>Use the Sniffer, not the Log. A small number in the <em>Cycle</em> column means the frame is sent often.</p></div></details>
+    <details class="hint"><summary>Hint 2</summary><div><p>Speed keeps changing for a moment after you let go of the accelerator. Look for a row where two bytes next to each other climb and fall smoothly.</p></div></details>
+    <details class="solution"><summary>Show full solution</summary><div><p>Click <b>Start simulator</b> and open the <b>Sniffer</b>. The fastest frames arrive about every 20 ms, the slowest about once a second. Hold <kbd>↑</kbd>: speed is on <code>244</code>, where bytes 3 and 4 rise and fall with the needle.</p></div></details>
+  </div>
+  <div class="recap" hidden><p class="recap-label">What just happened</p><p>You found a signal by changing one thing and watching what moved. On the web this is the Network tab of your browser while you click through an application: every request and every response is there to read.</p></div>
+  </article>
+
+  <article class="challenge" data-min="3" data-short>
+  <h3 id="challenge-02">Challenge 02 // Decode the dials</h3>
+  <p class="ch-tags"><a href="https://owasp.org/Top10/2025/A04_2025-Cryptographic_Failures/" target="_blank" rel="noopener" title="OWASP Top 10:2025, A04: Cryptographic Failures"><b>A04</b> Cryptographic Failures</a></p>
+  <p>Now turn bytes into numbers. Speed is one 16-bit number in bytes 3 and 4 of frame <code>244</code>, counting from 0, high byte first. Engine RPM is a single byte: byte 4 of frame <code>0AA</code>. </p>
+  <p>You cannot read a value that keeps moving, so use the two moments when the car stands still on the dial. Hold <kbd>↑</kbd> until the speed needle stops at the end of the dial, at <strong>200 km/h</strong>, and keep holding: the speed bytes now hardly move. For RPM, let the car roll to a stop: the engine idles at about <strong>800 RPM</strong>. Convert the hex to decimal and compare it with the dial.</p>
+  <p class="criterion"><span>Done when</span> you can turn the raw bytes of both frames into the numbers on the dials.</p>
+  <ul class="mission">
+    <li class="ask" data-answer="a58ddeed140eca4e6704b263f78f195e94ef11bbe9a80730f18630ee570fc91e" data-mode="loose"><input type="checkbox" hidden><div class="task">By what number do you divide the raw speed value to get <strong>km/h</strong>?</div><form class="answer"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="a number" aria-label="Your answer"><button type="submit">Check</button><span class="pts">+15</span></form><p class="answer-msg" aria-live="polite"></p></li>
+    <li class="ask" data-answer="ee2cf559e794f00ad2cfbe25608676953a6c15ed3a4b7025326d12e36abe2dba" data-mode="loose"><input type="checkbox" hidden><div class="task">How many RPM does <strong>one count</strong> of the RPM byte represent?</div><form class="answer"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="a number" aria-label="Your answer"><button type="submit">Check</button><span class="pts">+15</span></form><p class="answer-msg" aria-live="polite"></p></li>
+  </ul>
+  <div class="help">
+    <details class="hint"><summary>Hint 1</summary><div><p>Type <code>244</code> in the filter box of the Log to see only the speed frame. At top speed byte 3 stays the same and byte 4 only moves a few steps. Read them as one number: the browser console converts hex for you, type <code>0x4E20</code> and press Enter.</p></div></details>
+    <details class="hint"><summary>Hint 2</summary><div><p>At idle the RPM byte reads <code>19</code>, which is 25 in decimal. Divide the 800 RPM on the dial by it. The answer is a power of two.</p></div></details>
+    <details class="solution"><summary>Show full solution</summary><div><p>At top speed bytes 3 and 4 of <code>244</code> read about <code>4E 20</code>. That is 20000 for 200 km/h, so the raw value is km/h times <b>100</b>. At idle byte 4 of <code>0AA</code> reads about <code>19</code>, which is 25, and 25 times <b>32</b> is 800 RPM.</p></div></details>
+  </div>
+  <div class="recap" hidden><p class="recap-label">What just happened</p><p>Nobody gave you documentation, and you did not need it. The same goes for an undocumented API: the field names and values in a response are enough to work out what it does.</p></div>
+  </article>
+
+  <article class="challenge" data-min="4" data-short>
+  <h3 id="challenge-03">Challenge 03 // Count and check</h3>
+  <p class="ch-tags"><a href="https://owasp.org/Top10/2025/A08_2025-Software_or_Data_Integrity_Failures/" target="_blank" rel="noopener" title="OWASP Top 10:2025, A08: Software or Data Integrity Failures"><b>A08</b> Integrity Failures</a></p>
+  <p>Look at the last two bytes of the speed frame. They change on every frame, even when the car stands still. Bytes are counted from 0, so the eight bytes of a frame are bytes 0 to 7. Byte 6 is a <strong>counter</strong>: it goes up by one with every frame and then starts again. Byte 7 is a <strong>checksum</strong>: the XOR of bytes 0 to 6, so a receiver can spot a frame that was damaged on the way.</p>
+  <ol>
+    <li>Type <code>244</code> in the filter box of the Log and click <strong>Pause</strong>.</li>
+    <li>Read byte 6 down a few rows and watch it count.</li>
+    <li>Pick one row and check byte 7 yourself. Copy the first seven bytes into the browser console (<kbd>F12</kbd>), like this for the frame <code>00 00 00 1A 2B 00 05 34</code>:</li>
+  </ol>
+  <div class="code">
+    <div class="code-head"><span>javascript</span></div>
+<pre>(<span class="p">0x00 ^ 0x00 ^ 0x00 ^ 0x1A ^ 0x2B ^ 0x00 ^ 0x05</span>).toString(16)   <span class="c">// "34"</span></pre>
+  </div>
+  <p class="criterion"><span>Done when</span> you can predict the last two bytes of a speed frame before it is sent.</p>
+  <ul class="mission">
+    <li class="ask" data-answer="c8be1af8da3872e90e6685fd08cb7aecf066792862917ed835f54e5f03d19f60 0ad45df40c89b465e7b2d795abf087f025f0b64d1bedf27a25a70dee73b27e8c 7b8a2051d4aa34b9319c9d2a3b4a681e1958608c214f39c992b0d5b8af973489" data-mode="loose"><input type="checkbox" hidden><div class="task">What is the highest value the counter reaches before it wraps back to 0?</div><form class="answer"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="a number" aria-label="Your answer"><button type="submit">Check</button><span class="pts">+15</span></form><p class="answer-msg" aria-live="polite"></p></li>
+    <li class="ask" data-answer="0a20c6b525c6f086ebc33b100f3406205635319bb339a66f492e977206f35565" data-mode="loose"><input type="checkbox" hidden><div class="task">Here are the first seven bytes of a speed frame, bytes 0 to 6: <code>00 00 00 4E 20 00 07</code>. The eighth and last byte, the checksum, is left out. What is it? (hex)</div><form class="answer"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="2 hex digits" aria-label="Your answer"><button type="submit">Check</button><span class="pts">+20</span></form><p class="answer-msg" aria-live="polite"></p></li>
+    <li><label><input type="checkbox"><span class="task">Recompute byte 7 of one paused frame yourself and get the same value</span><span class="pts">+15</span></label></li>
+  </ul>
+  <div class="help">
+    <details class="hint"><summary>Hint 1</summary><div><p>The counter is one hex digit, so it has sixteen values. Give the highest one as a decimal number or in hex.</p></div></details>
+    <details class="hint"><summary>Hint 2</summary><div><p>Zero bytes change nothing in an XOR, so you only need the bytes that are not zero: <code>(0x4E ^ 0x20 ^ 0x07).toString(16)</code>.</p></div></details>
+    <details class="solution"><summary>Show full solution</summary><div><p>Byte 6 counts from 0 to 15 (<code>0F</code>) and wraps. Byte 7 is the XOR of bytes 0 to 6: for <code>00 00 00 4E 20 00 07</code> that is <code>69</code>. There is no secret in that calculation, so anyone who can read a frame can also make a valid one.</p></div></details>
+  </div>
+  <div class="recap" hidden><p class="recap-label">What just happened</p><p>The checksum catches accidents, not attackers, because there is no secret in it. On the web this is a cookie or token that is encoded but not signed: you can read it, change it, and it still looks valid.</p></div>
+  </article>
+
+  <aside class="bridge" aria-labelledby="bridge-1">
+    <div class="bridge-head">
+      <p class="bridge-title" id="bridge-1"><span>From car to web</span>The system talks out loud</p>
+      <p class="bridge-tags"><a href="https://owasp.org/Top10/2025/A04_2025-Cryptographic_Failures/" target="_blank" rel="noopener" title="OWASP Top 10:2025, A04: Cryptographic Failures"><b>A04</b> Cryptographic Failures</a><a href="https://owasp.org/Top10/2025/A08_2025-Software_or_Data_Integrity_Failures/" target="_blank" rel="noopener" title="OWASP Top 10:2025, A08: Software or Data Integrity Failures"><b>A08</b> Integrity Failures</a></p>
+    </div>
+    <ol class="bridge-pairs">
+      <li><p class="bridge-car"><span>Car</span>Every frame on the bus can be read by anything that is connected to it.</p><p class="bridge-web"><span>Web</span>The bus is the traffic between browser and server. Whoever reads along sees everything that is not encrypted.</p></li>
+      <li><p class="bridge-car"><span>Car</span>A frame tells you more than the dial shows: exact values, counters, internals.</p><p class="bridge-web"><span>Web</span>An API response with more fields than the page displays. The frontend hides them, the Network tab does not.</p></li>
+      <li><p class="bridge-car"><span>Car</span>Anyone can recompute the XOR checksum.</p><p class="bridge-web"><span>Web</span>A cookie or token without a signature: readable, changeable and still accepted.</p></li>
+    </ol>
+    <div class="bridge-ask"><span>Your own code</span><p>Which of our endpoints returns more than the frontend needs?</p></div>
+  </aside>
+
+  <!-- ============ SECTION 2 ============ -->
+  <header class="section-head" data-num="02">
+    <p class="eyebrow section-label">Block 2 · The system believes anyone</p>
+    <h2 id="section-2" class="vcc-section-title">Speak</h2>
+  </header>
+  <p>Now you send frames yourself, with the <strong>Send bar</strong> at the bottom of the simulator. Fill in the ID and the data bytes in hex and click <strong>Send</strong>. The cluster shows what you send, but falls back to the real value within a fraction of a second. Most challenges therefore need <strong>Repeat</strong>, which keeps sending the frame at the interval in <em>Every (ms)</em>. To repeat two frames at the same time, save them in the <strong>Signals</strong> tab on the left.</p>
+  <figure class="shot">
+    <img src="/images/virtual-cluster/ui-send.png" width="1587" height="132" loading="lazy" alt="The Send bar with fields for ID, DLC and data, a Send button, an interval in milliseconds and a Repeat button.">
+    <figcaption>The <strong>Send bar</strong>. <strong>Send</strong> sends one frame, <strong>Repeat</strong> keeps going until you click it again.</figcaption>
+  </figure>
+
+  <article class="challenge" data-min="3" data-short>
+  <h3 id="challenge-04">Challenge 04 // Turn signals</h3>
+  <p class="ch-tags"><a href="https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/" target="_blank" rel="noopener" title="OWASP Top 10:2025, A01: Broken Access Control"><b>A01</b> Broken Access Control</a><a href="https://owasp.org/Top10/2025/A05_2025-Injection/" target="_blank" rel="noopener" title="OWASP Top 10:2025, A05: Injection"><b>A05</b> Injection</a></p>
+  <p>Some frames are only sent when something happens. The frame for the indicator arrows is one of them, so you won't see it while the car is idle. Make it appear, read it, then send it yourself.</p>
+  <p class="criterion"><span>Done when</span> the arrows blink because of frames you sent, not because of the arrow keys.</p>
+  <ul class="mission">
+    <li class="ask" data-answer="5319566d8d378ab9f713a222f264212582e51ed63d6cfc6b3f10ba7a0fb899c2" data-mode="loose"><input type="checkbox" hidden><div class="task">Which ID drives the indicator arrows?</div><form class="answer"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. 7DF" aria-label="Your answer"><button type="submit">Check</button><span class="pts">+15</span></form><p class="answer-msg" aria-live="polite"></p></li>
+    <li><label><input type="checkbox"><span class="task">Light the <strong>left</strong> arrow with your own frame</span><span class="pts">+15</span></label></li>
+    <li><label><input type="checkbox"><span class="task">Hazards: both arrows at once</span><span class="pts">+15</span></label></li>
+  </ul>
+  <div class="help">
+    <details class="hint"><summary>Hint 1</summary><div><p>Press <kbd>←</kbd> and look in the Sniffer for an ID that was not there a moment ago.</p></div></details>
+    <details class="hint"><summary>Hint 2</summary><div><p>The frame has one data byte, and left and right are two separate bits in it. Repeat your frame every 100 ms.</p></div></details>
+    <details class="solution"><summary>Show full solution</summary><div><p>Press <kbd>←</kbd> to make <code>188</code> appear. Bit 0 of byte 0 is the left arrow and bit 1 the right. Repeat <code>188: 01</code> for left and <code>188: 03</code> for both, every 100 ms.</p></div></details>
+  </div>
+  <div class="recap" hidden><p class="recap-label">What just happened</p><p>The cluster acted on your frame because the ID was right. It never asked who sent it. On the web this is an API call with the ID of someone else's order in it, to an endpoint that does not check whose order it is.</p></div>
+  </article>
+
+  <article class="challenge" data-min="3" data-short>
+  <h3 id="challenge-05">Challenge 05 // Pin the RPM</h3>
+  <p class="ch-tags"><a href="https://owasp.org/Top10/2025/A05_2025-Injection/" target="_blank" rel="noopener" title="OWASP Top 10:2025, A05: Injection"><b>A05</b> Injection</a><a href="https://owasp.org/Top10/2025/A08_2025-Software_or_Data_Integrity_Failures/" target="_blank" rel="noopener" title="OWASP Top 10:2025, A08: Software or Data Integrity Failures"><b>A08</b> Integrity Failures</a></p>
+  <p>In challenge 02 you decoded the RPM frame: byte 4 of <code>0AA</code>, times 32. Now write one. Divide the RPM you want by 32, convert it to hex and put it in byte 4, with four zero bytes in front. The real engine computer keeps sending its own value, so you have to send more often: repeat yours every 20 ms.</p>
+  <p class="criterion"><span>Done when</span> the rev needle stays where you put it, not where the engine wants it.</p>
+  <ul class="mission">
+    <li><label><input type="checkbox"><span class="task">Hold the rev needle in the red zone with a frame of your own</span><span class="pts">+15</span></label></li>
+    <li><label><input type="checkbox"><span class="task">Hold a steady 800 RPM while you floor the accelerator</span><span class="pts">+20</span></label></li>
+  </ul>
+  <div class="help">
+    <details class="hint"><summary>Hint 1</summary><div><p>Five bytes are enough: four zeros and then your value. Set DLC to 5.</p></div></details>
+    <details class="hint"><summary>Hint 2</summary><div><p>800 divided by 32 is 25, and 25 in hex is <code>19</code>.</p></div></details>
+    <details class="solution"><summary>Show full solution</summary><div><p>For the red zone, repeat <code>0AA: 00 00 00 00 F0</code>: 0xF0 is 240, and 240 times 32 is 7680. For a steady idle, use <code>0AA: 00 00 00 00 19</code>. Repeat every 20 ms so the frame of the engine never wins.</p></div></details>
+  </div>
+  <div class="recap" hidden><p class="recap-label">What just happened</p><p>Two senders claimed the same value, and the cluster believed whoever spoke last. It cannot tell the real source from yours. On the web this is data that is trusted because of where it seems to come from: a header, a hidden form field, a value in local storage.</p></div>
+  </article>
+
+  <article class="challenge" data-min="4" data-short>
+  <h3 id="challenge-06">Challenge 06 // Speedometer</h3>
+  <p class="ch-tags"><a href="https://owasp.org/Top10/2025/A06_2025-Insecure_Design/" target="_blank" rel="noopener" title="OWASP Top 10:2025, A06: Insecure Design"><b>A06</b> Insecure Design</a></p>
+  <p>Try the same with the speed frame and the needle stays at zero. The cluster has a <strong>plausibility check</strong>: it compares the speed with the <strong>wheel speeds</strong>, which the brake system sends on <code>4A0</code>, and ignores a speed that does not match. Drive for a moment and look at <code>4A0</code>: four 16-bit values, one per wheel, in the same scale as the speed. Send both frames with the same value.</p>
+  <p class="criterion"><span>Done when</span> the speedometer holds a believable speed while the car is parked.</p>
+  <ul class="mission">
+    <li><label><input type="checkbox"><span class="task">Show that sending only <code>244</code> leaves the needle at zero</span><span class="pts">+10</span></label></li>
+    <li><label><input type="checkbox"><span class="task">Hold a constant <strong>130 km/h</strong> for ten seconds while parked</span><span class="pts">+25</span></label></li>
+  </ul>
+  <div class="help">
+    <details class="hint"><summary>Hint 1</summary><div><p>130 km/h times 100 is 13000, which is <code>32 C8</code> in hex. That value goes in bytes 3 and 4 of <code>244</code>.</p></div></details>
+    <details class="hint"><summary>Hint 2</summary><div><p>Put the same two bytes four times in <code>4A0</code>, once per wheel. Save both frames under <strong>Signals</strong> so they repeat together.</p></div></details>
+    <details class="solution"><summary>Show full solution</summary><div><p>Repeat <code>244: 00 00 00 32 C8</code> and <code>4A0: 32 C8 32 C8 32 C8 32 C8</code> together, every 20 ms or so. The two sources now agree, so the cluster accepts both.</p></div></details>
+  </div>
+  <div class="recap" hidden><p class="recap-label">What just happened</p><p>The check compared two sources that you both control, so it checked nothing. On the web this is validation that only runs in the frontend, or a server check that compares two fields from the same request: whoever sends the request decides whether it passes.</p></div>
+  </article>
+
+  <aside class="bridge" aria-labelledby="bridge-2">
+    <div class="bridge-head">
+      <p class="bridge-title" id="bridge-2"><span>From car to web</span>The system believes anyone</p>
+      <p class="bridge-tags"><a href="https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/" target="_blank" rel="noopener" title="OWASP Top 10:2025, A01: Broken Access Control"><b>A01</b> Broken Access Control</a><a href="https://owasp.org/Top10/2025/A05_2025-Injection/" target="_blank" rel="noopener" title="OWASP Top 10:2025, A05: Injection"><b>A05</b> Injection</a><a href="https://owasp.org/Top10/2025/A06_2025-Insecure_Design/" target="_blank" rel="noopener" title="OWASP Top 10:2025, A06: Insecure Design"><b>A06</b> Insecure Design</a><a href="https://owasp.org/Top10/2025/A08_2025-Software_or_Data_Integrity_Failures/" target="_blank" rel="noopener" title="OWASP Top 10:2025, A08: Software or Data Integrity Failures"><b>A08</b> Integrity Failures</a></p>
+    </div>
+    <ol class="bridge-pairs">
+      <li><p class="bridge-car"><span>Car</span>Any device may send any ID, and nobody checks who sent it.</p><p class="bridge-web"><span>Web</span>An API call with the ID of another user in it, accepted because the server never asks whether you may see that object.</p></li>
+      <li><p class="bridge-car"><span>Car</span>The plausibility check is beaten by keeping both sources consistent.</p><p class="bridge-web"><span>Web</span>Validation that only lives in the frontend. A request from curl or the console never passes through it.</p></li>
+      <li><p class="bridge-car"><span>Car</span>A forged frame is carried out as if the engine sent it.</p><p class="bridge-web"><span>Web</span>Input that is carried out as a command: SQL injection, cross-site scripting.</p></li>
+    </ol>
+    <p class="bridge-note">One difference worth naming: on the bus you spoof a sender, you don't inject code. With web injection the input itself becomes part of a query or a page. What both share is the root cause: the system trusts what it receives.</p>
+    <div class="bridge-ask"><span>Your own code</span><p>Where do we rely on a check in the frontend, or on an ID that the client sends along?</p></div>
+  </aside>
+
+  <!-- ============ SECTION 3 ============ -->
+  <header class="section-head" data-num="03">
+    <p class="eyebrow section-label">Block 3 · The system notices nothing</p>
+    <h2 id="section-3" class="vcc-section-title">Break in</h2>
+  </header>
+  <p>The car has one diagnostic computer, the kind a workshop talks to. It answers requests in a protocol called <strong>UDS</strong>, in the <strong>UDS</strong> tab of the simulator. You type a request in hex and read the answer below it. The simulator shows either <strong>Positive response</strong> with the returned bytes, and the same bytes as text on the line below, or <strong>Negative response</strong> with a reason code and its name, such as <code>0x31 requestOutOfRange</code>.</p>
+  <figure class="shot">
+    <img src="/images/virtual-cluster/ui-uds.png" width="552" height="729" loading="lazy" alt="The UDS tab with request and response IDs, a list of common requests, a request field and a positive response." class="shot-narrow">
+    <figcaption>The <strong>UDS</strong> tab. The list has ready-made requests, and <strong>Tester present</strong> keeps a session open.</figcaption>
+  </figure>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Request</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>10 03</code></td><td>Open the extended session, where the protected functions are</td></tr>
+      <tr><td><code>22 hh ll</code></td><td>Read the value with identifier <code>hhll</code></td></tr>
+      <tr><td><code>27 01</code> / <code>27 02 kk kk kk kk</code></td><td>Security Access: ask for a seed / send the key</td></tr>
+      <tr><td><code>19 02 FF</code> / <code>14 FF FF FF</code></td><td>Read the stored fault codes / erase them</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Do challenge 07 first. Then pick challenge 08 or 09, whichever your group finds more interesting. If there is time left, do the other one too.</p>
+
+  <article class="challenge" data-min="6" data-short>
+  <h3 id="challenge-07">Challenge 07 // The key in the code</h3>
+  <p class="ch-tags"><a href="https://owasp.org/Top10/2025/A07_2025-Authentication_Failures/" target="_blank" rel="noopener" title="OWASP Top 10:2025, A07: Authentication Failures"><b>A07</b> Authentication Failures</a><a href="https://owasp.org/Top10/2025/A10_2025-Mishandling_of_Exceptional_Conditions/" target="_blank" rel="noopener" title="OWASP Top 10:2025, A10: Mishandling of Exceptional Conditions"><b>A10</b> Exceptional Conditions</a></p>
+  <p>The value with identifier <code>1337</code> contains a flag. The computer only returns it after <strong>Security Access</strong>: it gives you a random <strong>seed</strong>, and you send back the matching <strong>key</strong>. The key is calculated from the seed with a secret that is stored in the firmware. On a real car you would have to extract that firmware. Here the computer is a JavaScript file, <code>sim-ecu.js</code>, and your browser has already downloaded it.</p>
+  <ol>
+    <li>In the <strong>UDS</strong> tab, send <code>22 13 37</code>. The computer refuses with a negative response.</li>
+    <li>Find the secret. Press <kbd>F12</kbd> in the simulator tab, open <strong>Sources</strong> and then <code>js/sim-ecu.js</code>, and search for <code>KEY</code>.</li>
+    <li>Tick <strong>Tester present</strong> first, then send <code>10 03</code> to open the extended session. The session closes after five seconds without a request, and Tester present keeps it open while you work.</li>
+    <li>Send <code>27 01</code>. The positive response has five bytes, for example <code>01 12 34 56 78</code>. Skip the <code>01</code>: the last four bytes are the seed.</li>
+    <li>Calculate the key in the <strong>Console</strong>. With seed <code>12 34 56 78</code> you type <code>((0x12345678 ^ 0xSECRET) &gt;&gt;&gt; 0).toString(16)</code>, with the secret from step 2. The result is the key: eight hex digits, so four bytes. If you get fewer than eight digits, put zeros in front.</li>
+    <li>Send <code>27 02</code> followed by the four key bytes, for example <code>27 02 AA BB CC DD</code>. A positive response means the computer is unlocked.</li>
+    <li>Send <code>22 13 37</code> again. The flag is on the text line under the bytes.</li>
+  </ol>
+  <p class="criterion"><span>Done when</span> you have unlocked the computer and read the flag it was guarding.</p>
+  <ul class="mission">
+    <li class="ask" data-answer="6fb63d16a6a3307b88011ef4f084a49fb1ddf265cfa9d68019561dbbd8f5563a" data-mode="loose"><input type="checkbox" hidden><div class="task">With which reason code does the computer refuse <code>22 13 37</code> in step 1?</div><form class="answer"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="2 hex digits" aria-label="Your answer"><button type="submit">Check</button><span class="pts">+20</span></form><p class="answer-msg" aria-live="polite"></p></li>
+    <li class="ask" data-answer="3903f6f55e6b4b26f0c62c9614514452ab3862b0763b93019a6f7cedfd6b914d" data-mode="loose"><input type="checkbox" hidden><div class="task">What is the secret that is combined with the seed? (hex)</div><form class="answer"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="8 hex digits" aria-label="Your answer"><button type="submit">Check</button><span class="pts">+25</span></form><p class="answer-msg" aria-live="polite"></p></li>
+    <li class="ask" data-answer="f3d96b97bd23de49d64e54dc25f5099900f1be331b4d410d75f11f73e6f31922" data-mode="strict"><input type="checkbox" hidden><div class="task">What is the flag?</div><form class="answer"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="FLAG{...}" aria-label="Your answer"><button type="submit">Check</button><span class="pts">+30</span></form><p class="answer-msg" aria-live="polite"></p></li>
+  </ul>
+  <div class="help">
+    <details class="hint"><summary>Hint 1</summary><div><p>Reason <code>33</code> is <code>securityAccessDenied</code>. A value that does not exist is refused with <code>31</code>, so the refusal itself tells you the value is there.</p></div></details>
+    <details class="hint"><summary>Hint 2</summary><div><p>The line you are looking for starts with <code>const KEY_MASK</code>. The key is the seed XOR that value, which is what <code>^</code> does in the console.</p></div></details>
+    <details class="hint"><summary>Hint 3</summary><div><p>If <code>27 01</code> or <code>27 02</code> is refused with <code>0x7F serviceNotSupportedInActiveSession</code>, the extended session has closed. Tick <strong>Tester present</strong>, send <code>10 03</code> again and start over from step 4.</p></div></details>
+    <details class="hint"><summary>Hint 4</summary><div><p>Every <code>27 01</code> gives a new seed, so calculate and send the key for the seed you got last. Three wrong keys lock you out for ten seconds.</p></div></details>
+    <details class="solution"><summary>Show full solution</summary><div><p><code>22 13 37</code> is refused with <code>0x33 securityAccessDenied</code>. In <code>sim-ecu.js</code> the key is the seed XOR <code>KEY_MASK</code>. Tick <strong>Tester present</strong>, send <code>10 03</code>, then <code>27 01</code>, calculate the key from the four seed bytes and send <code>27 02</code> followed by the four key bytes. After the positive response, <code>22 13 37</code> returns the flag.</p></div></details>
+  </div>
+  <div class="recap" hidden><p class="recap-label">What just happened</p><p>The lock was only as strong as the secret, and the secret was in code that the client had already received. This is not a car problem translated to the web, it is a web problem: an API key in a JavaScript bundle, a token in a mobile app, a password in the git history.</p></div>
+  </article>
+
+  <article class="challenge" data-min="3" data-short>
+  <h3 id="challenge-08">Challenge 08 // Silence the warnings</h3>
+  <p class="ch-tags"><a href="https://owasp.org/Top10/2025/A09_2025-Security_Logging_and_Alerting_Failures/" target="_blank" rel="noopener" title="OWASP Top 10:2025, A09: Security Logging and Alerting Failures"><b>A09</b> Logging &amp; Alerting Failures</a></p>
+  <p>Two warning lamps are on from the start: <strong>immobilizer</strong> and <strong>airbag</strong>. Those two modules are missing from this car, and the cluster raises the alarm when it does not hear from them. Your only documentation: the immobilizer sends on <code>3D0</code>, the airbag on <code>050</code>, and a frame of eight zero bytes means "no fault".</p>
+  <p class="criterion"><span>Done when</span> both lamps stay dark while your frames keep arriving.</p>
+  <ul class="mission">
+    <li><label><input type="checkbox"><span class="task">Make both warning lamps go dark and stay dark</span><span class="pts">+20</span></label></li>
+    <li class="ask" data-answer="1141f3accbd94ef75a556f262eb99d7d46f8f7bb3d7af76a0d4be8eff366d249 a7a5a148cd520bda6d1f1dfc7e89b7b2ab0a280246ff1ac33e63aa45e2f3abc3 0938b6df0a53c15f8570078c1417bc16738f1a7471b2140cdb6f62c83add6449" data-mode="loose"><input type="checkbox" hidden><div class="task">About how many milliseconds may pass between two frames before a lamp comes back? (nearest 10 ms)</div><form class="answer"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="milliseconds" aria-label="Your answer"><button type="submit">Check</button><span class="pts">+15</span></form><p class="answer-msg" aria-live="polite"></p></li>
+  </ul>
+  <div class="help">
+    <details class="hint"><summary>Hint 1</summary><div><p>One frame is not enough. The cluster wants to keep hearing from these modules, so both frames have to repeat. Use the <strong>Signals</strong> tab.</p></div></details>
+    <details class="hint"><summary>Hint 2</summary><div><p>Start at 100 ms, then slow one of them down until its lamp starts to flicker.</p></div></details>
+    <details class="solution"><summary>Show full solution</summary><div><p>Add two signals, <code>3D0: 00 00 00 00 00 00 00 00</code> and <code>050: 00 00 00 00 00 00 00 00</code>, at 100 ms. A lamp comes back once the gap passes about <b>200 ms</b>.</p></div></details>
+  </div>
+  <div class="recap" hidden><p class="recap-label">What just happened</p><p>The cluster only checked that something said "all is well", not who said it. On the web this is a health check or heartbeat that anyone can fake, or an alert that is suppressed because some component reports green.</p></div>
+  </article>
+
+  <article class="challenge" data-min="3" data-short>
+  <h3 id="challenge-09">Challenge 09 // Wipe the trouble codes</h3>
+  <p class="ch-tags"><a href="https://owasp.org/Top10/2025/A09_2025-Security_Logging_and_Alerting_Failures/" target="_blank" rel="noopener" title="OWASP Top 10:2025, A09: Security Logging and Alerting Failures"><b>A09</b> Logging &amp; Alerting Failures</a></p>
+  <p>A car stores a <strong>trouble code</strong> for every fault it detects, a little like a log line. A workshop reads these codes to see what went wrong. You are going to read them and then erase them. Untick <strong>Tester present</strong> first: you do not need the session or the key from challenge 07, and that is the point.</p>
+  <ol>
+    <li>In the <strong>UDS</strong> tab, choose <strong>Read trouble codes</strong> from the list of common requests, or type <code>19 02 FF</code>, and send it.</li>
+    <li>Read the response. It starts with <code>02 09</code>, which you can skip. After that every trouble code takes four bytes: three for the code and one for its status.</li>
+    <li>Choose <strong>Clear trouble codes</strong>, or type <code>14 FF FF FF</code>, and send it.</li>
+    <li>Read the trouble codes again. Only <code>02 09</code> is left.</li>
+  </ol>
+  <p class="criterion"><span>Done when</span> the list of trouble codes is empty and nothing shows that it ever had entries.</p>
+  <ul class="mission">
+    <li><label><input type="checkbox"><span class="task">Read the stored trouble codes</span><span class="pts">+10</span></label></li>
+    <li class="ask" data-answer="4ff136c26dc41d0700c744d202095c92a2e62f983391f653f73b42b68bd6cbfb 0938b6df0a53c15f8570078c1417bc16738f1a7471b2140cdb6f62c83add6449 d5543dff9d871740e9e25f9e2307286c7a504a988a96d2b5a0d580b7a9324935" data-mode="loose"><input type="checkbox" hidden><div class="task">How many trouble codes are stored before you erase them?</div><form class="answer"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="a number" aria-label="Your answer"><button type="submit">Check</button><span class="pts">+15</span></form><p class="answer-msg" aria-live="polite"></p></li>
+    <li><label><input type="checkbox"><span class="task">Erase them, and read again to prove they are gone</span><span class="pts">+15</span></label></li>
+  </ul>
+  <div class="help">
+    <details class="hint"><summary>Hint 1</summary><div><p>The response is <code>02 09 03 01 00 09 C1 00 00 08</code>. Take off <code>02 09</code> and split the rest into groups of four bytes.</p></div></details>
+    <details class="solution"><summary>Show full solution</summary><div><p>There are two codes: <code>03 01 00</code>, known as P0301 (a misfire on cylinder 1), and <code>C1 00 00</code>, known as U0100 (lost contact with the engine computer). <code>14 FF FF FF</code> erases both without a session and without Security Access. Read again and the list is empty.</p></div></details>
+  </div>
+  <div class="recap" hidden><p class="recap-label">What just happened</p><p>The record of what went wrong could be erased by anyone who could talk to the computer, and erasing it left no record of its own. On the web this is a log that the application itself can delete or overwrite, or one that nobody reads.</p></div>
+  </article>
+
+  <aside class="bridge" aria-labelledby="bridge-3">
+    <div class="bridge-head">
+      <p class="bridge-title" id="bridge-3"><span>From car to web</span>The system notices nothing</p>
+      <p class="bridge-tags"><a href="https://owasp.org/Top10/2025/A07_2025-Authentication_Failures/" target="_blank" rel="noopener" title="OWASP Top 10:2025, A07: Authentication Failures"><b>A07</b> Authentication Failures</a><a href="https://owasp.org/Top10/2025/A09_2025-Security_Logging_and_Alerting_Failures/" target="_blank" rel="noopener" title="OWASP Top 10:2025, A09: Security Logging and Alerting Failures"><b>A09</b> Logging &amp; Alerting Failures</a><a href="https://owasp.org/Top10/2025/A10_2025-Mishandling_of_Exceptional_Conditions/" target="_blank" rel="noopener" title="OWASP Top 10:2025, A10: Mishandling of Exceptional Conditions"><b>A10</b> Exceptional Conditions</a></p>
+    </div>
+    <ol class="bridge-pairs">
+      <li><p class="bridge-car"><span>Car</span>The key algorithm is in JavaScript that the browser already has.</p><p class="bridge-web"><span>Web</span>An API key in a bundle, a secret in a mobile app, a token in the git history. If the client has it, the attacker has it.</p></li>
+      <li><p class="bridge-car"><span>Car</span>"Access denied" and "does not exist" are different answers.</p><p class="bridge-web"><span>Web</span>Error messages that tell a user name that exists from one that doesn't, or stack traces that show your internals.</p></li>
+      <li><p class="bridge-car"><span>Car</span>Warning lamps switched off, fault codes erased, no record left.</p><p class="bridge-web"><span>Web</span>An attack that produces no log line and no alert, or an alert that ends up in a channel nobody reads.</p></li>
+    </ol>
+    <div class="bridge-ask"><span>Your own code</span><p>Would we see this in our logging, and who would get the alert?</p></div>
+  </aside>
+
+  <h3 id="owasp">Where you met the OWASP Top 10</h3>
+  <p>The <a href="https://owasp.org/Top10/2025/" target="_blank" rel="noopener">OWASP Top 10:2025</a> is the list of the ten most important risks in web applications, and the one most security requirements refer to. The three blocks touched eight of the ten categories. The other two are covered by the extras. Select a category to read it at OWASP, or a number to go back to the challenge.</p>
+  <ol class="owasp-grid">
+    <li><a class="owasp-code" href="https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/" target="_blank" rel="noopener"><b>A01</b><span>Broken Access Control</span></a><p class="owasp-where">Challenge <a href="#challenge-04">04</a></p></li>
+    <li class="owasp-extra"><a class="owasp-code" href="https://owasp.org/Top10/2025/A02_2025-Security_Misconfiguration/" target="_blank" rel="noopener"><b>A02</b><span>Security Misconfiguration</span></a><p class="owasp-where"><span>Extra <a href="#challenge-17">17</a>, <a href="#challenge-19">19</a></span></p></li>
+    <li class="owasp-extra"><a class="owasp-code" href="https://owasp.org/Top10/2025/A03_2025-Software_Supply_Chain_Failures/" target="_blank" rel="noopener"><b>A03</b><span>Software Supply Chain Failures</span></a><p class="owasp-where"><span>Extra <a href="#challenge-19">19</a></span> <i>·</i> Part 2</p></li>
+    <li><a class="owasp-code" href="https://owasp.org/Top10/2025/A04_2025-Cryptographic_Failures/" target="_blank" rel="noopener"><b>A04</b><span>Cryptographic Failures</span></a><p class="owasp-where">Challenge <a href="#challenge-01">01</a>, <a href="#challenge-02">02</a> <i>·</i> <span>Extra <a href="#challenge-18">18</a></span></p></li>
+    <li><a class="owasp-code" href="https://owasp.org/Top10/2025/A05_2025-Injection/" target="_blank" rel="noopener"><b>A05</b><span>Injection</span></a><p class="owasp-where">Challenge <a href="#challenge-04">04</a>, <a href="#challenge-05">05</a></p></li>
+    <li><a class="owasp-code" href="https://owasp.org/Top10/2025/A06_2025-Insecure_Design/" target="_blank" rel="noopener"><b>A06</b><span>Insecure Design</span></a><p class="owasp-where">Challenge <a href="#challenge-06">06</a> <i>·</i> <span>Extra <a href="#challenge-16">16</a></span></p></li>
+    <li><a class="owasp-code" href="https://owasp.org/Top10/2025/A07_2025-Authentication_Failures/" target="_blank" rel="noopener"><b>A07</b><span>Authentication Failures</span></a><p class="owasp-where">Challenge <a href="#challenge-07">07</a></p></li>
+    <li><a class="owasp-code" href="https://owasp.org/Top10/2025/A08_2025-Software_or_Data_Integrity_Failures/" target="_blank" rel="noopener"><b>A08</b><span>Software or Data Integrity Failures</span></a><p class="owasp-where">Challenge <a href="#challenge-03">03</a>, <a href="#challenge-05">05</a></p></li>
+    <li><a class="owasp-code" href="https://owasp.org/Top10/2025/A09_2025-Security_Logging_and_Alerting_Failures/" target="_blank" rel="noopener"><b>A09</b><span>Security Logging and Alerting Failures</span></a><p class="owasp-where">Challenge <a href="#challenge-08">08</a>, <a href="#challenge-09">09</a></p></li>
+    <li><a class="owasp-code" href="https://owasp.org/Top10/2025/A10_2025-Mishandling_of_Exceptional_Conditions/" target="_blank" rel="noopener"><b>A10</b><span>Mishandling of Exceptional Conditions</span></a><p class="owasp-where">Challenge <a href="#challenge-07">07</a></p></li>
+  </ol>
+  <p>The <a href="#owasp-map">reference</a> has the same list as a table, with a question to ask about your own code for each category. Put it next to your backlog.</p>
+  <aside class="callout">
+    <span class="callout-prefix">note:</span>
+    <div class="callout-body"><p>Most steps in this part needed access to the network or the computer first. In a real attack, the fastest way to get that access is not a technical exploit. It is a developer who installs, approves or clicks something. That is part 2.</p></div>
+  </aside>
+
+  <!-- ============ PART 2 ============ -->
+  <h2 id="part-2">Part 2: the person</h2>
+  <p>A <strong>pretext</strong> is the story an attacker tells to get someone to do something: a sender, a reason why it has to happen now, and one small request that seems reasonable at that moment. A phishing email is a pretext. So is a friendly pull request, a recruiter with a coding assignment, or a message about a build that fails on your commit.</p>
+  <p>In this part you write one yourself, aimed at a real person who volunteered for it. You do that because it is hard to recognise something you have never seen being made.</p>
+
+  <h3 id="target">Your target</h3>
+  <div class="target">
+    <div class="target-sheet">
+      <div class="target-top">
+        <p class="target-title">Target file</p>
+        <p class="target-case">Case no. <b>DEV-001</b><br>Opened: start of part 2<br>Closes: end of session</p>
+      </div>
+      <div class="target-main target-main--plain">
+        <dl class="target-facts">
+          <div><dt>Who</dt><dd>A volunteer. Being the target is a free choice, and nobody has to explain a no. If nobody volunteers, one of the trainers is the target</dd></div>
+          <div><dt>Research</dt><dd>You do it yourselves, in ten minutes, from public sources only. The target can strike any finding</dd></div>
+          <div><dt>Approach</dt><dd>Do not approach. You write, you send nothing</dd></div>
+        </dl>
+        <p class="target-stamp" aria-label="Consent given">Consent<br>given</p>
+      </div>
+      <div class="target-scope">
+        <div class="target-in">
+          <p>In scope</p>
+          <ul>
+            <li>What the target has made public about their work</li>
+            <li>A harmless link as the only request</li>
+          </ul>
+        </div>
+        <div class="target-out">
+          <p>Off limits</p>
+          <ul>
+            <li>Family, friends and private accounts</li>
+            <li>Anything behind a login, and anything the target strikes</li>
+            <li>Sending anything, to anyone</li>
+          </ul>
+        </div>
+      </div>
+      <p class="target-foot"><span>Valid for this session only. Hand in or destroy your notes.</span><i aria-hidden="true"></i></p>
+    </div>
+  </div>
+  <p>The rules are short. You only write, nobody sends anything. The request in your pretext is at most a harmless link, never a password, a code, a payment or access. You research only the target, and only what a search engine or a public profile shows without logging in. Family, friends and private accounts of the target stay out of it. The target is in the room and can strike any finding, without giving a reason. Notes are handed in or destroyed at the end. These rules are what makes this a training exercise and not an attack.</p>
+
+  <h3 id="footprint">What a developer leaves in public</h3>
+  <p>Before you write, you get ten minutes to research the target in your group. Write down every finding, with the place you found it. Most findings fall into a few groups, and every group is useful to an attacker in its own way.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Finding</th><th>Typical source</th><th>What an attacker does with it</th></tr></thead>
+    <tbody>
+      <tr><td>Role, team, colleagues</td><td>Professional profiles, the company website</td><td>Picks a sender the target would believe</td></tr>
+      <tr><td>Stack and tools</td><td>Job postings, public repositories, talks</td><td>Writes a message that fits the tools the target uses every day</td></tr>
+      <tr><td>Email and writing style</td><td>Commit history, issues, forums</td><td>Guesses the address format and copies the tone</td></tr>
+      <tr><td>Calendar and absence</td><td>Conference programmes, social media</td><td>Picks a moment when checking is hard</td></tr>
+      <tr><td>Old passwords</td><td>Public data breaches</td><td>Tries them wherever a password was reused. Do not look for these today</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 id="levers">The six levers</h3>
+  <p>A pretext works by keeping the target in fast, automatic thinking, where a message that looks familiar is simply handled. To do that it leans on a shortcut people use to decide quickly. Robert Cialdini described six of them. They are useful in daily life, which is exactly why they are easy to abuse.</p>
+  <div class="levers">
+    <div class="lever"><p class="lever-name">Authority</p><p class="lever-quote">"Security found a vulnerability in your repository. Sign in here to see the report."</p></div>
+    <div class="lever"><p class="lever-name">Urgency</p><p class="lever-quote">"The production build fails on your commit. Look at the log now."</p></div>
+    <div class="lever"><p class="lever-name">Scarcity</p><p class="lever-quote">"Two places left in the beta of this tool."</p></div>
+    <div class="lever"><p class="lever-name">Reciprocity</p><p class="lever-quote">A helpful pull request from a stranger, followed by a request for write access.</p></div>
+    <div class="lever"><p class="lever-name">Liking</p><p class="lever-quote">A recruiter who praises your talk and sends a "coding assignment" as a repository.</p></div>
+    <div class="lever"><p class="lever-name">Commitment</p><p class="lever-quote">"You said you would review this package. Here are the install steps."</p></div>
+  </div>
+  <p>A good pretext leans on one lever and does it well. A message that is urgent, flattering and official at once reads like a scam.</p>
+
+  <!-- ============ SECTION 4 ============ -->
+  <header class="section-head" data-num="04">
+    <p class="eyebrow section-label">In groups · The system believes anyone</p>
+    <h2 id="section-4" class="vcc-section-title">Pretext</h2>
+  </header>
+  <p>Work in your group, with your findings on the table. Write on paper. One person in the group ticks the objectives here.</p>
+
+  <article class="challenge" data-min="10" data-short>
+  <h3 id="challenge-10">Challenge 10 // Hook and frame</h3>
+  <p class="ch-tags ch-tags--person"><span>Reconnaissance</span></p>
+  <p>Start with the <strong>hook</strong>: the one finding from your research that gives a stranger a believable reason to contact the target. Something they are expecting, something they care about, or something they do regularly. Then fix the outline before you write a word: who sends it, through which channel, which lever, and what the one request is.</p>
+  <p class="criterion"><span>Done when</span> your group can say the hook and the four choices in one breath.</p>
+  <ul class="mission">
+    <li><label><input type="checkbox"><span class="task">Pick one hook from your findings, and say why a message about it would not surprise the target</span><span class="pts">+15</span></label></li>
+    <li><label><input type="checkbox"><span class="task">Choose the sender, and how they would know the target</span><span class="pts">+15</span></label></li>
+    <li><label><input type="checkbox"><span class="task">Choose the channel that sender would normally use: email, chat, a pull request, a phone call</span><span class="pts">+10</span></label></li>
+    <li><label><input type="checkbox"><span class="task">Choose one lever and one request: click a harmless link, nothing more</span><span class="pts">+10</span></label></li>
+  </ul>
+  <div class="help">
+    <details class="hint"><summary>Hint 1</summary><div><p>Let the hook choose the sender. If the hook is a talk, the sender is someone who writes to speakers. If it is an open source project, it is a user or a contributor.</p></div></details>
+    <details class="hint"><summary>Hint 2</summary><div><p>Developers get messages from tools all day: CI, code review, package registries, issue trackers. A message that looks like one of those needs no explanation.</p></div></details>
+    <details class="solution"><summary>Show an example</summary><div><p>Hook: the target maintains a small open source library. Sender: a user of that library. Channel: an issue in the repository. Lever: reciprocity, because the user has already submitted a fix. Request: "can you check the reproduction on this page?" with a link.</p></div></details>
+  </div>
+  <div class="recap" hidden><p class="recap-label">What just happened</p><p>You turned a public fact into a reason to make contact. A defender asks the same question the other way round: which of my public details gives a stranger a reason to write to me?</p></div>
+  </article>
+
+  <article class="challenge" data-min="10" data-short>
+  <h3 id="challenge-11">Challenge 11 // Write the message</h3>
+  <p class="ch-tags ch-tags--person"><span>Pretexting</span></p>
+  <p>Write the message in <strong>five sentences at most</strong>. Keep it as plain as the real messages the target gets. Then fill in the brief below, so another group can see how it is meant to work.</p>
+  <div class="code">
+    <div class="code-head"><span>a brief, to fill in on paper</span></div>
+<pre><span class="k">Sender</span>   who it seems to come from
+<span class="k">Channel</span>  where it arrives, and why that fits
+<span class="k">Hook</span>     the finding it is built on, and its source
+<span class="k">Lever</span>    the one shortcut it leans on
+<span class="k">Ask</span>      the one small thing, and by when
+<span class="k">Tell</span>     what you hope the target overlooks</pre>
+  </div>
+  <p class="criterion"><span>Done when</span> the message is written and the brief is filled in.</p>
+  <ul class="mission">
+    <li><label><input type="checkbox"><span class="task">Write the message in five sentences or fewer</span><span class="pts">+20</span></label></li>
+    <li><label><input type="checkbox"><span class="task">Fill in the brief, including the tell</span><span class="pts">+15</span></label></li>
+    <li><label><input type="checkbox"><span class="task">Check the request against the rules: a harmless link, nothing more</span><span class="pts">+10</span></label></li>
+  </ul>
+  <div class="help">
+    <details class="hint"><summary>Hint 1</summary><div><p>Make the request the easy way out. When clicking is less work than checking, most people click. That difference is the whole mechanism.</p></div></details>
+    <details class="hint"><summary>Hint 2</summary><div><p>Leave out what you cannot back up. One detail that is wrong does more damage than three that are missing.</p></div></details>
+    <details class="solution"><summary>Show an example</summary><div><p>The example from challenge 10, written out as an issue in the repository of the target:</p><blockquote><p>Thanks for maintaining this library. Since version 2.4 the parser drops the last row when a file has no trailing newline, and I sent a fix for that last week. The failing input is too large to paste here, so I put a minimal reproduction on a page: <u>link</u>. Could you check that you see the same result before I update the pull request?</p></blockquote><p><b>Sender:</b> a user of the library. <b>Channel:</b> the issue tracker, where bug reports normally arrive. <b>Hook:</b> the target maintains the library. <b>Lever:</b> reciprocity, the fix came first. <b>Ask:</b> open the link, this week. <b>Tell:</b> the account is two weeks old, and the reproduction is on an external page and not in the pull request.</p></div></details>
+  </div>
+  <div class="recap" hidden><p class="recap-label">What just happened</p><p>You wrote a targeted attack in five sentences, from public information, in ten minutes. Your colleagues receive messages built this way.</p></div>
+  </article>
+
+  <article class="challenge" data-min="8" data-short>
+  <h3 id="challenge-12">Challenge 12 // Pressure-test</h3>
+  <p class="ch-tags ch-tags--person"><span>Peer review</span></p>
+  <p>Swap your message and brief with another group. Read theirs as the target would on a day when they are paying attention. Write on their sheet which check would expose the message, then give it back.</p>
+  <p class="criterion"><span>Done when</span> the other group has your verdict on their message, and you have theirs on yours.</p>
+  <ul class="mission">
+    <li><label><input type="checkbox"><span class="task">Name the lever the other group used, without looking at their brief</span><span class="pts">+15</span></label></li>
+    <li><label><input type="checkbox"><span class="task">Write down the check that would expose it: call back, look at the sender address, or ask in a channel the target already uses</span><span class="pts">+15</span></label></li>
+    <li><label><input type="checkbox"><span class="task">Read the verdict on your own message and agree on its weakest point</span><span class="pts">+10</span></label></li>
+  </ul>
+  <div class="help">
+    <details class="hint"><summary>Hint 1</summary><div><p>Assume the target checks through another channel: messages the real sender, or opens the tool directly instead of the link. Does the story survive that?</p></div></details>
+    <details class="solution"><summary>Show an example</summary><div><p>A verdict on the example from challenge 11. <b>Lever:</b> reciprocity. <b>Check that exposes it:</b> look at the age and history of the account, and ask for the reproduction as a test case in the pull request. A real contributor can do that, a link to an external page cannot be reviewed. <b>Weakest point:</b> nothing in the story explains why the reproduction has to be outside the repository.</p></div></details>
+  </div>
+  <div class="recap" hidden><p class="recap-label">What just happened</p><p>Every weak spot you found is also a point where a defender can catch the message. That is the next section.</p></div>
+  </article>
+
+  <!-- ============ SECTION 5 ============ -->
+  <header class="section-head" data-num="05">
+    <p class="eyebrow section-label">On your own · The system notices nothing</p>
+    <h2 id="section-5" class="vcc-section-title">Defend</h2>
+  </header>
+  <p>This is what the exercise is for. You take a pretext apart and turn it into something you can use: which lever it pulls, how you can tell, and what stops it. Do challenges 13 and 14 on your own.</p>
+
+  <article class="challenge" data-min="2" data-short>
+  <h3 id="challenge-13">Challenge 13 // Name the lever</h3>
+  <p class="ch-tags ch-tags--person"><span>Recognition</span></p>
+  <p>A lever loses much of its force once you can name it. Type the lever each message leans on most. They are listed in <a href="#levers">the six levers</a>.</p>
+  <p class="criterion"><span>Done when</span> all six are answered.</p>
+  <ul class="mission">
+    <li class="ask" data-answer="e80c912421f9e9307530f78486d757043df14cc5581911a749ee0ce02120b379 19d78ead91a44d42581ef5c4d21f8a932f939638f7277990080c13a42eb4ae5c" data-mode="loose"><input type="checkbox" hidden><div class="task">"Deploy to production is blocked on your migration. Approve this PR in the next 15 minutes or we roll back."</div><form class="answer"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="one word" aria-label="Your answer"><button type="submit">Check</button><span class="pts">+10</span></form><p class="answer-msg" aria-live="polite"></p></li>
+    <li class="ask" data-answer="026d7d8c3a816150fa4bf797b34b722653976748e9ba74ad9edd754e3b232f4f" data-mode="loose"><input type="checkbox" hidden><div class="task">"I fixed the flaky test in your project last week. Could you add me as a maintainer, so I can tag releases?"</div><form class="answer"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="one word" aria-label="Your answer"><button type="submit">Check</button><span class="pts">+10</span></form><p class="answer-msg" aria-live="polite"></p></li>
+    <li class="ask" data-answer="5bdd4973aca54d0a13b808e3ea72457a8dae05add9a8c8699c68785f71f5a47f" data-mode="loose"><input type="checkbox" hidden><div class="task">"This is the CISO. As part of the audit, every developer has to run this script on their laptop today."</div><form class="answer"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="one word" aria-label="Your answer"><button type="submit">Check</button><span class="pts">+10</span></form><p class="answer-msg" aria-live="polite"></p></li>
+    <li class="ask" data-answer="6fe0683189c64aeeddae84787abb86242f838ea6422c97f78668de1b202f2d97 bb595acf3f0f37ebd2ca737ae5af3b70086fbd846839936f45582220d4b7ab6f" data-mode="loose"><input type="checkbox" hidden><div class="task">"Loved your talk on event sourcing! We are hiring. Here is a small take-home repo, just run <code>npm install</code> and the tests."</div><form class="answer"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="one word" aria-label="Your answer"><button type="submit">Check</button><span class="pts">+10</span></form><p class="answer-msg" aria-live="polite"></p></li>
+    <li class="ask" data-answer="20d6ca6900c2769b8c750dd2e98127d15bee36984171d9941929d00538e3400f" data-mode="loose"><input type="checkbox" hidden><div class="task">"Early access to the new AI code review is limited to 50 teams. Claim your seat with your work account."</div><form class="answer"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="one word" aria-label="Your answer"><button type="submit">Check</button><span class="pts">+10</span></form><p class="answer-msg" aria-live="polite"></p></li>
+    <li class="ask" data-answer="434948020d4ae7c8366ee8393477215db29711777a7194e165dbdab10e88297c 3ed589c4fe800171b75ea0e9a7b9f4cff75f0e5b81e95fe8aebcf5103debf895" data-mode="loose"><input type="checkbox" hidden><div class="task">"Thanks for agreeing to test our CLI yesterday! The last step is to paste your API token in the config."</div><form class="answer"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="one word" aria-label="Your answer"><button type="submit">Check</button><span class="pts">+10</span></form><p class="answer-msg" aria-live="polite"></p></li>
+  </ul>
+  <div class="help">
+    <details class="hint"><summary>Hint 1</summary><div><p>The six are authority, urgency, scarcity, reciprocity, liking and commitment. Pick the one that does most of the work in each message.</p></div></details>
+    <details class="solution"><summary>Show full solution</summary><div><p>In order: urgency (a deadline forces the decision), reciprocity (a favour that has to be returned), authority (the title is the reason), liking (flattery from a friendly stranger), scarcity (few seats left) and commitment (a small yes yesterday, a bigger one today).</p></div></details>
+  </div>
+  <div class="recap" hidden><p class="recap-label">What just happened</p><p>You put a name to six levers. Someone who thinks "that is just urgency" while reading a message is a lot harder to rush.</p></div>
+  </article>
+
+  <article class="challenge" data-min="3" data-short>
+  <h3 id="challenge-14">Challenge 14 // Spot the tells</h3>
+  <p class="ch-tags ch-tags--person"><span>Detection</span></p>
+  <p>This message was written to fool a developer. It leaves traces. Find them, then look for the same traces in the message your group wrote.</p>
+  <figure class="mail mail-figure">
+    <div class="mail-bar" aria-hidden="true"><i></i><i></i><i></i><span>Inbox</span><b>1 unread</b></div>
+    <div class="mail-message">
+      <div class="mail-head">
+        <p class="mail-subject">[Action required] Leaked credentials detected in your repository</p>
+        <div class="mail-from">
+          <span class="mail-avatar" aria-hidden="true">PS</span>
+          <span class="mail-who"><b>Platform Security</b><span>security@acme-devp1atform.example</span></span>
+          <span class="mail-meta"><span class="mail-chip">External</span><span class="mail-time">Fri 17:41</span></span>
+        </div>
+      </div>
+      <div class="mail-body">
+        <p>Hi,</p>
+        <p>Our secret scanning found an active cloud access key in a commit you pushed to <b>payments-api</b> this week. Exposed keys are abused within minutes.</p>
+        <p>To protect the organisation, the repository and your account will be <b>suspended at 18:00</b> unless you confirm the key has been rotated.</p>
+        <p><span class="mail-btn">Review the finding</span></p>
+        <p>You will be asked to sign in with your work account to view the report.</p>
+        <p class="mail-sign">Platform Security Team<br>This is an automated message. Do not reply.</p>
+      </div>
+    </div>
+    <figcaption>A made-up example. Acme and its security team do not exist.</figcaption>
+  </figure>
+  <p class="criterion"><span>Done when</span> you have found four tells and written down the one check that would have stopped it.</p>
+  <ul class="mission">
+    <li><label><input type="checkbox"><span class="task">Find what is wrong with the sender</span><span class="pts">+10</span></label></li>
+    <li><label><input type="checkbox"><span class="task">Find where it puts pressure on you, and why the timing is odd</span><span class="pts">+10</span></label></li>
+    <li><label><input type="checkbox"><span class="task">Find what it asks for that a real security alert would not</span><span class="pts">+10</span></label></li>
+    <li><label><input type="checkbox"><span class="task">Write down the one check that would have exposed it</span><span class="pts">+10</span></label></li>
+  </ul>
+  <div class="help">
+    <details class="hint"><summary>Hint 1</summary><div><p>Read the sender address letter by letter. Then look at the label next to it.</p></div></details>
+    <details class="hint"><summary>Hint 2</summary><div><p>Look at the day and the time it was sent, and compare that with the deadline. Where would you normally see a finding from secret scanning?</p></div></details>
+    <details class="solution"><summary>Show full solution</summary><div><p>The domain has a <code>1</code> where an <code>l</code> should be, and the mail comes from outside. It arrives on Friday at 17:41 with a deadline of 18:00, when colleagues have left. The repository name is real, which is what makes it believable: it came from a public commit. A real finding shows up in the tool itself, and nobody needs to sign in through a link in an email to see it. "Do not reply" blocks the easiest check. The check that stops it: open the code host or the security tool directly, or ask the security team in a channel you already use.</p></div></details>
+  </div>
+  <div class="recap" hidden><p class="recap-label">What just happened</p><p>You read a message the way a defender does. The real detail, the repository name, made it believable. The tells were everywhere else.</p></div>
+  </article>
+
+  <article class="challenge" data-min="2" data-short>
+  <h3 id="challenge-15">Challenge 15 // Write the defence</h3>
+  <p class="ch-tags ch-tags--person"><span>Response</span></p>
+  <p>Finish with something you take home. One habit for yourself, one measure for your team, and the route to report a message like this in your organisation.</p>
+  <p class="criterion"><span>Done when</span> all three are written down and your group has named one signal that would expose its own pretext.</p>
+  <ul class="mission">
+    <li><label><input type="checkbox"><span class="task">With your group: name one signal that would expose your own pretext</span><span class="pts">+10</span></label></li>
+    <li><label><input type="checkbox"><span class="task">Write one habit you will use from tomorrow</span><span class="pts">+15</span></label></li>
+    <li><label><input type="checkbox"><span class="task">Write one measure your team could put in place, and the way to report a suspicious message in your organisation</span><span class="pts">+15</span></label></li>
+  </ul>
+  <div class="help">
+    <details class="hint"><summary>Hint 1</summary><div><p>A habit is something to do, not something to be afraid of. "I open tools myself, never through a link in a message" is useful. "Be careful with email" is not.</p></div></details>
+    <details class="hint"><summary>Hint 2</summary><div><p>For the measure, think about what makes the habit easy: a report button, a rule that new maintainers are always approved by two people, a lock file and review for new dependencies.</p></div></details>
+    <details class="solution"><summary>Show an example</summary><div><p><b>Signal:</b> the sender had no history with the target before this message. <b>Habit:</b> I open tools from my own bookmarks, never through a link in a message. <b>Measure:</b> new maintainers and new dependencies are approved by two people. <b>Report:</b> forward the message to the security team through the usual channel, say whether you clicked and when, and do it the same day.</p></div></details>
+  </div>
+  <div class="recap" hidden><p class="recap-label">What just happened</p><p>The session started as an attack and ends as advice. Report early, also when you already clicked: a report is what turns "the system notices nothing" into an alert.</p></div>
+  </article>
+
+  <!-- ============ EXTRAS ============ -->
+  <header class="section-head" data-num="+" data-full-only>
+    <p class="eyebrow section-label">For fast groups, or afterwards</p>
+    <h2 id="section-extras" class="vcc-section-title">Extras</h2>
+  </header>
+  <p data-full-only>Four more challenges on the simulator, for groups that finish a block early. Challenge 18 fits after block 1, challenges 16 and 17 after block 2, and challenge 19 after block 3.</p>
+
+  <article class="challenge" data-min="4">
+  <h3 id="challenge-16">Challenge 16 // Clock the miles</h3>
+  <p class="ch-tags"><a href="https://owasp.org/Top10/2025/A06_2025-Insecure_Design/" target="_blank" rel="noopener" title="OWASP Top 10:2025, A06: Insecure Design"><b>A06</b> Insecure Design</a></p>
+  <p>The odometer is on the bottom line of the cluster display. Add kilometres to a parked car, without the speedometer needle moving.</p>
+  <p class="criterion"><span>Done when</span> the odometer climbs while the needle stays at 0.</p>
+  <ul class="mission">
+    <li><label><input type="checkbox"><span class="task">Add a full kilometre in under ten seconds, without touching the accelerator</span><span class="pts">+20</span></label></li>
+    <li><label><input type="checkbox"><span class="task">Do it while the needle reads 0, and explain why that works</span><span class="pts">+15</span></label></li>
+  </ul>
+  <div class="help">
+    <details class="hint"><summary>Hint 1</summary><div><p>The needle has the plausibility check from challenge 06. Does the odometer use the same check?</p></div></details>
+    <details class="hint"><summary>Hint 2</summary><div><p>The odometer adds up the raw speed value, not the one on the dial. What is the largest number two bytes can hold?</p></div></details>
+    <details class="solution"><summary>Show full solution</summary><div><p>Repeat only <code>244: 00 00 00 FF FF</code>, about 655 km/h, without a matching <code>4A0</code>. The needle stays at 0 because the check fails, but the odometer still adds the raw speed and climbs about 0.18 km per second.</p></div></details>
+  </div>
+  <div class="recap" hidden><p class="recap-label">What just happened</p><p>Two consumers of the same value trusted it differently. On the web this is the endpoint that skips the check another one does: the mobile API, the export, the old version that is still running.</p></div>
+  </article>
+
+  <article class="challenge" data-min="6">
+  <h3 id="challenge-17">Challenge 17 // Fuzz responsibly</h3>
+  <p class="ch-tags"><a href="https://owasp.org/Top10/2025/A02_2025-Security_Misconfiguration/" target="_blank" rel="noopener" title="OWASP Top 10:2025, A02: Security Misconfiguration"><b>A02</b> Security Misconfiguration</a></p>
+  <p>Clusters often react to frames that are in no documentation. Your notes list three IDs without a description: <code>350</code>, <code>412</code> and <code>4F0</code>. Open the <strong>Fuzzer</strong> tab, set a fixed ID and random data, and try one ID at a time while you watch the cluster.</p>
+  <p class="criterion"><span>Done when</span> you have found the hidden reactions, including the exact byte that changes the display.</p>
+  <ul class="mission">
+    <li><label><input type="checkbox"><span class="task">Trigger two hidden warning lamps</span><span class="pts">+20</span></label></li>
+    <li class="ask" data-answer="aa52ff0ee9d1d40d2c9529856b13d2783cfac94befbd0b5cd33c04f7c7b113a2" data-mode="loose"><input type="checkbox" hidden><div class="task">Which value of byte 0 in ID <code>412</code> makes the display change?</div><form class="answer"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. 1F" aria-label="Your answer"><button type="submit">Check</button><span class="pts">+25</span></form><p class="answer-msg" aria-live="polite"></p></li>
+  </ul>
+  <div class="help">
+    <details class="hint"><summary>Hint 1</summary><div><p>Fuzz one ID at a time: fixed ID, random data, 8 bytes, a short gap. Watch the cluster, not the log.</p></div></details>
+    <details class="hint"><summary>Hint 2</summary><div><p>When something reacts, pause and look at the frames you just sent. Then narrow it down to one byte with the Send bar.</p></div></details>
+    <details class="solution"><summary>Show full solution</summary><div><p><code>350</code> with byte 7 = <code>FF</code> lights the oil lamp, <code>4F0</code> with byte 0 = <code>A5</code> lights the check-engine lamp, and <code>412</code> with byte 0 = <b><code>42</code></b> shows a message on the display.</p></div></details>
+  </div>
+  <div class="recap" hidden><p class="recap-label">What just happened</p><p>The system reacted to input nobody documented. On the web this is the forgotten admin route, the debug flag that still works in production, or the parameter that only the old frontend used.</p></div>
+  </article>
+
+  <article class="challenge" data-min="4">
+  <h3 id="challenge-18">Challenge 18 // Read the VIN</h3>
+  <p class="ch-tags"><a href="https://owasp.org/Top10/2025/A04_2025-Cryptographic_Failures/" target="_blank" rel="noopener" title="OWASP Top 10:2025, A04: Cryptographic Failures"><b>A04</b> Cryptographic Failures</a></p>
+  <p>Every car has a 17-character <strong>Vehicle Identification Number</strong>. It is tied to one car and so to its owner: with a VIN you can look up the registration, the service history and sometimes the keys. This car broadcasts it on the bus, unencrypted, to everything that is connected. 17 characters don't fit in one frame, so it is split over several.</p>
+  <p class="criterion"><span>Done when</span> you have read all 17 characters of the VIN off the bus.</p>
+  <ul class="mission">
+    <li class="ask" data-answer="595872437822cefd954b486acee59501ac74b7b930cb92e3c29880ac07876bea" data-mode="loose"><input type="checkbox" hidden><div class="task">Which ID broadcasts the VIN?</div><form class="answer"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. 7DF" aria-label="Your answer"><button type="submit">Check</button><span class="pts">+10</span></form><p class="answer-msg" aria-live="polite"></p></li>
+    <li class="ask" data-answer="0d1a3ff1cb2392722fd52c305f16302e34dc2a0a62c3427a49ab44d8958a0ef3" data-mode="strict"><input type="checkbox" hidden><div class="task">What is the full 17-character VIN?</div><form class="answer"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="17 characters" aria-label="Your answer"><button type="submit">Check</button><span class="pts">+15</span></form><p class="answer-msg" aria-live="polite"></p></li>
+    <li><label><input type="checkbox"><span class="task">Name one value in your own application that identifies a person and is sent to clients that do not need it</span><span class="pts">+10</span></label></li>
+  </ul>
+  <div class="help">
+    <details class="hint"><summary>Hint 1</summary><div><p>The Sniffer has an ASCII column on the right. Look for a row whose bytes read as letters and digits.</p></div></details>
+    <details class="hint"><summary>Hint 2</summary><div><p>It arrives in three frames. The first byte of each frame is a 0, 1 or 2 that tells you the order. The other seven bytes are text.</p></div></details>
+    <details class="solution"><summary>Show full solution</summary><div><p>On <code>65D</code> the first data byte is an index (0, 1, 2) and the next seven bytes are ASCII. Put the three parts together in order to get <code>WVWZZZ1KZAW123456</code>.</p></div></details>
+  </div>
+  <div class="recap" hidden><p class="recap-label">What just happened</p><p>An identifier that leads to a person was sent to every listener, because nobody decided who needed it. On the web this is personal data in a response, a URL, a log line or an analytics event, readable by every system it passes through.</p></div>
+  </article>
+
+  <article class="challenge" data-min="5">
+  <h3 id="challenge-19">Challenge 19 // Fingerprint the computer</h3>
+  <p class="ch-tags"><a href="https://owasp.org/Top10/2025/A03_2025-Software_Supply_Chain_Failures/" target="_blank" rel="noopener" title="OWASP Top 10:2025, A03: Software Supply Chain Failures"><b>A03</b> Supply Chain Failures</a><a href="https://owasp.org/Top10/2025/A02_2025-Security_Misconfiguration/" target="_blank" rel="noopener" title="OWASP Top 10:2025, A02: Security Misconfiguration"><b>A02</b> Security Misconfiguration</a></p>
+  <p>Before an attacker attacks a component, they want to know exactly what it is. The diagnostic computer from block 3 tells them, without a session and without a key. Request <code>22 hh ll</code> reads the value with identifier <code>hhll</code>, and the identification data is between <code>F186</code> and <code>F195</code>. Start with the VIN on <code>22 F1 90</code>, then find out which part this is and which software it runs.</p>
+  <p class="criterion"><span>Done when</span> you know the part number and the software version of the computer.</p>
+  <ul class="mission">
+    <li><label><input type="checkbox"><span class="task">Read the VIN with <code>22 F1 90</code></span><span class="pts">+10</span></label></li>
+    <li class="ask" data-answer="e9d641e4f32af026ef96fccafe76108ea77315f4b59c9163207b20c682a0c04f 07f21b845eee6306387c0909ef6f6c705f9ce5758b374fb53860628585e8b674" data-mode="loose"><input type="checkbox" hidden><div class="task">Which two identifiers return the <strong>part number</strong> and the <strong>software version</strong>?</div><form class="answer"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="two identifiers, e.g. F1A0 F1A1" aria-label="Your answer"><button type="submit">Check</button><span class="pts">+20</span></form><p class="answer-msg" aria-live="polite"></p></li>
+    <li class="ask" data-answer="04c44a1c1fdea5e7031f1aecdac24408a8a390ac2342735a3fd0f699fc71cd15 83b1a5342ca81b1c9a5241a3eb79a010ee970664207db028b85959d60ad2dca4" data-mode="loose"><input type="checkbox" hidden><div class="task">Which software version does the computer report?</div><form class="answer"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. SW 2.0.1" aria-label="Your answer"><button type="submit">Check</button><span class="pts">+15</span></form><p class="answer-msg" aria-live="polite"></p></li>
+    <li><label><input type="checkbox"><span class="task">Say what an attacker would look up next with that version number</span><span class="pts">+10</span></label></li>
+  </ul>
+  <div class="help">
+    <details class="hint"><summary>Hint 1</summary><div><p>Walk the range by hand in the <strong>UDS</strong> tab. An identifier that does not exist is refused with reason <code>31</code>, one that exists gives a positive response with the value.</p></div></details>
+    <details class="hint"><summary>Hint 2</summary><div><p>The values are text. If you only see hex, the console converts it: <code>String.fromCharCode(0x53, 0x57)</code> gives <code>SW</code>.</p></div></details>
+    <details class="solution"><summary>Show full solution</summary><div><p><code>22 F1 90</code> returns the VIN, <code>22 F1 87</code> the part number <code>1K0907115AB</code> and <code>22 F1 95</code> the software version <code>SW 1.4.2</code>. None of them needs the extended session or Security Access. The next step for an attacker is a search for known vulnerabilities in exactly that part and version.</p></div></details>
+  </div>
+  <div class="recap" hidden><p class="recap-label">What just happened</p><p>The computer gave its exact part number and software version to anyone who asked. On the web this is a <code>Server</code> header, a version endpoint, a generator tag or a lock file in a public repository. An attacker compares the version with the list of known vulnerabilities. If you do not know which versions you run, they know it before you do.</p></div>
+  </article>
+
+  <!-- ============ TAKE-HOME ============ -->
+  <h2 id="take-home">Take it back to your team</h2>
+  <p>The session is only useful if something changes afterwards. These are the questions from the three bridges and from the last challenge, in one place. Put them on the agenda of your next team meeting and give each one an owner.</p>
+  <ol class="takehome">
+    <li><span>Talks out loud</span><p>Which of our endpoints returns more than the frontend needs?</p></li>
+    <li><span>Believes anyone</span><p>Where do we rely on a check in the frontend, or on an ID that the client sends along?</p></li>
+    <li><span>Notices nothing</span><p>Would we see this in our logging, and who would get the alert?</p></li>
+    <li><span>The person</span><p>Does everyone on the team know where to report a suspicious message, and that reporting after a click is welcome?</p></li>
+  </ol>
+  <p>For a longer list, the <a href="#owasp-map">OWASP table</a> in the reference has one question per category.</p>
+
+  <!-- ============ REFERENCE ============ -->
+  <h2 id="reference">Reference</h2>
+
+  <h3 id="questions">Three questions for every message</h3>
+  <dl class="steps">
+    <dt>01</dt><dd><strong>Did I expect this message, from this sender, through this channel?</strong> A surprise in any of the three is a reason to slow down.</dd>
+    <dt>02</dt><dd><strong>Can I confirm the sender through a channel I choose myself?</strong> Not the link, number or address in the message.</dd>
+    <dt>03</dt><dd><strong>What happens if I wait an hour?</strong> If the answer is "nothing much", the hurry was part of the message.</dd>
+  </dl>
+  <p>And when one gets through: <strong>report it</strong>, also when you already clicked. Reporting early is what limits the damage.</p>
+
+  <h3 id="influence">The levers and what blunts them</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Lever</th><th>What blunts it</th></tr></thead>
+    <tbody>
+      <tr><td>Authority</td><td>Check the person, not the title, through a channel you already had</td></tr>
+      <tr><td>Urgency</td><td>Treat the hurry as the warning sign and slow down</td></tr>
+      <tr><td>Scarcity</td><td>Ask who gains if you hurry</td></tr>
+      <tr><td>Reciprocity</td><td>Judge the request as if the favour never happened</td></tr>
+      <tr><td>Liking</td><td>Check that it is really them, not only their tone</td></tr>
+      <tr><td>Commitment</td><td>Judge each request on its own</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 id="owasp-map">OWASP Top 10:2025, mapped to this session</h3>
+  <p>Each category with the challenge where you met it, what it looks like in a web application, and a question for your own code. The category links go to the full description at OWASP. Two categories are not part of the session route: A02 and A03 are covered by the extras, challenges 16 to 19, and A03 also comes up in part 2.</p>
+  <div class="table-wrap">
+  <table class="owasp">
+    <thead><tr><th>Category</th><th>Challenge</th><th>On the web</th><th>Ask about your own code</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/" target="_blank" rel="noopener">A01 Broken Access Control</a></td><td><a href="#challenge-04">04</a></td><td>Changing the ID in an API call</td><td>Does every endpoint check on the server that this user may see this object?</td></tr>
+      <tr><td><a href="https://owasp.org/Top10/2025/A02_2025-Security_Misconfiguration/" target="_blank" rel="noopener">A02 Security Misconfiguration</a></td><td><a href="#challenge-17">17</a>, <a href="#challenge-19">19</a></td><td>A forgotten admin page, debug mode in production</td><td>What is switched on in production that was only meant for development?</td></tr>
+      <tr><td><a href="https://owasp.org/Top10/2025/A03_2025-Software_Supply_Chain_Failures/" target="_blank" rel="noopener">A03 Software Supply Chain Failures</a></td><td><a href="#challenge-19">19</a>, part 2</td><td>A malicious package, a vulnerable library or plugin</td><td>Do we know which dependencies we run, and who updates them?</td></tr>
+      <tr><td><a href="https://owasp.org/Top10/2025/A04_2025-Cryptographic_Failures/" target="_blank" rel="noopener">A04 Cryptographic Failures</a></td><td><a href="#challenge-01">01</a>, <a href="#challenge-02">02</a>, <a href="#challenge-18">18</a></td><td>Traffic or storage without encryption</td><td>Which data travels or is stored in plain text?</td></tr>
+      <tr><td><a href="https://owasp.org/Top10/2025/A05_2025-Injection/" target="_blank" rel="noopener">A05 Injection</a></td><td><a href="#challenge-04">04</a>, <a href="#challenge-05">05</a></td><td>SQL injection, cross-site scripting</td><td>Where do we build queries or HTML with user input?</td></tr>
+      <tr><td><a href="https://owasp.org/Top10/2025/A06_2025-Insecure_Design/" target="_blank" rel="noopener">A06 Insecure Design</a></td><td><a href="#challenge-06">06</a>, <a href="#challenge-16">16</a></td><td>Business logic that can be bypassed</td><td>Which check can be skipped by doing steps in a different order, or through another endpoint?</td></tr>
+      <tr><td><a href="https://owasp.org/Top10/2025/A07_2025-Authentication_Failures/" target="_blank" rel="noopener">A07 Authentication Failures</a></td><td><a href="#challenge-07">07</a></td><td>A secret in the client, weak sessions</td><td>Is there a key or token in code that reaches the client?</td></tr>
+      <tr><td><a href="https://owasp.org/Top10/2025/A08_2025-Software_or_Data_Integrity_Failures/" target="_blank" rel="noopener">A08 Software or Data Integrity Failures</a></td><td><a href="#challenge-03">03</a>, <a href="#challenge-05">05</a></td><td>Unsigned cookies or tokens</td><td>Which data do we trust without checking a signature?</td></tr>
+      <tr><td><a href="https://owasp.org/Top10/2025/A09_2025-Security_Logging_and_Alerting_Failures/" target="_blank" rel="noopener">A09 Security Logging and Alerting Failures</a></td><td><a href="#challenge-08">08</a>, <a href="#challenge-09">09</a></td><td>No logging, alerts nobody sees</td><td>Which attack from this session would go unnoticed here?</td></tr>
+      <tr><td><a href="https://owasp.org/Top10/2025/A10_2025-Mishandling_of_Exceptional_Conditions/" target="_blank" rel="noopener">A10 Mishandling of Exceptional Conditions</a></td><td><a href="#challenge-07">07</a></td><td>Error messages that give too much away</td><td>What does our application do with unexpected input: fail closed or fail open?</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 id="trainers">For trainers</h3>
+  <p>What you need to run this session yourself. Participants can skip this part.</p>
+  <details class="vcc-faq" id="preparation"><summary>Preparation checklist</summary><div>
+  <ul>
+    <li><strong>A volunteer, and a backup.</strong> Ask for a volunteer to be the target of part 2. It has to be a free choice: nobody is picked, and nobody has to explain a no. Agree with the volunteer on what is in scope, and that they can withdraw at any moment, also during the session. One of the trainers is the backup target if nobody volunteers or the volunteer withdraws.</li>
+    <li><strong>No dossier.</strong> The groups research the target themselves during the session, so nothing is prepared about the volunteer. Explain the limits before they start: only the target, only public sources, nothing behind a login. The target can strike any finding.</li>
+    <li><strong>The room.</strong> One laptop per group, with any modern browser. Check beforehand that the simulator loads on the network of the venue. Bring paper and pens for part 2.</li>
+    <li><strong>The reporting route.</strong> Find out how a suspicious message is reported in this organisation, so challenge 15 ends with a real answer.</li>
+    <li><strong>Afterwards.</strong> Collect all research notes and every written pretext, and destroy them. Thank the target in front of the group.</li>
+  </ul>
+  </div></details>
+  <details class="vcc-faq" id="schedule"><summary>The two-hour schedule</summary><div>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Time</th><th>Part</th><th>Challenges</th></tr></thead>
+    <tbody>
+      <tr><td>0:00</td><td>Opening, rules, form groups</td><td></td></tr>
+      <tr><td>0:05</td><td>Block 1: Listen</td><td>01 to 03, then the bridge</td></tr>
+      <tr><td>0:20</td><td>Block 2: Speak</td><td>04 to 06, then the bridge</td></tr>
+      <tr><td>0:35</td><td>Block 3: Break in</td><td>07, then 08 or 09, then the bridge</td></tr>
+      <tr><td>0:50</td><td>OWASP mapping and the bridge to part 2</td><td></td></tr>
+      <tr><td>0:55</td><td>Break</td><td></td></tr>
+      <tr><td>1:05</td><td>Research the target, in groups</td><td></td></tr>
+      <tr><td>1:15</td><td>The six levers</td><td></td></tr>
+      <tr><td>1:20</td><td>Write the pretext, in groups</td><td>10, 11</td></tr>
+      <tr><td>1:40</td><td>Pressure-test, groups swap</td><td>12</td></tr>
+      <tr><td>1:48</td><td>Defend, on your own</td><td>13 to 15</td></tr>
+      <tr><td>1:55</td><td>Close: three questions and how to report</td><td></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The times next to each challenge are for the exercise itself. The schedule leaves room around them for your introduction and the discussion of each bridge.</p>
+  <p>Running late in part 1? Drop challenge 06. Running late in part 2? Skip the pressure-test and go straight to Defend. Fast groups can do the <a href="#section-extras">extras</a>. The page opens on the session route, and <code>?route=short</code> or <code>?route=full</code> in the link picks one.</p>
+  </div></details>
+
+  <h3 id="going-deeper">Going deeper</h3>
+  <ul>
+    <li><a href="{{ "/playground/virtual-cluster/" | relURL }}">Hack the Virtual Cluster</a>: all 16 car challenges, with a full introduction to CAN and diagnostics.</li>
+    <li><a href="{{ "/playground/pretext/" | relURL }}">Write the Pretext</a>: the full social engineering exercise, with more time for the research.</li>
+    <li><a href="https://owasp.org/Top10/2025/" target="_blank" rel="noopener">OWASP Top 10:2025</a>: every category with examples and prevention.</li>
+    <li><em>Influence</em> by Robert Cialdini: where the levers come from.</li>
+    <li><a href="/training/">Training and workshops</a>: run this session for your own team.</li>
+  </ul>
+
+  </div>
+</article>
+{{ end }}
