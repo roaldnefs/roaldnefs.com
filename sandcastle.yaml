@@ -1,0 +1,15 @@
+scripts:
+  setup: |
+    # Hugo extended, the same version as the Publish workflow.
+    HUGO_VERSION=0.154.0
+    arch="$(dpkg --print-architecture)"
+    curl -fsSL -o /tmp/hugo.deb \
+      "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-${arch}.deb"
+    sudo dpkg -i /tmp/hugo.deb
+    rm /tmp/hugo.deb
+    hugo version
+network:
+  allow:
+    - github.com
+    - release-assets.githubusercontent.com
+    - objects.githubusercontent.com
