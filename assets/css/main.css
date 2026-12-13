@@ -322,7 +322,6 @@ button {
   flex: none;
   width: 3rem;
   height: 3rem;
-  border: 1px solid var(--line);
   background: linear-gradient(#46547a, #252f4a);
   object-fit: cover;
   object-position: top;
