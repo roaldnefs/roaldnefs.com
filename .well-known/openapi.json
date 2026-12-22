@@ -1,0 +1,185 @@
+{
+  "info": {
+    "contact": {
+      "name": "Roald Nefs",
+      "url": "https://roaldnefs.com/training/#book-a-session"
+    },
+    "description": "Read roaldnefs.com as Markdown, and request an automotive security or hardware hacking session by Roald Nefs, provided by Warpnet.",
+    "title": "Roald Nefs: site content and session requests",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/llms.txt": {
+      "get": {
+        "operationId": "getSiteIndex",
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "The document"
+          }
+        },
+        "summary": "Index of all pages and posts, with links to their Markdown versions"
+      }
+    },
+    "/sitemap.md": {
+      "get": {
+        "operationId": "getSitemap",
+        "responses": {
+          "200": {
+            "content": {
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "The document"
+          }
+        },
+        "summary": "Index of all pages and posts, with links to their HTML versions"
+      }
+    },
+    "/submissions/v3/integration/submit/145914087/b25f6924-0eaf-4ccf-bd79-d8231c4cc72f": {
+      "post": {
+        "description": "Sends a session request to Warpnet's HubSpot. A person replies by email; this does not confirm a booking. Only submit when the person you act for has asked you to and has agreed to share these details. Privacy statement: https://roaldnefs.com/privacy/",
+        "operationId": "requestSession",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "context": {
+                  "pageName": "Training & Workshops",
+                  "pageUri": "https://roaldnefs.com/training/"
+                },
+                "fields": [
+                  {
+                    "name": "firstname",
+                    "objectTypeId": "0-1",
+                    "value": "Alex"
+                  },
+                  {
+                    "name": "email",
+                    "objectTypeId": "0-1",
+                    "value": "alex@example.com"
+                  },
+                  {
+                    "name": "session_format",
+                    "objectTypeId": "0-1",
+                    "value": "Half-day"
+                  },
+                  {
+                    "name": "session_date_location",
+                    "objectTypeId": "0-1",
+                    "value": "Spring, Groningen"
+                  }
+                ]
+              },
+              "schema": {
+                "properties": {
+                  "context": {
+                    "properties": {
+                      "pageName": {
+                        "type": "string"
+                      },
+                      "pageUri": {
+                        "format": "uri",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "fields": {
+                    "description": "The answers, one item per field. firstname and email are required.",
+                    "items": {
+                      "properties": {
+                        "name": {
+                          "description": "- `firstname`: First name. Required.\n- `lastname`: Last name.\n- `email`: Email address the reply is sent to. Required.\n- `company`: Organisation.\n- `session_format`: One of: Talk, Half-day, Full day. Leave out if not sure yet.\n- `session_audience`: Audience size and background.\n- `session_date_location`: Tentative date and location.\n- `message`: Anything else.",
+                          "enum": [
+                            "firstname",
+                            "lastname",
+                            "email",
+                            "company",
+                            "session_format",
+                            "session_audience",
+                            "session_date_location",
+                            "message"
+                          ],
+                          "type": "string"
+                        },
+                        "objectTypeId": {
+                          "const": "0-1",
+                          "type": "string"
+                        },
+                        "value": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "objectTypeId",
+                        "name",
+                        "value"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "fields"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The request was received"
+          },
+          "400": {
+            "description": "The request is invalid, for example because a required field is missing"
+          }
+        },
+        "summary": "Request a workshop or talk"
+      },
+      "servers": [
+        {
+          "description": "HubSpot Forms, EU",
+          "url": "https://api-eu1.hsforms.com"
+        }
+      ]
+    },
+    "/training/index.md": {
+      "get": {
+        "operationId": "getTraining",
+        "responses": {
+          "200": {
+            "content": {
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "The document"
+          }
+        },
+        "summary": "Workshops and talks: contents, formats, cost, availability and how to book"
+      }
+    }
+  },
+  "security": [],
+  "servers": [
+    {
+      "url": "https://roaldnefs.com"
+    }
+  ]
+}

@@ -9,10 +9,10 @@
 - [About Roald Nefs](https://roaldnefs.com/about/): I’m CTO at Warpnet and Enlite, a software engineer based in the Netherlands working across security, platform engineering, and AI. Over the past decade I’ve …
 - [Cookie Statement](https://roaldnefs.com/cookies/): Last updated: November 14, 2026 Cookies This website only sets cookies if you accept analytics in the cookie banner. If you decline, or don’t make a choice, no …
 - [Hack the Virtual Cluster](https://roaldnefs.com/playground/virtual-cluster/): 16 hands-on CAN bus and UDS challenges against a virtual car instrument cluster that runs in your browser. No hardware needed.
-- [Privacy Statement](https://roaldnefs.com/privacy/): Last updated: November 14, 2026 This privacy statement explains what personal data is processed when you visit roaldnefs.com, why, and what your rights are. The …
+- [Privacy Statement](https://roaldnefs.com/privacy/): Last updated: December 22, 2026 This privacy statement explains what personal data is processed when you visit roaldnefs.com, why, and what your rights are. The …
 - [Think Like an Attacker](https://roaldnefs.com/playground/think-like-an-attacker/): A two-hour workshop for developers. Hack a simulated car to see how an attacker tests a system, then write a pretext to see how one tests a person, mapped to the OWASP Top 10.
 - [Tools](https://roaldnefs.com/tools/): I often get questions about the specific software or hardware I use. Since my setup changes frequently, this page serves as a living document where I keep …
-- [Training & Workshops](https://roaldnefs.com/training/): I run hands-on workshops on automotive security and hardware hacking. They’re the kind of sessions I’d want to attend myself: short on slideware, long on …
+- [Training & Workshops](https://roaldnefs.com/training/): Hands-on automotive security and hardware hacking workshops by Roald Nefs, provided by Warpnet. On-site in the Netherlands and across Europe.
 - [Videos](https://roaldnefs.com/videos/): Recordings of conference talks by Roald Nefs on automotive security, hardware hacking, and AI-assisted vulnerability research.
 - [Write the Pretext](https://roaldnefs.com/playground/pretext/): An authorised social engineering exercise. Research a consenting target from public sources, write a believable pretext, then learn to spot and stop it.
 
@@ -35,6 +35,10 @@
 - [Hardware Reversing the Sitecom Wireless Router 150N X1](https://roaldnefs.com/posts/2019/12/hardware-reverse-a-wireless-router/): Finding the UART debug port on a Sitecom Wireless Router 150N X1: identifying the pins with a multimeter and working out the baud rate with an oscilloscope.
 - [Update YARD Stick One Firmware](https://roaldnefs.com/posts/2019/01/update-yard-stick-one-firmware/): How to update the outdated rfcat firmware on a YARD Stick One, the sub-1 GHz radio dongle from Great Scott Gadgets, using its USB bootloader on Ubuntu 18.04.
 - [Software Defined Radio on Linux](https://roaldnefs.com/posts/2019/01/software-defined-radio-on-linux/): A quick start for Software Defined Radio on Linux with a cheap RTL-SDR dongle: build the drivers, listen with Gqrx, decode P2000 pagers and track air traffic.
+
+## For agents
+
+- [OpenAPI description](https://roaldnefs.com/.well-known/openapi.json): Read this site as Markdown and request a workshop or talk.
 
 ## Feeds
 
