@@ -1,15 +1,31 @@
 {{- $page := .page -}}
 {{- $context := dict "@context" "https://schema.org" -}}
 {{- $person := dict "@type" "Person" "name" site.Params.author.name "url" ("/about/" | absURL) -}}
+{{- /* The business: Warpnet provides the workshops listed in data/workshops.yaml */ -}}
+{{- $warpnet := index (where site.Data.companies "name" "Warpnet") 0 -}}
+{{- $provider := dict "@type" "Organization" "@id" (printf "%s/#organization" $warpnet.url) "name" $warpnet.name "url" $warpnet.url -}}
+{{- $services := slice -}}
+{{- range site.Data.workshops -}}
+  {{- $services = $services | append (dict "@type" "Service" "name" .name "serviceType" .serviceType "description" .description "url" (printf "%s#%s" ("/training/" | absURL) .anchor) "areaServed" (slice (dict "@type" "Country" "name" "Netherlands") (dict "@type" "Place" "name" "Europe"))) -}}
+{{- end -}}
 {{- if $page.IsHome -}}
   {{- $sameAs := slice -}}
   {{- range site.Menus.main -}}
     {{- if .Params.icon -}}{{- $sameAs = $sameAs | append .URL -}}{{- end -}}
   {{- end -}}
   {{- $website := merge $context (dict "@type" "WebSite" "name" site.Title "url" site.Home.Permalink "description" site.Params.description "inLanguage" "en" "author" $person) -}}
-  {{- $author := merge $context $person (dict "image" ("/images/authors/roald-nefs-avatar.webp" | absURL) "sameAs" $sameAs) }}
+  {{- $author := merge $context $person (dict "image" ("/images/authors/roald-nefs-avatar.webp" | absURL) "sameAs" $sameAs) -}}
+  {{- $offers := slice -}}
+  {{- range $services -}}{{- $offers = $offers | append (dict "@type" "Offer" "itemOffered" .) -}}{{- end -}}
+  {{- $business := merge $context $provider (dict "description" $warpnet.description "logo" (resources.Get $warpnet.logo).Permalink "employee" (merge $person (dict "jobTitle" "CTO")) "makesOffer" $offers) }}
 <script type="application/ld+json">{{ $website | jsonify | safeJS }}</script>
 <script type="application/ld+json">{{ $author | jsonify | safeJS }}</script>
+<script type="application/ld+json">{{ $business | jsonify | safeJS }}</script>
+{{- else if eq $page.Path "/training" -}}
+  {{- range $services -}}
+    {{- $service := merge $context . (dict "provider" $provider) }}
+<script type="application/ld+json">{{ $service | jsonify | safeJS }}</script>
+  {{- end -}}
 {{- else if and $page.IsPage (eq $page.Section "posts") -}}
   {{- $posting := merge $context (dict "@type" "BlogPosting" "headline" $page.Title "description" .description "image" .image "url" $page.Permalink "mainEntityOfPage" $page.Permalink "datePublished" ($page.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" ($page.Lastmod.Format "2006-01-02T15:04:05Z07:00") "inLanguage" "en" "author" $person) -}}
   {{- with partial "tags.html" $page -}}{{- $posting = merge $posting (dict "keywords" .) -}}{{- end -}}
@@ -23,12 +39,12 @@
   {{- $breadcrumb := merge $context (dict "@type" "BreadcrumbList" "itemListElement" $items) }}
 <script type="application/ld+json">{{ $posting | jsonify | safeJS }}</script>
 <script type="application/ld+json">{{ $breadcrumb | jsonify | safeJS }}</script>
-  {{- with $page.Params.faq -}}
-    {{- $questions := slice -}}
-    {{- range . -}}
-      {{- $questions = $questions | append (dict "@type" "Question" "name" .question "acceptedAnswer" (dict "@type" "Answer" "text" (.answer | markdownify | plainify | htmlUnescape))) -}}
-    {{- end -}}
-    {{- $faq := merge $context (dict "@type" "FAQPage" "mainEntity" $questions) }}
-<script type="application/ld+json">{{ $faq | jsonify | safeJS }}</script>
+{{- end -}}
+{{- with $page.Params.faq -}}
+  {{- $questions := slice -}}
+  {{- range . -}}
+    {{- $questions = $questions | append (dict "@type" "Question" "name" .question "acceptedAnswer" (dict "@type" "Answer" "text" (.answer | markdownify | plainify | htmlUnescape))) -}}
   {{- end -}}
+  {{- $faq := merge $context (dict "@type" "FAQPage" "mainEntity" $questions) }}
+<script type="application/ld+json">{{ $faq | jsonify | safeJS }}</script>
 {{- end -}}

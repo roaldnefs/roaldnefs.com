@@ -89,6 +89,11 @@ home = read("index.html")
 try:
     found = types(home)
     check("WebSite" in found and "Person" in found, "home: WebSite and Person JSON-LD expected, found %s" % found)
+    business = [b for b in json_ld(home) if b.get("@type") == "Organization"]
+    check(len(business) == 1 and business[0]["name"] == "Warpnet" and len(business[0]["makesOffer"]) == 2, "home: no Organization JSON-LD for Warpnet with two workshops")
+    for b in business:
+        logo = urlparse(b["logo"]).path.lstrip("/")
+        check(os.path.isfile(os.path.join(out, logo)), "home: Organization logo does not exist: %s" % logo)
 except ValueError as e:
     check(False, "home: JSON-LD does not parse: %s" % e)
 check(meta(home, "property", "og:description") == meta(home, "name", "description"), "home: og:description differs from meta description")
@@ -178,6 +183,36 @@ check("mailto:info@roaldnefs.com" in training, "training: no email fallback next
 training_md = read("training/index.md")
 check("<form" not in training_md, "training: Markdown version contains the booking form markup")
 check("mailto:info@roaldnefs.com" in training_md, "training: Markdown version has no email address to book by")
+
+services = [b for b in json_ld(training) if b.get("@type") == "Service"]
+check(len(services) == 2, "training: expected 2 Service JSON-LD blocks, found %d" % len(services))
+for service in services:
+    check(service["provider"]["name"] == "Warpnet", "training: %s is not provided by Warpnet" % service["name"])
+    anchor = urlparse(service["url"]).fragment
+    check(re.search(r'<h2 id="?%s[" >]' % re.escape(anchor), training), "training: no section for the Service URL #%s" % anchor)
+training_faq = [q["name"] for b in json_ld(training) if b.get("@type") == "FAQPage" for q in b["mainEntity"]]
+check("What does a workshop or talk cost?" in training_faq, "training: FAQPage JSON-LD does not answer what a session costs")
+for question in training_faq:
+    check("<h3>%s</h3>" % question in training and "### %s" % question in training_md, "training: FAQ question missing from the page or its Markdown version: %s" % question)
+
+check(os.path.exists(os.path.join(out, ".nojekyll")), ".nojekyll missing: GitHub Pages would not serve /.well-known/")
+try:
+    api = json.loads(read(".well-known/openapi.json"))
+    for path, item in api["paths"].items():
+        if "get" in item:
+            check(os.path.isfile(os.path.join(out, path.lstrip("/"))), "openapi.json: %s does not exist" % path)
+    submits = [(item["servers"][0]["url"] + path, item["post"]) for path, item in api["paths"].items() if "post" in item]
+    check(len(submits) == 1, "openapi.json: expected one POST operation, found %d" % len(submits))
+    if booking and submits:
+        url, operation = submits[0]
+        check(url in booking, "openapi.json: session request does not go to the booking form's URL")
+        schema = operation["requestBody"]["content"]["application/json"]["schema"]
+        names = set(schema["properties"]["fields"]["items"]["properties"]["name"]["enum"])
+        fields = set(re.findall(r'\sname="?([\w-]+)', booking)) - {"website"}
+        check(names == fields, "openapi.json: fields differ from the booking form: %s" % sorted(names ^ fields))
+except (OSError, ValueError) as e:
+    check(False, "openapi.json: missing or does not parse: %s" % e)
+check("/.well-known/openapi.json" in read("llms.txt"), "llms.txt: no link to the OpenAPI description")
 
 video_ids = ("HH47sE9umsA", "ujLLlRNcvJ8", "nlmlmfh0YHw", "Wnn3krHydwE", "s22WKWZO1Eg", "ii90UM4S5B0")
 check(os.path.exists(os.path.join(out, "videos", "index.html")), "videos: page missing")

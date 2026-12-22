@@ -3,8 +3,18 @@ title: Training & Workshops
 type: about
 width: full
 toc: true
+description: Hands-on automotive security and hardware hacking workshops by Roald Nefs, provided by Warpnet. On-site in the Netherlands and across Europe.
+faq:
+  - question: What does a workshop or talk cost?
+    answer: Sessions at community meetups and conferences are free, or cost only my travel expenses. Sessions for companies are quoted per engagement by [Warpnet](https://warpnet.nl), based on the format, group size, and location. [Send a request](/training/#book-a-session) with those details to get a quote.
+  - question: Where are the sessions available?
+    answer: On-site in the Netherlands and the rest of Europe. The one-hour talk is also available remotely.
+  - question: When are the sessions available?
+    answer: There is no fixed calendar. Dates are agreed per session, so include a tentative date in your request.
+  - question: Who provides the training?
+    answer: Roald Nefs, CTO at [Warpnet](https://warpnet.nl), gives the sessions. Warpnet handles booking requests.
 ---
-I run hands-on workshops on **automotive security** and **hardware hacking**. They're the kind of sessions I'd want to attend myself: short on slideware, long on probes, packets, and breaking things you actually own. Sessions are tailored to the audience, from a one-hour primer to a full day in the lab.
+I run hands-on workshops on **automotive security** and **hardware hacking**. They're the kind of sessions I'd want to attend myself: short on slideware, long on probes, packets, and breaking things you actually own. Sessions are tailored to the audience, from a one-hour primer to a full day in the lab. They're provided through [Warpnet](https://warpnet.nl), where I'm CTO.
 
 <figure class="home-feature">
   <div class="home-feature-images">

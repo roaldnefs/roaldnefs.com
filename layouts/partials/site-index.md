@@ -17,6 +17,10 @@
 ## Posts
 
 {{ range (where site.RegularPages "Section" "posts").ByDate.Reverse }}{{ template "entry" (dict "page" . "markdown" $markdown) }}{{ end }}
+## For agents
+
+- [OpenAPI description]({{ "/.well-known/openapi.json" | absURL }}): Read this site as Markdown and request a workshop or talk.
+
 ## Feeds
 
 - [RSS]({{ "rss.xml" | absURL }})

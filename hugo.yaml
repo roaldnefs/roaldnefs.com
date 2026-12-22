@@ -18,9 +18,15 @@ outputFormats:
     baseName: llms
     isPlainText: true
     notAlternative: true
+  OpenAPI:
+    mediaType: application/json
+    path: .well-known
+    baseName: openapi
+    isPlainText: true
+    notAlternative: true
 
 outputs:
-  home: [html, rss, sitemapmd, llms]
+  home: [html, rss, sitemapmd, llms, openapi]
   page: [html, markdown]
 
 permalinks:

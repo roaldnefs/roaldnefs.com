@@ -76,6 +76,8 @@
   <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink | safeURL }}" title="{{ site.Title }}">
 {{ end }}
 
+<link rel="service-desc" type="application/json" href="/.well-known/openapi.json">
+
 <link rel="preload" href="/fonts/urbanist-latin.woff2" as="font" type="font/woff2" crossorigin>
 
 {{ with resources.Get "css/main.css" }}
