@@ -3,7 +3,7 @@ title: Privacy Statement
 type: about
 ---
 
-*Last updated: November 14, 2026*
+*Last updated: December 22, 2026*
 
 This privacy statement explains what personal data is processed when you visit roaldnefs.com, why, and what your rights are. The short version: this site uses Google Analytics, which only sets cookies if you agree to it, has no advertising, and the only other personal data collected is what you send in a booking request or an email.
 
@@ -43,7 +43,7 @@ The legal basis is my legitimate interest (Article 6(1)(f) GDPR) in responding t
 
 ### Booking form
 
-The form on the [training page](/training/#book-a-session) sends what you fill in to the [HubSpot](https://www.hubspot.com/) account of [Warpnet](https://warpnet.nl), the company I work for: your name, email address, organisation, and the details of the session you have in mind, together with the address of the page the form is on. Nothing is sent until you submit the form, no HubSpot script is loaded, and the form sets no cookies.
+The form on the [training page](/training/#book-a-session) sends what you fill in to the [HubSpot](https://www.hubspot.com/) account of [Warpnet](https://warpnet.nl), the company I work for: your name, email address, organisation, and the details of the session you have in mind, together with the address of the page the form is on. Nothing is sent until you submit the form, no HubSpot script is loaded, and the form sets no cookies. A request that an AI assistant or other software sends for you, using this site's [API description](/.well-known/openapi.json), goes to the same place and is handled the same way.
 
 Warpnet receives your request as a lead, and it is used to reply to you and to arrange the session. HubSpot stores this data in its data centre in the European Union and processes it on Warpnet's behalf. See the [HubSpot Privacy Policy](https://legal.hubspot.com/privacy-policy) for how HubSpot handles data.
 

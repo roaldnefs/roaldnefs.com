@@ -1,0 +1,9 @@
+# The workshops on the training page, for the structured data (layouts/partials/schema.html)
+- name: Hands-on Hacking Automotive Systems
+  anchor: hands-on-hacking-automotive-systems
+  serviceType: Automotive security training
+  description: Hands-on automotive security training by Roald Nefs. Participants learn to read live CAN traffic, craft and replay frames, and find the attack surface of a connected vehicle. Available as a one-hour talk, half-day workshop, full-day training, or Car Hacking Village.
+- name: Hands-on Hardware Hacking
+  anchor: hands-on-hardware-hacking
+  serviceType: Hardware hacking training
+  description: Hands-on hardware hacking training by Roald Nefs. Participants learn to find UART debug ports, use a live serial console, and dump flash firmware for offline analysis. Available as a one-hour talk, half-day workshop, or full-day training.

@@ -1,0 +1,63 @@
+{{- /* OpenAPI description of what an agent can do on this site: read it as Markdown, and request a session.
+       The request goes to the same HubSpot form as layouts/shortcodes/book-form.html; keep the fields the same. */ -}}
+{{- $text := dict "description" "The document" "content" (dict "text/plain" (dict "schema" (dict "type" "string"))) -}}
+{{- $markdown := dict "description" "The document" "content" (dict "text/markdown" (dict "schema" (dict "type" "string"))) -}}
+{{- $paths := dict
+  "/llms.txt" (dict "get" (dict "operationId" "getSiteIndex" "summary" "Index of all pages and posts, with links to their Markdown versions" "responses" (dict "200" $text)))
+  "/sitemap.md" (dict "get" (dict "operationId" "getSitemap" "summary" "Index of all pages and posts, with links to their HTML versions" "responses" (dict "200" $markdown)))
+  "/training/index.md" (dict "get" (dict "operationId" "getTraining" "summary" "Workshops and talks: contents, formats, cost, availability and how to book" "responses" (dict "200" $markdown)))
+-}}
+{{- with site.Params.hubspot -}}
+  {{- $fields := slice
+    (dict "name" "firstname" "about" "First name. Required.")
+    (dict "name" "lastname" "about" "Last name.")
+    (dict "name" "email" "about" "Email address the reply is sent to. Required.")
+    (dict "name" "company" "about" "Organisation.")
+    (dict "name" "session_format" "about" "One of: Talk, Half-day, Full day. Leave out if not sure yet.")
+    (dict "name" "session_audience" "about" "Audience size and background.")
+    (dict "name" "session_date_location" "about" "Tentative date and location.")
+    (dict "name" "message" "about" "Anything else.")
+  -}}
+  {{- $names := slice -}}
+  {{- $about := slice -}}
+  {{- range $fields -}}
+    {{- $names = $names | append .name -}}
+    {{- $about = $about | append (printf "- `%s`: %s" .name .about) -}}
+  {{- end -}}
+  {{- $field := dict "type" "object" "required" (slice "objectTypeId" "name" "value") "properties" (dict
+    "objectTypeId" (dict "type" "string" "const" "0-1")
+    "name" (dict "type" "string" "enum" $names "description" (delimit $about "\n"))
+    "value" (dict "type" "string")) -}}
+  {{- $body := dict "type" "object" "required" (slice "fields") "properties" (dict
+    "fields" (dict "type" "array" "items" $field "description" "The answers, one item per field. firstname and email are required.")
+    "context" (dict "type" "object" "properties" (dict "pageUri" (dict "type" "string" "format" "uri") "pageName" (dict "type" "string")))) -}}
+  {{- $example := dict
+    "fields" (slice
+      (dict "objectTypeId" "0-1" "name" "firstname" "value" "Alex")
+      (dict "objectTypeId" "0-1" "name" "email" "value" "alex@example.com")
+      (dict "objectTypeId" "0-1" "name" "session_format" "value" "Half-day")
+      (dict "objectTypeId" "0-1" "name" "session_date_location" "value" "Spring, Groningen"))
+    "context" (dict "pageUri" ("/training/" | absURL) "pageName" "Training & Workshops") -}}
+  {{- $submit := dict
+    "operationId" "requestSession"
+    "summary" "Request a workshop or talk"
+    "description" (printf "Sends a session request to Warpnet's HubSpot. A person replies by email; this does not confirm a booking. Only submit when the person you act for has asked you to and has agreed to share these details. Privacy statement: %s" ("/privacy/" | absURL))
+    "requestBody" (dict "required" true "content" (dict "application/json" (dict "schema" $body "example" $example)))
+    "responses" (dict
+      "200" (dict "description" "The request was received")
+      "400" (dict "description" "The request is invalid, for example because a required field is missing")) -}}
+  {{- $paths = merge $paths (dict (printf "/submissions/v3/integration/submit/%s/%s" .portalId .formId) (dict
+    "servers" (slice (dict "url" "https://api-eu1.hsforms.com" "description" "HubSpot Forms, EU"))
+    "post" $submit)) -}}
+{{- end -}}
+{{- dict
+  "openapi" "3.1.0"
+  "info" (dict
+    "title" "Roald Nefs: site content and session requests"
+    "version" "1.0.0"
+    "description" "Read roaldnefs.com as Markdown, and request an automotive security or hardware hacking session by Roald Nefs, provided by Warpnet."
+    "contact" (dict "name" site.Params.author.name "url" ("/training/#book-a-session" | absURL)))
+  "servers" (slice (dict "url" (strings.TrimSuffix "/" site.Home.Permalink)))
+  "security" slice
+  "paths" $paths
+  | jsonify (dict "indent" "  " "noHTMLEscape" true) }}
