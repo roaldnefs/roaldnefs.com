@@ -2524,26 +2524,6 @@ button {
   font-weight: 600;
 }
 
-/* Photo pair used on the training page */
-.home-feature-images {
-  display: grid;
-  gap: 1rem;
-}
-
-.home-feature-images img {
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-
-@media (min-width: 640px) {
-  .home-feature-images {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
 /* Pointer to the playground, used on the training page */
 .try {
   display: grid;
@@ -2696,7 +2676,8 @@ button {
   display: none;
 }
 
-.prose .book-form-note {
+.book-form-note {
+  font-weight: 400;
   margin: 0;
   color: var(--muted);
   font-size: 0.875rem;
@@ -2780,84 +2761,605 @@ button {
   border: 0;
 }
 
-/* ---------- Company cards (about page) ---------- */
+/* ---------- About and training pages ---------- */
 
-.companies {
+/* Calm on purpose: white names, grey text, one accent (the eyebrow and the
+   button), and every section on the same grid of a title and two columns */
+
+.lead {
+  display: grid;
+  gap: 1rem 0.75rem;
+  grid-template-columns: minmax(0, 1fr) 38%;
+  padding-top: calc(var(--header-h) + 1.5rem);
+}
+
+.lead-title .eyebrow {
+  align-items: baseline;
+  margin-bottom: 0.625rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-wrap: balance;
+}
+
+.lead-title .eyebrow::before {
+  flex: none;
+  transform: translateY(-1px);
+}
+
+.lead-title .page-title {
+  font-size: clamp(1.625rem, 8.8vw, 2.5rem);
+  font-weight: 300;
+  line-height: 1.15;
+  text-align: left;
+}
+
+/* On phones the photo stands beside the title and the opening line, and the
+   rest of the intro runs the full width below them */
+.lead-intro {
+  display: contents;
+}
+
+.lead-intro > * {
+  grid-column: 1 / -1;
+}
+
+.lead-title,
+.lead-intro > p:first-child {
+  grid-column: 1;
+}
+
+.lead-intro > p,
+.block-text p,
+.workshop-lists,
+.formats,
+.questions p {
+  color: var(--muted);
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+.lead-intro > p {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.lead-intro > p:first-child {
+  color: var(--fg);
+  line-height: 1.5;
+}
+
+.lead-facts {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.lead-facts div {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 0.75rem;
+}
+
+.lead-facts dt {
+  color: var(--muted);
+}
+
+.lead-facts dd {
+  text-wrap: pretty;
+}
+
+.lead-actions,
+.lead-actions ul {
+  display: flex;
+  align-items: center;
+}
+
+.lead-actions {
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 0.75rem;
+}
+
+.lead-actions li a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--muted);
+  transition: color 0.15s;
+}
+
+.lead-actions li a:hover {
+  color: var(--fg);
+}
+
+.lead-actions svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.lead-actions .text-link {
+  font-weight: 400;
+}
+
+.about-portrait {
+  grid-area: 1 / 2 / span 2;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-width: 28.75rem; /* the size of the file */
+  object-fit: cover;
+  object-position: 52% 0;
+  /* Soft edges: the photo dissolves into the page on every side */
+  --fade-x: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
+  --fade-y: linear-gradient(transparent, #000 12%, #000 62%, transparent);
+  -webkit-mask-image: var(--fade-x), var(--fade-y);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--fade-x), var(--fade-y);
+  mask-composite: intersect;
+}
+
+.block {
+  display: grid;
+  gap: 1.75rem;
+  padding-top: 5rem;
+}
+
+.block .section-title,
+.about-posts .section-title {
+  font-size: 1.75rem;
+  font-weight: 300;
+  line-height: 1.25;
+}
+
+.block-text p {
+  max-width: 34rem;
+  margin-top: 1rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.block-text .section-title + p {
+  margin-top: 1.25rem;
+}
+
+/* Links in running text: white on grey, with a faint line */
+.lead-intro > p a,
+.lead-facts a,
+.block-text p a,
+.block-photo figcaption a,
+.workshop-lists a,
+.timeline a,
+.questions a,
+.book-form-note a,
+.about-contact a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.28);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 0.15s, text-decoration-color 0.15s;
+}
+
+.lead-intro > p a:hover,
+.lead-facts a:hover,
+.block-text p a:hover,
+.block-photo figcaption a:hover,
+.workshop-lists a:hover,
+.timeline a:hover,
+.questions a:hover,
+.book-form-note a:hover,
+.about-contact a:hover {
+  color: var(--primary);
+  text-decoration-color: currentColor;
+}
+
+/* Photos are toned down to sit with the dark page */
+.block-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--bg-raised);
+  filter: saturate(0.55) brightness(0.88);
+}
+
+.block-photo figcaption {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.link-list,
+.formats,
+.questions {
   display: grid;
   gap: 1.5rem;
-  margin: 2.5rem 0;
 }
 
-.prose .company {
-  display: flex;
-  flex-direction: column;
-  padding: 1.5rem;
-  border: 1px solid var(--line);
-  background: var(--glass);
-  color: var(--fg);
-  text-decoration: none;
-  transition: border-color 0.3s, box-shadow 0.3s;
+/* The whole item is the link */
+.link-list li,
+.formats li {
+  position: relative;
 }
 
-.prose .company:hover {
-  border-color: rgb(var(--primary-rgb) / 0.4);
-  box-shadow: 0 25px 50px -12px rgb(var(--primary-rgb) / 0.1);
+.link-list a::after,
+.formats a::after {
+  content: "";
+  position: absolute;
+  inset: -0.5rem 0;
+}
+
+.link-list a,
+.formats h4,
+.questions h3 {
   color: var(--fg);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  transition: color 0.15s;
+}
+
+.link-list li:hover a,
+.formats li:hover a {
+  color: var(--primary);
+}
+
+.link-list p,
+.formats p,
+.questions p {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.6;
+  text-wrap: pretty;
 }
 
 .company-head {
   display: flex;
   align-items: center;
-  height: 2rem;
-  margin-bottom: 1.5rem;
+  height: 1.75rem;
+  margin-bottom: 1rem;
 }
 
-.company .company-logo {
-  height: 100%;
+.company .company-logo,
+.company .company-logo svg {
   width: auto;
-  margin: 0;
-}
-
-.company span.company-logo svg {
   height: 100%;
-  width: auto;
 }
 
 .company img.company-logo {
-  background: none;
   filter: grayscale(1) brightness(0) invert(1);
 }
 
-.prose .company-name {
-  margin: 0;
+/* The logo file has empty space on the left */
+.company--enlite img.company-logo {
+  margin-left: -0.875rem;
+}
+
+.about-posts {
+  padding-top: 5rem;
+}
+
+/* Keeps the streaks in the picture below the text */
+.about-closing .closing-art {
+  height: 210%;
+  object-position: top;
+}
+
+.about-contact {
+  max-width: 34rem;
+  margin-top: -1rem;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.65;
+  text-wrap: balance;
+}
+
+/* ---------- Training page ---------- */
+
+.lead--photo {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.lead--photo .block-photo {
+  margin-top: 0.75rem;
+}
+
+.workshop {
+  gap: 2.5rem;
+}
+
+.workshop-intro,
+.workshop-lists {
+  display: grid;
+  gap: 2rem;
+}
+
+.workshop h3 {
+  margin-bottom: 1rem;
+  color: var(--fg);
   font-size: 1.125rem;
-  font-weight: 300;
-  line-height: 1.375;
+  font-weight: 400;
+  line-height: 1.4;
 }
 
-.prose .company-tagline {
-  margin: 0.125rem 0 0;
-  color: var(--primary);
+.workshop-lists {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.workshop-lists ul {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.workshop-lists p {
+  margin-top: 0.75rem;
+}
+
+.workshop-note {
+  margin-top: 1.5rem;
+  color: var(--muted);
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: 400;
 }
 
-.prose .company-description {
-  margin: 0.75rem 0 0;
+.block .try {
+  margin: 0;
+  border-color: var(--line);
+  background: var(--glass);
+}
+
+.block .try .eyebrow {
+  display: none;
+}
+
+.block .try-title {
+  font-size: 1.375rem;
+  font-weight: 350;
+}
+
+.block .try-body p:not([class]) {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.block .try-media img {
+  filter: saturate(0.7) brightness(0.9);
+}
+
+.block .book-form {
+  margin: 0;
+}
+
+.block .book-form label {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.timeline {
+  display: grid;
+  gap: 2rem;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.timeline > li {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.timeline h3 {
+  color: var(--muted);
+  font-size: inherit;
+  font-weight: 400;
+}
+
+.timeline ul {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.timeline li li span + span {
+  display: block;
   color: var(--muted);
   font-size: 0.875rem;
-  line-height: 1.55;
 }
 
-.company-link {
-  margin-top: auto;
-  padding-top: 2rem;
-  font-size: 0.875rem;
+.earlier {
+  margin-top: 2rem;
+}
+
+.earlier summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.15s;
+}
+
+.earlier summary::-webkit-details-marker {
+  display: none;
+}
+
+.earlier summary:hover {
+  color: var(--primary);
+}
+
+.earlier svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  transition: transform 0.3s;
+}
+
+.earlier[open] svg {
+  transform: rotate(180deg);
+}
+
+.earlier .timeline {
+  margin-top: 1.25rem;
 }
 
 @media (min-width: 640px) {
-  .companies {
+  .lead {
+    grid-template: "title portrait" auto "intro portrait" 1fr / 1fr 16rem;
+    gap: 1.5rem 2rem;
+    padding-top: calc(var(--header-h) + 2.5rem);
+  }
+
+  .lead--photo {
+    grid-template-columns: 1fr 16rem;
+  }
+
+  .lead-title {
+    grid-area: title;
+  }
+
+  .lead-title .eyebrow {
+    font-size: 0.8125rem;
+    letter-spacing: 0.14em;
+  }
+
+  .lead-title .page-title {
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+  }
+
+  .lead-intro {
+    display: block;
+    grid-area: intro;
+  }
+
+  .lead-intro > p:first-child {
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+  }
+
+  .lead-facts,
+  .lead-actions {
+    margin-top: 2rem;
+  }
+
+  .about-portrait,
+  .lead--photo .block-photo {
+    grid-area: portrait;
+    margin-top: 0;
+  }
+
+  .about-portrait {
+    height: auto;
+  }
+
+  .block,
+  .about-posts {
+    padding-top: 6rem;
+  }
+
+  .block .section-title,
+  .about-posts .section-title {
+    font-size: 2.25rem;
+  }
+
+  .link-list,
+  .questions,
+  .formats,
+  .workshop-lists {
     grid-template-columns: 1fr 1fr;
+    gap: 2rem 2.5rem;
+  }
+
+  .workshop-intro {
+    grid-template-columns: 1fr 16rem;
+  }
+
+  .timeline > li {
+    grid-template-columns: 5rem 1fr;
+  }
+
+  .timeline li li {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: 1rem;
+  }
+
+  .timeline li li span + span {
+    font-size: inherit;
+  }
+}
+
+@media (min-width: 900px) {
+  .lead,
+  .lead--photo {
+    grid-template-columns: 1fr 28.75rem;
+    column-gap: 5rem;
+    padding-top: calc(var(--header-h) + 4rem);
+  }
+
+  /* As tall as the text beside it */
+  .about-portrait {
+    height: 100%;
+  }
+
+  .workshop-intro {
+    grid-template-columns: 1fr 28.75rem;
+    gap: 5rem;
+    align-items: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .block,
+  .about-posts {
+    padding-top: 8rem;
+  }
+
+  .block--split {
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  /* The second photo sits on the other side */
+  .block--split ~ .block--split .block-photo {
+    order: -1;
+  }
+
+  .block--list,
+  .block--companies,
+  .block--timeline {
+    grid-template-columns: 1fr 2fr;
+    gap: 5rem;
+  }
+
+  /* Lines the first item up with the title */
+  .block--list > .link-list,
+  .block--list > .questions,
+  .block--timeline > div {
+    padding-top: 0.75rem;
+  }
+
+  .workshop {
+    gap: 3.5rem;
+  }
+
+  .workshop-lists {
+    gap: 5rem;
+  }
+
+  .formats {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
   }
 }
 
