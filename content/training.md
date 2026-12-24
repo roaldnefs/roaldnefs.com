@@ -107,13 +107,13 @@ sessions:
         - {name: EHGN, url: "/videos/#HH47sE9umsA", text: "Car hacking for beginners, in Dutch"}
     - year: 2025
       items:
+        - {name: aiGrunn, url: "/videos/#ii90UM4S5B0", text: "Talk, Teaching AI to Hunt for Vulnerabilities"}
         - {name: J-Fall, url: "/videos/#ujLLlRNcvJ8", text: "Automotive hacking talk, Java edition"}
         - {name: PyGrunn, url: "/videos/#Wnn3krHydwE", text: "Automotive hacking talk, Python edition"}
         - {name: BSides Kraków, text: Automotive hacking talk}
         - {name: OrangeCon, text: Automotive hacking workshop}
         - {name: Cyberbootcamp, text: Automotive hacking workshop for Challenge the Cyber}
         - {name: CJIB, text: Automotive hacking workshop}
-        - {name: Recorded talk, url: "/videos/#ii90UM4S5B0", text: Teaching AI to Hunt for Vulnerabilities}
         - {name: NLJUG, url: "/videos/#nlmlmfh0YHw", text: "Pwning your Java service, published in January"}
   # Shown when the visitor opens "Earlier sessions"
   earlier:
