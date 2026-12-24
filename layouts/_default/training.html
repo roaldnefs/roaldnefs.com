@@ -1,0 +1,106 @@
+{{- /* The training page, built from the front matter of content/training.md */ -}}
+{{ define "main" }}
+<header class="container lead lead--photo">
+  <div class="lead-title">
+    <p class="eyebrow">{{ .Params.eyebrow }}</p>
+    <h1 class="page-title reveal">{{ .Title }}</h1>
+  </div>
+  <div class="lead-intro">
+    {{ range .Params.lede }}<p>{{ . | markdownify }}</p>{{ end }}
+    <dl class="lead-facts">
+      {{ range .Params.facts }}
+        <div>
+          <dt>{{ .name }}</dt>
+          <dd>{{ .text | markdownify }}</dd>
+        </div>
+      {{ end }}
+    </dl>
+    <div class="lead-actions">
+      <a class="btn" href="#{{ .Params.booking.title | urlize }}">{{ .Params.booking.title }}</a>
+      <a class="text-link" href="{{ "/playground/" | relURL }}">Try the exercises</a>
+    </div>
+  </div>
+  {{ partial "block-photo.html" (merge .Params.image (dict "eager" true)) }}
+</header>
+
+{{ range .Params.workshops }}
+  <section class="container block workshop">
+    <div class="workshop-intro">
+      <div class="block-text">
+        <h2 id="{{ .title | urlize }}" class="section-title">{{ .title }}</h2>
+        {{ .text | $.RenderString (dict "display" "block") }}
+      </div>
+      {{ partial "block-photo.html" .image }}
+    </div>
+    <div class="workshop-lists">
+      <div>
+        <h3>What you’ll learn</h3>
+        <ul>{{ range .learn }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+      </div>
+      <div>
+        <h3>Who it’s for</h3>
+        <ul>{{ range .audience }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+        <p>{{ .prerequisites }}</p>
+      </div>
+    </div>
+    <div>
+      <h3>Pick a format</h3>
+      <ul class="formats">
+        {{ range .formats }}
+          <li>
+            <h4>{{ with .url }}<a href="{{ . }}" rel="noopener noreferrer" target="_blank">{{ end }}{{ .name }}{{ if .url }}</a>{{ end }}</h4>
+            <p>{{ .text }}</p>
+          </li>
+        {{ end }}
+      </ul>
+      <p class="workshop-note">{{ .note }}</p>
+    </div>
+  </section>
+{{ end }}
+
+<div class="container block">
+  <div class="prose">{{ partial "try-playground.html" . }}</div>
+</div>
+
+{{ with .Params.sessions }}
+  <section class="container block block--timeline" id="{{ .title | urlize }}">
+    <div class="block-text">
+      <h2 class="section-title">{{ .title }}</h2>
+      <p>{{ .text | markdownify }}</p>
+    </div>
+    <div>
+      {{ partial "timeline.html" .years }}
+      <details class="earlier">
+        <summary>Earlier sessions{{ partial "icon.html" "chevron-down" }}</summary>
+        {{ partial "timeline.html" .earlier }}
+      </details>
+    </div>
+  </section>
+{{ end }}
+
+{{ with .Params.booking }}
+  <section class="container block block--list" id="{{ .title | urlize }}">
+    <div class="block-text">
+      <h2 class="section-title">{{ .title }}</h2>
+      {{ .text | $.RenderString (dict "display" "block") }}
+    </div>
+    {{ partial "book-form.html" . }}
+  </section>
+{{ end }}
+
+{{ with .Params.faq }}
+  <section class="container block block--list" id="faq">
+    <div class="block-text">
+      <h2 class="section-title">Frequently asked questions</h2>
+    </div>
+    <div class="questions">
+      {{ range . }}
+        <div>
+          <h3>{{ .question }}</h3>
+          <p>{{ .answer | markdownify }}</p>
+        </div>
+      {{ end }}
+    </div>
+  </section>
+{{ end }}
+{{ end }}

@@ -1,0 +1,20 @@
+{{- /* The card beside the links in a submenu. Call with the feature from nav-content.html. */ -}}
+{{- with . -}}
+{{- /* Photos are cropped to twice the size of the card; the generated covers are SVG */ -}}
+{{- $image := .image | relURL -}}
+{{- if not (strings.HasSuffix .image ".svg") -}}
+  {{- $image = ((resources.Get .image).Fill "880x380 Center webp q80").RelPermalink -}}
+{{- end -}}
+<a class="nav-feature" href="{{ .url | relURL }}"{{ if hasPrefix .url "http" }} rel="noopener" target="_blank"{{ end }}>
+  <span class="nav-feature-media">
+    <img src="{{ $image }}" alt="" width="880" height="380" loading="lazy" draggable="false">
+    {{ with .credit }}<span class="nav-feature-credit">Photo: {{ . }}</span>{{ end }}
+    {{ with .label }}<span class="nav-feature-label">{{ . }}</span>{{ end }}
+  </span>
+  <span class="nav-feature-body">
+    <span class="nav-feature-title">{{ .title }}</span>
+    <span class="nav-feature-text">{{ .description }}</span>
+    <span class="nav-feature-action">{{ .action }}{{ partial "icon.html" "arrow" }}</span>
+  </span>
+</a>
+{{- end -}}

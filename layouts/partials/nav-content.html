@@ -1,0 +1,50 @@
+{{- /*
+  The contents of a submenu, or nothing for an entry without one. Call with a menu entry.
+  Returns "columns" (each with "label", "more" and "links") and "feature", the card.
+*/ -}}
+{{- $columns := slice -}}
+{{- $feature := .Params.feature -}}
+{{- if eq .Params.submenu "posts" -}}
+  {{- $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse -}}
+  {{- with index (where $posts "Params.tags" "intersect" (slice "featured")) 0 -}}
+    {{- $feature = dict "label" (partial "category.html" .) "title" .Title "description" (.Summary | plainify | htmlUnescape | truncate 160) "image" (partial "cover.html" .Title) "action" "Read the post" "url" .RelPermalink -}}
+    {{- $posts = complement (slice .) $posts -}}
+  {{- end -}}
+  {{- $latest := slice -}}
+  {{- range first 3 $posts -}}
+    {{- $latest = $latest | append (dict "title" .Title "text" (.Date.Format "January 2, 2006") "url" .RelPermalink) -}}
+  {{- end -}}
+  {{- $icons := dict "ai" "sparkles" "hardware-hacking" "cpu" "information-security" "shield" "software-engineering" "code" -}}
+  {{- $topics := slice -}}
+  {{- range site.Taxonomies.categories.Alphabetical -}}
+    {{- $topics = $topics | append (dict "title" .Page.Title "count" .Count "icon" (index $icons (urlize .Page.Title)) "url" .Page.RelPermalink) -}}
+  {{- end -}}
+  {{- $columns = slice
+    (dict "label" "Latest posts" "more" (dict "name" "All posts" "url" .URL) "links" $latest)
+    (dict "label" "Topics" "links" $topics) -}}
+{{- else if eq .Params.submenu "talks" -}}
+  {{- $url := .URL -}}
+  {{- with index site.Data.videos 0 -}}
+    {{- $feature = dict "label" "Latest talk" "title" .title "description" .description "image" (printf "/images/videos/%s.jpg" .id) "action" "Watch the talk" "url" (printf "%s#%s" $url .id) -}}
+  {{- end -}}
+  {{- $talks := slice -}}
+  {{- range first 4 (after 1 site.Data.videos) -}}
+    {{- $talks = $talks | append (dict "title" .title "text" (printf "%s, %s" .channel (time.Format "January 2006" .date)) "url" (printf "%s#%s" $url .id)) -}}
+  {{- end -}}
+  {{- $columns = slice (dict "label" "Recent talks" "more" (dict "name" "All talks" "url" $url) "links" $talks) -}}
+{{- else if .HasChildren -}}
+  {{- $plain := slice -}}
+  {{- $grouped := slice -}}
+  {{- $group := "" -}}
+  {{- range .Children -}}
+    {{- $link := dict "title" .Name "text" .Params.description "icon" .Params.icon "url" .URL -}}
+    {{- with .Params.group }}{{ $group = . }}{{ $grouped = $grouped | append $link }}{{ else }}{{ $plain = $plain | append $link }}{{ end -}}
+  {{- end -}}
+  {{- $columns = slice (dict "label" .Params.label "more" .Params.more "links" $plain) -}}
+  {{- if $grouped -}}
+    {{- $columns = $columns | append (dict "label" $group "more" .Params.groupMore "links" $grouped) -}}
+  {{- end -}}
+{{- end -}}
+{{- $content := false -}}
+{{- if $columns }}{{ $content = dict "columns" $columns "feature" $feature }}{{ end -}}
+{{- return $content -}}

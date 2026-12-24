@@ -1,0 +1,6 @@
+{{- /* A photo with a caption. Call with "file", "alt", "caption", and optionally "size" and "anchor" for the crop. */ -}}
+{{- $image := (resources.Get .file).Fill (printf "%s %s webp q82" (.size | default "1200x1200") (.anchor | default "Center")) -}}
+<figure class="block-photo">
+  <img src="{{ $image.RelPermalink }}" alt="{{ .alt }}" width="{{ $image.Width }}" height="{{ $image.Height }}"{{ if not .eager }} loading="lazy"{{ end }}>
+  {{ with .caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>

@@ -1,0 +1,76 @@
+{{- /* The about page, built from the front matter of content/about.md */ -}}
+{{ define "main" }}
+{{ $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+<header class="container lead">
+  <div class="lead-title">
+    <p class="eyebrow">{{ .Params.role }}</p>
+    <h1 class="page-title reveal">{{ .Title }}</h1>
+  </div>
+  {{ with .Params.portrait }}
+    {{ $image := resources.Get .image }}
+    <img class="about-portrait" src="{{ $image.RelPermalink }}" alt="{{ .alt }}" width="{{ $image.Width }}" height="{{ $image.Height }}" fetchpriority="high">
+  {{ end }}
+  <div class="lead-intro">
+    {{ range .Params.lede }}<p>{{ . | markdownify }}</p>{{ end }}
+    <dl class="lead-facts">
+      {{ range .Params.facts }}
+        <div>
+          <dt>{{ .name }}</dt>
+          <dd>{{ .text }}</dd>
+        </div>
+      {{ end }}
+    </dl>
+    <div class="lead-actions">
+      <a class="btn" href="#{{ .Params.contact.title | urlize }}">{{ .Params.contact.title }}</a>
+      <ul>
+        {{ range $entry := site.Menus.main }}
+          {{ with $entry.Params.icon }}
+            <li><a href="{{ $entry.URL }}" rel="me noopener" target="_blank" aria-label="{{ $entry.Name }}">{{ partial "icon.html" . }}</a></li>
+          {{ end }}
+        {{ end }}
+      </ul>
+    </div>
+  </div>
+</header>
+
+{{ range .Params.sections }}
+  <section class="container block block--{{ .style }}" id="{{ .title | urlize }}">
+    <div class="block-text">
+      <h2 class="section-title">{{ .title }}</h2>
+      {{ .text | $.RenderString (dict "display" "block") }}
+    </div>
+    {{ if eq .style "companies" }}
+      {{ partial "companies.html" . }}
+    {{ end }}
+    {{ if eq .style "list" }}
+      <ul class="link-list">
+        {{ range .items }}
+          <li>
+            <a href="{{ .url | relURL }}"{{ if hasPrefix .url "http" }} rel="noopener noreferrer" target="_blank"{{ end }}>{{ .name }}</a>
+            <p>{{ .text }}</p>
+          </li>
+        {{ end }}
+      </ul>
+    {{ end }}
+    {{ if eq .style "split" }}
+      {{ partial "block-photo.html" (dict "file" .image "alt" .alt "caption" .caption "size" .size "anchor" .anchor) }}
+    {{ end }}
+  </section>
+{{ end }}
+
+<section class="about-posts">
+  {{ partial "carousel.html" (dict "pages" (first 6 $posts) "eyebrow" "From the blog" "title" "Latest posts") }}
+  <p class="container carousel-more"><a class="text-link" href="{{ "/posts/" | relURL }}">All posts</a></p>
+</section>
+
+{{ with .Params.contact }}
+  <section class="closing" id="{{ .title | urlize }}">
+    <img class="closing-art" src="{{ partial "cover.html" "long exposure" }}" alt="" width="1600" height="900" loading="lazy">
+    <div class="closing-inner">
+      <h2 class="closing-title">{{ .title }}</h2>
+      <p class="about-contact">{{ .text | markdownify }}</p>
+      <a class="btn btn--lg" href="mailto:{{ .email }}">Send an email</a>
+    </div>
+  </section>
+{{ end }}
+{{ end }}

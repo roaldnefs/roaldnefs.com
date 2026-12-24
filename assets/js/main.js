@@ -12,14 +12,158 @@
     }, { passive: true });
   }
 
-  // Menu on small screens
+  // Menu on small screens, with one submenu open at a time
   var toggle = document.querySelector(".nav-toggle");
-  toggle.addEventListener("click", function () {
-    var open = root.classList.toggle("menu-open");
+  var menu = document.getElementById("menu");
+  var rows = menu.querySelectorAll("[data-menu-trigger]");
+  function expandRow(row) {
+    rows.forEach(function (r) {
+      r.setAttribute("aria-expanded", r === row);
+      document.getElementById(r.getAttribute("aria-controls")).inert = r !== row;
+    });
+  }
+  function setMenu(open) {
+    if (open) expandRow(null);
+    root.classList.toggle("menu-open", open);
     toggle.setAttribute("aria-expanded", open);
+  }
+  toggle.addEventListener("click", function () {
+    setMenu(!root.classList.contains("menu-open"));
   });
+  rows.forEach(function (row) {
+    row.addEventListener("click", function () {
+      expandRow(row.getAttribute("aria-expanded") === "true" ? null : row);
+    });
+  });
+  // Links to a section of the current page don't load a new one
+  menu.addEventListener("click", function (e) {
+    if (e.target.closest("a")) setMenu(false);
+  });
+  window.matchMedia("(min-width: 67.5rem)").addEventListener("change", function () {
+    setMenu(false);
+    closePanel();
+  });
+
+  // Submenus on wide screens share one panel. A mouse opens them after a short
+  // pause and gets some time to cross the gap; a click, tap or key acts at once.
+  var siteNav = document.querySelector(".site-nav");
+  var panel = document.querySelector("[data-nav-panel]");
+  var triggers = Array.prototype.slice.call(siteNav.querySelectorAll("[data-nav-trigger]"));
+  var blocks = triggers.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); });
+  var current = -1; // the open submenu
+  var openTimer, closeTimer, hoverOpenedAt = 0;
+
+  function stopTimers() {
+    clearTimeout(openTimer);
+    clearTimeout(closeTimer);
+  }
+  function openPanel(i) {
+    stopTimers();
+    if (i === current) return;
+    panel.classList.toggle("is-switching", current !== -1);
+    current = i;
+    triggers.forEach(function (t, n) { t.setAttribute("aria-expanded", n === i); });
+    blocks.forEach(function (block, n) {
+      block.inert = n !== i;
+      block.classList.toggle("is-active", n === i);
+      block.classList.toggle("is-before", n < i);
+      block.classList.toggle("is-after", n > i);
+    });
+    panel.style.setProperty("--nav-panel-h", blocks[i].offsetHeight + "px");
+    root.classList.add("nav-open");
+  }
+  // The contents stay in place while the panel folds up
+  function closePanel() {
+    stopTimers();
+    if (current === -1) return;
+    triggers[current].setAttribute("aria-expanded", false);
+    blocks[current].inert = true;
+    current = -1;
+    root.classList.remove("nav-open");
+  }
+  function closeSoon() {
+    stopTimers();
+    closeTimer = setTimeout(closePanel, 220);
+  }
+  function onMouse(el, type, fn) {
+    el.addEventListener(type, function (e) {
+      if (e.pointerType === "mouse") fn();
+    });
+  }
+
+  // The card images load as soon as someone reaches for the menu
+  function loadImages() {
+    panel.querySelectorAll("img").forEach(function (img) { img.loading = "eager"; });
+  }
+  siteNav.addEventListener("pointerenter", loadImages, { once: true });
+  siteNav.addEventListener("focusin", loadImages, { once: true });
+
+  triggers.forEach(function (trigger, i) {
+    onMouse(trigger, "pointerenter", function () {
+      stopTimers();
+      if (i === current) return;
+      openTimer = setTimeout(function () {
+        hoverOpenedAt = Date.now();
+        openPanel(i);
+      }, current === -1 ? 90 : 120);
+    });
+    onMouse(trigger, "pointerleave", function () { clearTimeout(openTimer); });
+    trigger.addEventListener("click", function () {
+      if (i !== current) openPanel(i);
+      // A click right after hovering means "open", which already happened
+      else if (Date.now() - hoverOpenedAt > 500) closePanel();
+    });
+  });
+  siteNav.querySelectorAll("a").forEach(function (a) { onMouse(a, "pointerenter", closeSoon); });
+  onMouse(siteNav, "pointerleave", closeSoon);
+  onMouse(panel, "pointerenter", stopTimers);
+  onMouse(panel, "pointerleave", closeSoon);
+  panel.addEventListener("click", function (e) {
+    if (e.target.closest("a")) closePanel();
+  });
+  document.addEventListener("pointerdown", function (e) {
+    if (!siteNav.contains(e.target) && !panel.contains(e.target)) closePanel();
+  });
+  [siteNav, panel].forEach(function (el) {
+    el.addEventListener("focusout", function (e) {
+      var to = e.relatedTarget;
+      if (to && !siteNav.contains(to) && !panel.contains(to)) closePanel();
+    });
+  });
+  window.addEventListener("resize", function () {
+    if (current !== -1) panel.style.setProperty("--nav-panel-h", blocks[current].offsetHeight + "px");
+  });
+
+  // The panel comes after the whole nav in the document, so Tab is routed to
+  // make each submenu follow its own trigger
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && root.classList.contains("menu-open")) toggle.click();
+    if (e.key === "Escape") {
+      if (root.classList.contains("menu-open")) {
+        setMenu(false);
+        toggle.focus();
+      }
+      if (current !== -1) {
+        var trigger = triggers[current];
+        if (panel.contains(document.activeElement)) trigger.focus();
+        closePanel();
+      }
+      return;
+    }
+    if (e.key !== "Tab" || current === -1) return;
+    var links = blocks[current].querySelectorAll("a");
+    var stops = Array.prototype.slice.call(siteNav.querySelectorAll("a, button"));
+    var active = document.activeElement;
+    var target;
+    if (active === triggers[current] && !e.shiftKey) target = links[0];
+    else if (active === links[0] && e.shiftKey) target = triggers[current];
+    else if (active === links[links.length - 1] && !e.shiftKey) {
+      target = stops[stops.indexOf(triggers[current]) + 1] || document.querySelector(".header-cta");
+      closePanel();
+    }
+    if (target) {
+      e.preventDefault();
+      target.focus();
+    }
   });
 
   // Carousels: the arrows move the row by one card

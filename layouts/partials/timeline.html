@@ -1,0 +1,13 @@
+{{- /* Past sessions on the training page: a row per year. Call with a list of "year" and "items". */ -}}
+<ol class="timeline">
+  {{ range . }}
+    <li>
+      <h3>{{ .year }}</h3>
+      <ul>
+        {{ range .items }}
+          <li><span>{{ with .url }}<a href="{{ . | relURL }}"{{ if hasPrefix . "http" }} rel="noopener noreferrer" target="_blank"{{ end }}>{{ end }}{{ .name }}{{ if .url }}</a>{{ end }}</span> <span>{{ .text }}</span></li>
+        {{ end }}
+      </ul>
+    </li>
+  {{ end }}
+</ol>

@@ -1,15 +1,38 @@
+{{- $entries := slice -}}
+{{- range site.Menus.main }}{{ if not .Params.icon }}{{ $entries = $entries | append . }}{{ end }}{{ end -}}
 <header class="site-header">
   <div class="site-header-bg" aria-hidden="true"></div>
+  <div class="site-header-frost" aria-hidden="true"></div>
+  <div class="menu-backdrop" aria-hidden="true"></div>
   <div class="container site-header-inner">
     <a class="wordmark" href="{{ "/" | relURL }}">{{ site.Title }}</a>
     <nav class="site-nav" aria-label="Primary">
-      {{ range site.Menus.main }}
-        {{ if and (not .Params.icon) (ne .PageRef "/") }}
-          {{ $url := relURL .PageRef }}
-          <a href="{{ $url }}" class="nav-link"{{ if hasPrefix $.RelPermalink $url }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{ range $entries }}
+        {{ $content := partialCached "nav-content.html" . .Name }}
+        {{ $active := partial "nav-active.html" (dict "page" $ "entry" . "content" $content) }}
+        {{ if $content }}
+          <button type="button" class="nav-link" data-nav-trigger="{{ .Identifier }}" aria-expanded="false" aria-controls="nav-{{ .Identifier }}"{{ if $active }} aria-current="true"{{ end }}>{{ .Name }}{{ partial "icon.html" "chevron-down" }}</button>
+        {{ else }}
+          <a href="{{ .URL | relURL }}" class="nav-link"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
         {{ end }}
       {{ end }}
     </nav>
+    <div class="nav-panel" data-nav-panel>
+      {{ range $entries }}
+        {{ $entry := . }}
+        {{ with partialCached "nav-content.html" . .Name }}
+          <div class="nav-block" id="nav-{{ $entry.Identifier }}" data-nav-block="{{ $entry.Identifier }}" role="group" aria-label="{{ $entry.Name }}" inert>
+            <div class="nav-block-main">
+              <div class="nav-cols{{ if gt (len .columns) 1 }} nav-cols--split nav-cols--{{ $entry.Identifier }}{{ end }}">
+                {{ range .columns }}<div class="nav-col">{{ partial "nav-links.html" (dict "page" $ "column" .) }}</div>{{ end }}
+              </div>
+              {{ partial "nav-follow.html" . }}
+            </div>
+            <div class="nav-block-aside">{{ partial "nav-feature.html" .feature }}</div>
+          </div>
+        {{ end }}
+      {{ end }}
+    </div>
     <div class="site-header-actions">
       <a class="btn header-cta" href="{{ "/training/#book-a-session" | relURL }}">Book a workshop</a>
       <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Menu">
@@ -17,22 +40,26 @@
       </button>
     </div>
   </div>
-  <div class="menu" id="menu">
-    <nav class="menu-links" aria-label="Menu">
-      {{ range site.Menus.main }}
-        {{ if not .Params.icon }}
-          {{ $url := relURL .PageRef }}
-          <a href="{{ $url }}"{{ if eq $.RelPermalink $url }} aria-current="page"{{ end }}>{{ .Name }}{{ partial "icon.html" "chevron" }}</a>
+  <nav class="menu" id="menu" aria-label="Menu">
+    {{ range $i, $entry := $entries }}
+      {{ $content := partialCached "nav-content.html" . .Name }}
+        {{ $active := partial "nav-active.html" (dict "page" $ "entry" . "content" $content) }}
+      <div class="menu-item" style="--i: {{ $i }}">
+        {{ if $content }}
+          <button type="button" class="menu-row" data-menu-trigger aria-expanded="false" aria-controls="menu-{{ .Identifier }}"{{ if $active }} aria-current="true"{{ end }}>{{ .Name }}{{ partial "icon.html" "chevron-down" }}</button>
+          <div class="menu-sub" id="menu-{{ .Identifier }}" inert>
+            <div class="menu-sub-clip">
+              <div class="menu-sub-inner">
+                {{ range $content.columns }}<div class="menu-group">{{ partial "nav-links.html" (dict "page" $ "column" .) }}</div>{{ end }}
+                {{ partial "nav-feature.html" $content.feature }}
+              </div>
+            </div>
+          </div>
+        {{ else }}
+          <a class="menu-row" href="{{ .URL | relURL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
         {{ end }}
-      {{ end }}
-    </nav>
-    <div class="menu-follow">
-      <span>Follow</span>
-      {{ range $entry := site.Menus.main }}
-        {{ with $entry.Params.icon }}
-          <a href="{{ $entry.URL }}" rel="me noopener" target="_blank" aria-label="{{ $entry.Name }}">{{ partial "icon.html" . }}</a>
-        {{ end }}
-      {{ end }}
-    </div>
-  </div>
+      </div>
+    {{ end }}
+    <div class="menu-item menu-item--last" style="--i: {{ len $entries }}">{{ partial "nav-follow.html" . }}</div>
+  </nav>
 </header>

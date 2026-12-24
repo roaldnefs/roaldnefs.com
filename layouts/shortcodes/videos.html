@@ -1,7 +1,7 @@
 {{- /* Cards for data/videos.yaml: the newest video wide, the rest in a grid. The player is only loaded from YouTube after a click on the thumbnail (assets/js/main.js). */ -}}
 {{ range $i, $video := site.Data.videos }}
   {{ if eq $i 1 }}<div class="post-grid">{{ end }}
-  <article class="card video-card{{ if eq $i 0 }} card--wide{{ end }}">
+  <article id="{{ .id }}" class="card video-card{{ if eq $i 0 }} card--wide{{ end }}">
     <span class="card-media">
       <button class="video-play" type="button" data-video-id="{{ .id }}" aria-label="Play: {{ .title }}">
         <img src="/images/videos/{{ .id }}.jpg" alt="" width="1280" height="720"{{ if $i }} loading="lazy"{{ end }}>

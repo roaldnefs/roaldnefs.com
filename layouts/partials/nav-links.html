@@ -1,0 +1,19 @@
+{{- /* One column of a submenu. Call with (dict "page" $ "column" .). */ -}}
+{{- $here := .page.RelPermalink -}}
+{{- with .column -}}
+{{- if .label }}
+<div class="nav-head">
+  <p class="nav-label">{{ .label }}</p>
+  {{ with .more }}<a class="nav-more" href="{{ .url | relURL }}"{{ if eq $here .url }} aria-current="page"{{ end }}>{{ .name }}{{ partial "icon.html" "arrow" }}</a>{{ end }}
+</div>
+{{- end }}
+<ul class="nav-items">
+  {{- range .links }}
+    <li><a class="nav-item" href="{{ .url | relURL }}"{{ if eq $here .url }} aria-current="page"{{ end }}>
+      {{- with .icon }}{{ partial "icon.html" . }}{{ end -}}
+      <span><span class="nav-item-title">{{ .title }}</span>{{ with .text }}<span class="nav-item-text">{{ . }}</span>{{ end }}</span>
+      {{- with .count }} <span class="nav-item-count">{{ . }}<span class="sr-only"> {{ cond (eq . 1) "post" "posts" }}</span></span>{{ end }}
+    </a></li>
+  {{- end }}
+</ul>
+{{- end -}}
