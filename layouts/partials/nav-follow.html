@@ -1,0 +1,8 @@
+<div class="nav-follow">
+  <span>Follow</span>
+  {{ range $entry := site.Menus.main }}
+    {{ with $entry.Params.icon }}
+      <a href="{{ $entry.URL }}" rel="me noopener" target="_blank" aria-label="{{ $entry.Name }}">{{ partial "icon.html" . }}</a>
+    {{ end }}
+  {{ end }}
+</div>

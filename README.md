@@ -28,7 +28,7 @@ The site is served at <http://localhost:1313> with live reload. The `-D` flag in
 | `data/` | Structured data, such as company details and talk recordings. |
 | `static/` | Files copied as-is: images, slides, fonts, favicons, `CNAME` and `robots.txt`. |
 | `scripts/` | Build helpers, including rendering cover images to PNG. |
-| `hugo.yaml` | Site configuration. |
+| `hugo.yaml` | Site configuration, including the header menu and its submenus. |
 
 Post cover images are SVGs generated at build time from the post title (`layouts/partials/cover.html`). For link previews they are rendered to PNG with headless Chrome during publishing (`scripts/render-covers.sh`).
 

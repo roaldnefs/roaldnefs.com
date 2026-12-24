@@ -31,6 +31,7 @@
   --border: #23252a;
   --line: rgba(255, 255, 255, 0.12);
   --glass: rgba(255, 255, 255, 0.04);
+  --nav-glass: rgba(3, 12, 22, 0.78);
 
   --font-sans: "Urbanist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
@@ -355,7 +356,7 @@ button {
   transition: transform 0.4s var(--ease-out);
 }
 
-.header-hidden:not(.menu-open) .site-header {
+.header-hidden:not(.menu-open, .nav-open) .site-header {
   transform: translateY(-100%);
 }
 
@@ -420,6 +421,31 @@ button {
   font-size: 0.75rem;
 }
 
+/* Keeps the wordmark, button and toggle on one line on narrow phones */
+@media (max-width: 429px) {
+  .site-header-inner {
+    gap: 0.75rem;
+  }
+
+  .site-header-actions {
+    gap: 0.25rem;
+  }
+
+  .site-header .wordmark {
+    letter-spacing: 0.2em;
+  }
+
+  .header-cta {
+    padding-inline: 1rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .header-cta {
+    display: none;
+  }
+}
+
 .nav-toggle {
   position: relative;
   width: 2.75rem;
@@ -433,44 +459,293 @@ button {
   width: 1.25rem;
   height: 1px;
   background: currentColor;
-  transition: transform 0.25s var(--ease-out), top 0.25s var(--ease-out);
+  transition: transform 0.3s ease-out;
 }
 
 .nav-toggle span:first-child {
-  top: 1.125rem;
+  top: 1rem;
 }
 
 .nav-toggle span:last-child {
-  top: 1.5625rem;
-}
-
-.menu-open .nav-toggle span {
-  top: 1.34375rem;
+  top: 1.6875rem;
 }
 
 .menu-open .nav-toggle span:first-child {
-  transform: rotate(45deg);
+  transform: translateY(5.5px) rotate(45deg);
 }
 
 .menu-open .nav-toggle span:last-child {
-  transform: rotate(-45deg);
+  transform: translateY(-5.5px) rotate(-45deg);
 }
 
-/* Full-screen menu, small screens only */
+/* Menu icons keep the same line weight at every size */
+.icon-line {
+  stroke-width: 1.25px;
+}
+
+.icon-line * {
+  vector-effect: non-scaling-stroke;
+}
+
+/* Submenu contents, shared by the panel under the header (wide screens) and
+   the full-screen menu (small screens). The base styles are for the latter. */
+.nav-items {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.nav-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  padding-block: 0.625rem;
+}
+
+.nav-item[aria-current] {
+  color: var(--primary);
+}
+
+.nav-item svg {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.125rem;
+}
+
+.nav-item-text {
+  display: block;
+}
+
+.nav-item-title {
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.nav-item-text {
+  margin-top: 0.125rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.nav-label,
+.nav-follow > span {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+/* Post and talk titles are kept to two lines */
+.nav-item-title {
+  display: -webkit-box;
+  text-wrap: balance;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.nav-item > span:not(.nav-item-count) {
+  flex: 1;
+}
+
+.nav-item-count {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.375rem;
+}
+
+.nav-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.nav-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--primary);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+
+.nav-more:hover {
+  color: var(--primary-hover);
+}
+
+.nav-more svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.nav-feature {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
+}
+
+.nav-feature::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px rgb(var(--primary-rgb) / 0.4);
+  opacity: 0;
+  transition: opacity 0.45s;
+  pointer-events: none;
+}
+
+.nav-feature:hover {
+  background-color: rgb(var(--primary-rgb) / 0.04);
+  box-shadow: 0 8px 30px rgb(var(--primary-rgb) / 0.1);
+}
+
+.nav-feature:hover::after {
+  opacity: 1;
+}
+
+.nav-feature-media {
+  position: relative;
+  flex: none;
+  height: 8.75rem;
+}
+
+.nav-feature-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nav-feature-label {
+  position: absolute;
+  top: 0.875rem;
+  right: 0;
+  padding: 0.4375rem 0.75rem;
+  background: #fff;
+  color: #000;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.nav-feature-credit {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 0.75rem;
+  padding: 0 0.375rem;
+  background: rgb(4 9 15 / 0.7);
+  color: var(--fg);
+  font-size: 0.6875rem;
+  line-height: 1.125rem;
+}
+
+.nav-feature-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.nav-feature-title,
+.nav-feature-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  text-wrap: pretty;
+}
+
+.nav-feature-title {
+  font-size: 1.0625rem;
+  font-weight: 350;
+  line-height: 1.35;
+}
+
+.nav-feature-text {
+  margin-top: 0.375rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.nav-feature-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.875rem;
+  color: var(--primary);
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.nav-feature-action svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.nav-follow {
+  display: flex;
+  align-items: center;
+  gap: 1.625rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nav-follow > span {
+  margin-right: 0.125rem;
+}
+
+.nav-follow a {
+  color: rgba(255, 255, 255, 0.65);
+  transition: color 0.15s;
+}
+
+.nav-follow a:hover {
+  color: #fff;
+}
+
+.nav-follow svg {
+  width: 1.0625rem;
+  height: 1.0625rem;
+}
+
+/* Full-screen menu, small screens only. The page shows through, blurred. */
+.menu-backdrop,
 .menu {
   position: fixed;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease-in-out, visibility 0.25s;
+}
+
+.menu-backdrop {
+  inset: 0;
+  background: rgb(4 9 15 / 0.94);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+
+.menu {
   inset: var(--header-h) 0 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 0.75rem 1.25rem 1.5rem;
-  background: var(--bg) radial-gradient(ellipse 70% 40% at 50% 45%, rgba(255, 255, 255, 0.07), transparent);
-  visibility: hidden;
-  opacity: 0;
-  transition: opacity 0.25s, visibility 0.25s;
+  padding: 0.5rem 0 env(safe-area-inset-bottom);
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
+.menu-open .menu-backdrop,
 .menu-open .menu {
   visibility: visible;
   opacity: 1;
@@ -484,55 +759,144 @@ button {
   display: none;
 }
 
-.menu-open .site-header {
-  background: var(--bg);
+/* The cookie banner comes back when the menu closes */
+.menu-open .consent {
+  display: none;
 }
 
-.menu-links a {
+/* Rows drop in one after the other */
+.menu-open .menu-item {
+  animation: menu-item 0.4s var(--ease-out) backwards;
+  animation-delay: calc(0.04s + var(--i) * 0.06s);
+}
+
+@keyframes menu-item {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+    filter: blur(6px);
+  }
+}
+
+.menu-item {
+  flex: none;
+}
+
+.menu-item--last {
+  margin-top: auto;
+}
+
+.menu-row {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-block: 1rem;
-  border-bottom: 1px solid var(--line);
-  font-size: 1.125rem;
-  line-height: 1.5rem;
-  letter-spacing: 0.08em;
+  width: 100%;
+  min-height: 3.5rem;
+  padding-inline: 1.25rem;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  text-align: left;
   text-transform: uppercase;
+  transition: color 0.45s;
 }
 
-.menu-links a[aria-current] {
+.menu-row::after,
+.menu-sub-inner::after {
+  content: "";
+  position: absolute;
+  inset: auto 1.25rem 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.menu-row:focus-visible {
+  outline-offset: -2px;
+}
+
+.menu-row[aria-current] {
   color: var(--primary);
 }
 
-.menu-links svg {
+.menu-row svg {
   width: 1rem;
   height: 1rem;
+  transition: transform 0.3s;
 }
 
-.menu-follow {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
+/* The open row stays in view while its submenu scrolls */
+.menu-row[aria-expanded="true"] {
+  position: sticky;
+  top: -0.5rem;
+  z-index: 1;
+  background: rgb(4 9 15 / 0.94);
+  -webkit-backdrop-filter: blur(24px) saturate(1.2);
+  backdrop-filter: blur(24px) saturate(1.2);
+  color: var(--primary);
 }
 
-.menu-follow span {
-  margin-right: 0.25rem;
-  font-size: 0.8125rem;
-  font-weight: 300;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+.menu-row[aria-expanded="true"] svg {
+  transform: rotate(180deg);
 }
 
-.menu-follow svg {
-  width: 1.125rem;
-  height: 1.125rem;
+.menu-sub {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.45s var(--ease-out), opacity 0.45s var(--ease-out);
 }
 
-@media (min-width: 1024px) {
+.menu-row[aria-expanded="true"] + .menu-sub {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.menu-sub-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.menu-sub-inner {
+  position: relative;
+  padding: 0.75rem 1.25rem;
+}
+
+.menu-group + .menu-group {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.menu-group .nav-head {
+  min-height: 2.75rem;
+}
+
+.menu-group .nav-label {
+  font-size: 0.6875rem;
+}
+
+.menu-group .nav-more {
+  min-height: 2.75rem;
+}
+
+.menu .nav-feature {
+  margin-top: 0.75rem;
+  border: 1px solid var(--line);
+  background-image: radial-gradient(120% 100% at 0% 0%, rgb(var(--primary-rgb) / 0.12), transparent 55%);
+}
+
+.menu .nav-follow {
+  min-height: 3.5rem;
+  margin-inline: 1.25rem;
+}
+
+.site-header-frost,
+.nav-panel {
+  display: none;
+}
+
+@media (min-width: 67.5rem) {
   .site-header-inner {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
@@ -547,6 +911,7 @@ button {
   .nav-link {
     display: inline-flex;
     align-items: center;
+    gap: 0.375rem;
     height: 2rem;
     padding-inline: 0.5rem;
     font-size: 0.875rem;
@@ -555,12 +920,23 @@ button {
     transition: color 0.15s;
   }
 
-  .nav-link:hover {
-    color: var(--fg);
+  .nav-link svg {
+    width: 0.75rem;
+    height: 0.75rem;
+    transition: transform 0.3s;
   }
 
   .nav-link[aria-current] {
     color: var(--primary);
+  }
+
+  .nav-link:hover,
+  .nav-link[aria-expanded="true"] {
+    color: var(--primary-hover);
+  }
+
+  .nav-link[aria-expanded="true"] svg {
+    transform: rotate(180deg);
   }
 
   .site-header-actions {
@@ -574,8 +950,241 @@ button {
   }
 
   .nav-toggle,
-  .menu {
+  .menu,
+  .menu-backdrop {
     display: none;
+  }
+
+  /* While a submenu is open the header turns to the same frosted glass as the
+     panel, and a line draws outward along its bottom edge */
+  .site-header-frost {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0)), var(--nav-glass);
+    -webkit-backdrop-filter: blur(24px) saturate(1.2);
+    backdrop-filter: blur(24px) saturate(1.2);
+    opacity: 0;
+    transition: opacity 0.18s cubic-bezier(0.45, 0, 0.55, 1);
+    pointer-events: none;
+  }
+
+  .site-header::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.14);
+    transform: scaleX(0);
+    transition: transform 0.6s var(--ease-out);
+    pointer-events: none;
+  }
+
+  .nav-open .site-header-frost {
+    opacity: 1;
+    transition-duration: 0.25s;
+  }
+
+  .nav-open .site-header::after {
+    transform: none;
+  }
+
+  .site-header-bg {
+    transition: visibility 0s;
+  }
+
+  .nav-open .site-header-bg {
+    visibility: hidden;
+    transition-delay: 0.25s;
+  }
+
+  /* One panel serves every submenu: it grows to the height of the open one,
+     and the contents slide past each other when moving between them */
+  .nav-panel {
+    --muted: #b4b8b7;
+    --nav-gap: clamp(1.5rem, 3vw, 3rem);
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 1.5rem;
+    right: 1.5rem;
+    box-sizing: content-box;
+    height: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-top: 0;
+    background: linear-gradient(rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0)), var(--nav-glass);
+    -webkit-backdrop-filter: blur(24px) saturate(1.2);
+    backdrop-filter: blur(24px) saturate(1.2);
+    opacity: 0;
+    pointer-events: none;
+    transition: height 0.45s var(--ease-out), opacity 0.24s ease 0.18s;
+  }
+
+  .nav-open .nav-panel {
+    height: var(--nav-panel-h);
+    opacity: 1;
+    pointer-events: auto;
+    transition: height 0.55s var(--ease-out), opacity 0.1s ease;
+  }
+
+  .nav-open .nav-panel.is-switching {
+    transition: height 0.45s var(--ease-out), opacity 0.24s ease;
+  }
+
+  .nav-block {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    width: 100%;
+    min-height: 23.5rem; /* so the panel doesn't jump between submenus */
+    opacity: 0;
+    transition: opacity 0.248s ease, transform 0.45s var(--ease-out);
+  }
+
+  .nav-block.is-active {
+    opacity: 1;
+  }
+
+  .nav-block.is-before {
+    transform: translateX(-36px);
+  }
+
+  .nav-block.is-after {
+    transform: translateX(36px);
+  }
+
+  .nav-block-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+    padding: 1.75rem clamp(1.75rem, 4vw, 3rem) 1.25rem 1.75rem;
+  }
+
+  .nav-cols:not(.nav-cols--split) .nav-items {
+    grid-template-columns: repeat(2, minmax(0, 21.25rem));
+    gap: 1.25rem var(--nav-gap);
+  }
+
+  .nav-cols--split {
+    flex: 1;
+    display: flex;
+  }
+
+  .nav-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .nav-cols--split .nav-col {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .nav-cols--split .nav-col + .nav-col {
+    margin-left: var(--nav-gap);
+    padding-left: var(--nav-gap);
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Titles of posts need more room than topics */
+  .nav-cols--blog .nav-col + .nav-col {
+    flex: none;
+    width: clamp(17.5rem, 43%, 19rem);
+  }
+
+  .nav-head {
+    padding-inline: 0.875rem;
+  }
+
+  .nav-panel .nav-item {
+    gap: 1rem;
+    padding: 0.75rem 0.875rem;
+    transition: color 0.14s var(--ease-out), transform 0.14s var(--ease-out);
+  }
+
+  .nav-panel .nav-item:hover {
+    color: var(--primary-hover);
+    transform: translateX(4px);
+    transition: color 0.15s, transform 0.22s var(--ease-out);
+  }
+
+  .nav-panel .nav-item:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .nav-panel .nav-item svg {
+    width: 1.1875rem;
+    height: 1.1875rem;
+    margin-top: 3px;
+  }
+
+  .nav-panel .nav-item-title {
+    font-size: 1.0625rem;
+  }
+
+  .nav-panel .nav-item-text {
+    margin-top: 0.25rem;
+  }
+
+  .nav-panel .nav-follow {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+  }
+
+  .nav-block-aside {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    width: clamp(20rem, 38%, 27.5rem);
+    border-left: 1px solid var(--line);
+    background: radial-gradient(120% 100% at 0% 0%, rgb(var(--primary-rgb) / 0.12), transparent 55%), rgba(3, 14, 28, 0.5);
+  }
+
+  .nav-panel .nav-feature {
+    flex: 1;
+  }
+
+  .nav-panel .nav-feature:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .nav-panel .nav-feature-media {
+    height: 11.875rem;
+  }
+
+  .nav-panel .nav-feature-label {
+    top: 1rem;
+    padding: 0.5rem 0.875rem;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+  }
+
+  .nav-panel .nav-feature-body {
+    padding: 1.25rem 1.75rem 1.625rem;
+  }
+
+  .nav-panel .nav-feature-title {
+    font-size: 1.25rem;
+  }
+
+  .nav-panel .nav-feature-text {
+    margin-top: 0.5rem;
+  }
+
+  .nav-panel .nav-feature-action {
+    gap: 0.625rem;
+    margin-top: auto;
+    padding-top: 1.125rem;
+  }
+
+  .nav-panel .nav-feature-action svg {
+    width: 0.9375rem;
+    height: 0.9375rem;
   }
 }
 
@@ -2440,11 +3049,11 @@ button {
     height: 2.75rem;
   }
 
-  .menu-follow {
+  .nav-follow {
     gap: 0;
   }
 
-  .menu-follow a {
+  .nav-follow a {
     padding: 0.8125rem;
   }
 

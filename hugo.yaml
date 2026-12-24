@@ -6,6 +6,14 @@ enableRobotsTXT: true
 
 disableKinds: [taxonomy]
 
+# Images stay in static/, and are also available to templates for resizing
+module:
+  mounts:
+    - source: assets
+      target: assets
+    - source: static/images
+      target: assets/images
+
 outputFormats:
   RSS:
     baseName: rss
@@ -42,26 +50,131 @@ markup:
     renderer:
       unsafe: true
 
+# Header menu. "submenu: posts" and "submenu: talks" fill a submenu from the blog
+# and data/videos.yaml. Other submenus list the children of an entry: "group"
+# starts a second column, "feature" is the card on the right. Children need an
+# identifier, because Hugo merges entries with the same name. The footer lists the
+# top-level entries and the children with "footer".
+# See layouts/partials/nav-content.html.
 menu:
   main:
-    - name: Home
-      pageRef: /
-      weight: 1
     - name: Blog
+      identifier: blog
       pageRef: /posts/
       weight: 2
+      params:
+        submenu: posts
     - name: Videos
+      identifier: videos
       pageRef: /videos/
       weight: 3
+      params:
+        submenu: talks
     - name: Training
+      identifier: training
       pageRef: /training/
       weight: 4
-    - name: Tools
-      pageRef: /tools/
+      params:
+        label: Workshops
+        more: {name: All details, url: /training/}
+        groupMore: {name: All exercises, url: /playground/}
+        feature:
+          label: Training
+          title: From a one-hour talk to a full day in the lab
+          description: For conferences, meetups, and internal training days, on-site in the Netherlands and across Europe.
+          image: /images/training/car-hacking-village-cluster.jpeg
+          credit: DLH
+          action: See the training
+          url: /training/
+    - name: Hacking Automotive Systems
+      identifier: training-automotive
+      parent: training
+      url: /training/#hands-on-hacking-automotive-systems
+      weight: 1
+      params:
+        icon: car
+        description: Talk, workshop or Car Hacking Village
+    - name: Hardware Hacking
+      identifier: training-hardware
+      parent: training
+      url: /training/#hands-on-hardware-hacking
+      weight: 2
+      params:
+        icon: cpu
+        description: Talk, half day or full day
+    - name: Hack the Virtual Cluster
+      identifier: training-cluster
+      parent: training
+      pageRef: /playground/virtual-cluster
+      weight: 3
+      params:
+        group: Playground
+        icon: gauge
+        description: 16 CAN bus and UDS challenges
+    - name: Write the Pretext
+      identifier: training-pretext
+      parent: training
+      pageRef: /playground/pretext
+      weight: 4
+      params:
+        group: Playground
+        icon: mail
+        description: Social engineering exercise
+    - name: Think Like an Attacker
+      identifier: training-attacker
+      parent: training
+      pageRef: /playground/think-like-an-attacker
       weight: 5
+      params:
+        group: Playground
+        icon: terminal
+        description: Two-hour workshop for developers
     - name: About
+      identifier: about
       pageRef: /about/
       weight: 6
+      params:
+        feature:
+          label: Community
+          title: Car Hacking Village
+          description: A drop-in conference booth with rotating demos and try-it-yourself stations.
+          image: /images/training/car-hacking-village-bsides-luxembourg-2026.jpeg
+          credit: DLH
+          action: Visit the village
+          url: https://roaldnefs.github.io/car-hacking-village/
+    - name: About me
+      identifier: about-me
+      parent: about
+      pageRef: /about/
+      weight: 1
+      params:
+        icon: user
+        description: CTO at Warpnet and Enlite
+    - name: Community
+      identifier: about-community
+      parent: about
+      url: /about/#community
+      weight: 2
+      params:
+        icon: users
+        description: BSides Groningen, BSides Amsterdam and Cloud Native Groningen
+    - name: Tools
+      identifier: about-tools
+      parent: about
+      pageRef: /tools/
+      weight: 3
+      params:
+        icon: wrench
+        description: Hardware for car, RF and USB hacking
+        footer: true
+    - name: Get in touch
+      identifier: about-contact
+      parent: about
+      url: /about/#get-in-touch
+      weight: 4
+      params:
+        icon: mail
+        description: Email, LinkedIn, Mastodon or GitHub
     - name: GitHub
       weight: 7
       url: "https://github.com/roaldnefs"

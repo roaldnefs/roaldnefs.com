@@ -16,9 +16,12 @@
         <h2 class="footer-heading">Pages</h2>
         <ul class="footer-links">
           {{ range site.Menus.main }}
-            {{ if and (not .Params.icon) (ne .PageRef "/") }}
+            {{ if not .Params.icon }}
               {{ $url := relURL .PageRef }}
               <li><a href="{{ $url }}"{{ if hasPrefix $.RelPermalink $url }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+              {{ range where .Children "Params.footer" true }}
+                <li><a href="{{ .URL }}"{{ if hasPrefix $.RelPermalink .URL }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+              {{ end }}
             {{ end }}
           {{ end }}
         </ul>

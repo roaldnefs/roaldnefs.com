@@ -1,0 +1,10 @@
+{{- /* Whether the page belongs to a menu entry, directly or through its submenu. Call with (dict "page" $ "entry" . "content" $content). */ -}}
+{{- $here := .page.RelPermalink -}}
+{{- $active := hasPrefix $here .entry.URL -}}
+{{- with .content -}}
+  {{- range .columns -}}
+    {{- with .more }}{{ if hasPrefix $here .url }}{{ $active = true }}{{ end }}{{ end -}}
+    {{- range .links }}{{ if hasPrefix $here .url }}{{ $active = true }}{{ end }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $active -}}
