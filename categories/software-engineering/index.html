@@ -61,12 +61,12 @@
 
 
   
-  <link rel="stylesheet" href="/css/main.min.b02a85cb3907c3a3264a891ac9766aadd14806f16fd4223b03e363940b1b8f7e.css" integrity="sha256-sCqFyzkHw6MmSokayXZqrdFIBvFv1CI7A&#43;NjlAsbj34=">
+  <link rel="stylesheet" href="/css/main.min.b1d63895cbdeab138e6bd302e8fcf5d3c51eaab617a90cb0c62be8b4552ca399.css" integrity="sha256-sdY4lcveqxOOa9MC6Pz108UeqrYXqQywxivotFUso5k=">
 
 
 
   
-  <script src="/js/main.min.523bd8ec03609585bebb76be684c52cbad46201504206251443d81e8d9a9ab32.js" integrity="sha256-UjvY7ANglYW&#43;u3a&#43;aExSy61GIBUEIGJRRD2B6NmpqzI=" defer></script>
+  <script src="/js/main.min.10ef3e80d2e0fbcfa8da2c6c65f728ab4363f47dfc765eee27813e212473c1f7.js" integrity="sha256-EO8&#43;gNLg&#43;8&#43;o2ixsZfcoq0Nj9H38dl7uJ4E&#43;ISRzwfc=" defer></script>
 
 
 </head>
@@ -75,44 +75,304 @@
   <div class="backdrop" aria-hidden="true"></div>
   <header class="site-header">
   <div class="site-header-bg" aria-hidden="true"></div>
+  <div class="site-header-frost" aria-hidden="true"></div>
+  <div class="menu-backdrop" aria-hidden="true"></div>
   <div class="container site-header-inner">
     <a class="wordmark" href="/">Roald Nefs</a>
     <nav class="site-nav" aria-label="Primary">
       
         
-      
         
-          
-          <a href="/posts/" class="nav-link">Blog</a>
         
-      
-        
-          
-          <a href="/videos/" class="nav-link">Videos</a>
+          <button type="button" class="nav-link" data-nav-trigger="blog" aria-expanded="false" aria-controls="nav-blog" aria-current="true">Blog<svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         
       
         
-          
-          <a href="/training/" class="nav-link">Training</a>
+        
+        
+          <button type="button" class="nav-link" data-nav-trigger="videos" aria-expanded="false" aria-controls="nav-videos">Videos<svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         
       
         
-          
-          <a href="/tools/" class="nav-link">Tools</a>
+        
+        
+          <button type="button" class="nav-link" data-nav-trigger="training" aria-expanded="false" aria-controls="nav-training">Training<svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         
       
         
-          
-          <a href="/about/" class="nav-link">About</a>
         
-      
         
-      
-        
-      
+          <button type="button" class="nav-link" data-nav-trigger="about" aria-expanded="false" aria-controls="nav-about">About<svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         
       
     </nav>
+    <div class="nav-panel" data-nav-panel>
+      
+        
+        
+          <div class="nav-block" id="nav-blog" data-nav-block="blog" role="group" aria-label="Blog" inert>
+            <div class="nav-block-main">
+              <div class="nav-cols nav-cols--split nav-cols--blog">
+                <div class="nav-col">
+<div class="nav-head">
+  <p class="nav-label">Latest posts</p>
+  <a class="nav-more" href="/posts/">All posts<svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+</div>
+<ul class="nav-items">
+    <li><a class="nav-item" href="/posts/2026/11/does-an-faq-help-ai-assistants-find-your-blog-post/"><span><span class="nav-item-title">Does an FAQ Help AI Assistants Find Your Blog Post?</span><span class="nav-item-text">November 14, 2026</span></span>
+    </a></li>
+    <li><a class="nav-item" href="/posts/2026/11/slides-as-a-single-html-file/"><span><span class="nav-item-title">Slides as a Single HTML File</span><span class="nav-item-text">November 14, 2026</span></span>
+    </a></li>
+    <li><a class="nav-item" href="/posts/2026/11/a-can-bus-console-in-a-browser-tab/"><span><span class="nav-item-title">A CAN Bus Console in a Browser Tab</span><span class="nav-item-text">November 13, 2026</span></span>
+    </a></li>
+</ul></div><div class="nav-col">
+<div class="nav-head">
+  <p class="nav-label">Topics</p>
+  
+</div>
+<ul class="nav-items">
+    <li><a class="nav-item" href="/categories/ai/"><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg><span><span class="nav-item-title">AI</span></span> <span class="nav-item-count">4<span class="sr-only"> posts</span></span>
+    </a></li>
+    <li><a class="nav-item" href="/categories/hardware-hacking/"><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg><span><span class="nav-item-title">Hardware Hacking</span></span> <span class="nav-item-count">7<span class="sr-only"> posts</span></span>
+    </a></li>
+    <li><a class="nav-item" href="/categories/information-security/"><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg><span><span class="nav-item-title">Information Security</span></span> <span class="nav-item-count">6<span class="sr-only"> posts</span></span>
+    </a></li>
+    <li><a class="nav-item" href="/categories/software-engineering/" aria-current="page"><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg><span><span class="nav-item-title">Software Engineering</span></span> <span class="nav-item-count">6<span class="sr-only"> posts</span></span>
+    </a></li>
+</ul></div>
+              </div>
+              <div class="nav-follow">
+  <span>Follow</span>
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+      <a href="https://github.com/roaldnefs" rel="me noopener" target="_blank" aria-label="GitHub"><svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2c-3.33.73-4.03-1.6-4.03-1.6-.55-1.38-1.33-1.75-1.33-1.75-1.08-.74.08-.73.08-.73 1.2.08 1.83 1.23 1.83 1.23 1.08 1.83 2.8 1.3 3.5 1 .1-.78.42-1.3.77-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.3.47-2.38 1.23-3.22-.12-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.4 11.4 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.92 1.23 3.22 0 4.6-2.8 5.63-5.47 5.92.42.36.82 1.1.82 2.22v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .3"/></svg></a>
+    
+  
+    
+      <a href="https://www.linkedin.com/in/roaldnefs/" rel="me noopener" target="_blank" aria-label="LinkedIn"><svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.8 0 0 .77 0 1.72v20.56C0 23.23.8 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg></a>
+    
+  
+    
+      <a href="https://infosec.exchange/@roald" rel="me noopener" target="_blank" aria-label="Mastodon"><svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.27 5.32c-.36-2.67-2.7-4.78-5.5-5.19C17.3.06 15.48 0 12.14 0h-.03c-3.34 0-4.05.06-4.52.13-2.72.4-5.18 2.3-5.77 5-.28 1.33-.31 2.8-.26 4.15.07 1.95.08 3.89.26 5.83.12 1.28.33 2.56.6 3.82.5 2.33 2.83 4.27 5.11 5.06 2.45.85 5.08.99 7.61.4.28-.06.55-.14.82-.23.6-.2 1.3-.42 1.81-.8a.06.06 0 0 0 .03-.05v-1.76a.05.05 0 0 0-.07-.05c-1.57.37-3.18.56-4.8.56-2.78 0-3.53-1.32-3.74-1.87a5.76 5.76 0 0 1-.33-1.5.05.05 0 0 1 .06-.05c1.55.37 3.13.56 4.72.56.38 0 .76 0 1.14-.01 1.6-.04 3.28-.13 4.85-.43.04 0 .08-.01.11-.02 2.48-.48 4.84-1.97 5.08-5.74.01-.15.04-1.56.04-1.71.01-.53.18-3.74-.03-5.7zm-3.9 9.46h-2.42V8.9c0-1.24-.52-1.87-1.56-1.87-1.15 0-1.72.74-1.72 2.22v3.2h-2.4v-3.2c0-1.47-.58-2.22-1.73-2.22-1.04 0-1.56.63-1.56 1.87v5.88H5.56V8.72c0-1.23.31-2.22.94-2.94.65-.72 1.5-1.1 2.56-1.1 1.22 0 2.15.47 2.77 1.4l.6 1.01.6-1.01c.63-.93 1.55-1.4 2.77-1.4 1.05 0 1.9.38 2.56 1.1.63.72.94 1.71.94 2.94v6.06z"/></svg></a>
+    
+  
+</div>
+
+            </div>
+            <div class="nav-block-aside"><a class="nav-feature" href="/posts/2026/12/the-week-post-quantum-stopped-being-about-quantum/">
+  <span class="nav-feature-media">
+    <img src="/covers/the-week-post-quantum-stopped-being-about-quantum.svg" alt="" width="880" height="380" loading="lazy" draggable="false">
+    
+    <span class="nav-feature-label">Information security</span>
+  </span>
+  <span class="nav-feature-body">
+    <span class="nav-feature-title">The Week Post-Quantum Stopped Being About Quantum</span>
+    <span class="nav-feature-text">AI did not break encryption, but models at Anthropic and OpenAI found weaknesses in some of the algorithms we use today, and it is not public which ones. I go …</span>
+    <span class="nav-feature-action">Read the post<svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+  </span>
+</a></div>
+          </div>
+        
+      
+        
+        
+          <div class="nav-block" id="nav-videos" data-nav-block="videos" role="group" aria-label="Videos" inert>
+            <div class="nav-block-main">
+              <div class="nav-cols">
+                <div class="nav-col">
+<div class="nav-head">
+  <p class="nav-label">Recent talks</p>
+  <a class="nav-more" href="/videos/">All talks<svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+</div>
+<ul class="nav-items">
+    <li><a class="nav-item" href="/videos/#HH47sE9umsA"><span><span class="nav-item-title">Auto&#39;s hacken voor beginners: van keyless entry tot CAN-bus exploits</span><span class="nav-item-text">EHGN, May 2026</span></span>
+    </a></li>
+    <li><a class="nav-item" href="/videos/#ujLLlRNcvJ8"><span><span class="nav-item-title">Revving Up with Java: A Beginner&#39;s Journey into Automotive Hacking</span><span class="nav-item-text">NLJUG, December 2025</span></span>
+    </a></li>
+    <li><a class="nav-item" href="/videos/#ii90UM4S5B0"><span><span class="nav-item-title">Teaching AI to Hunt for Vulnerabilities</span><span class="nav-item-text">pyGrunn and aiGrunn, December 2025</span></span>
+    </a></li>
+    <li><a class="nav-item" href="/videos/#Wnn3krHydwE"><span><span class="nav-item-title">Python on Wheels: Hacking Automotive Systems</span><span class="nav-item-text">pyGrunn and aiGrunn, June 2025</span></span>
+    </a></li>
+</ul></div>
+              </div>
+              <div class="nav-follow">
+  <span>Follow</span>
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+      <a href="https://github.com/roaldnefs" rel="me noopener" target="_blank" aria-label="GitHub"><svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2c-3.33.73-4.03-1.6-4.03-1.6-.55-1.38-1.33-1.75-1.33-1.75-1.08-.74.08-.73.08-.73 1.2.08 1.83 1.23 1.83 1.23 1.08 1.83 2.8 1.3 3.5 1 .1-.78.42-1.3.77-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.3.47-2.38 1.23-3.22-.12-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.4 11.4 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.92 1.23 3.22 0 4.6-2.8 5.63-5.47 5.92.42.36.82 1.1.82 2.22v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .3"/></svg></a>
+    
+  
+    
+      <a href="https://www.linkedin.com/in/roaldnefs/" rel="me noopener" target="_blank" aria-label="LinkedIn"><svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.8 0 0 .77 0 1.72v20.56C0 23.23.8 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg></a>
+    
+  
+    
+      <a href="https://infosec.exchange/@roald" rel="me noopener" target="_blank" aria-label="Mastodon"><svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.27 5.32c-.36-2.67-2.7-4.78-5.5-5.19C17.3.06 15.48 0 12.14 0h-.03c-3.34 0-4.05.06-4.52.13-2.72.4-5.18 2.3-5.77 5-.28 1.33-.31 2.8-.26 4.15.07 1.95.08 3.89.26 5.83.12 1.28.33 2.56.6 3.82.5 2.33 2.83 4.27 5.11 5.06 2.45.85 5.08.99 7.61.4.28-.06.55-.14.82-.23.6-.2 1.3-.42 1.81-.8a.06.06 0 0 0 .03-.05v-1.76a.05.05 0 0 0-.07-.05c-1.57.37-3.18.56-4.8.56-2.78 0-3.53-1.32-3.74-1.87a5.76 5.76 0 0 1-.33-1.5.05.05 0 0 1 .06-.05c1.55.37 3.13.56 4.72.56.38 0 .76 0 1.14-.01 1.6-.04 3.28-.13 4.85-.43.04 0 .08-.01.11-.02 2.48-.48 4.84-1.97 5.08-5.74.01-.15.04-1.56.04-1.71.01-.53.18-3.74-.03-5.7zm-3.9 9.46h-2.42V8.9c0-1.24-.52-1.87-1.56-1.87-1.15 0-1.72.74-1.72 2.22v3.2h-2.4v-3.2c0-1.47-.58-2.22-1.73-2.22-1.04 0-1.56.63-1.56 1.87v5.88H5.56V8.72c0-1.23.31-2.22.94-2.94.65-.72 1.5-1.1 2.56-1.1 1.22 0 2.15.47 2.77 1.4l.6 1.01.6-1.01c.63-.93 1.55-1.4 2.77-1.4 1.05 0 1.9.38 2.56 1.1.63.72.94 1.71.94 2.94v6.06z"/></svg></a>
+    
+  
+</div>
+
+            </div>
+            <div class="nav-block-aside"><a class="nav-feature" href="/videos/#zl8k_aF1VR0">
+  <span class="nav-feature-media">
+    <img src="/images/videos/zl8k_aF1VR0_hu_b177d22f143c185b.webp" alt="" width="880" height="380" loading="lazy" draggable="false">
+    
+    <span class="nav-feature-label">Latest talk</span>
+  </span>
+  <span class="nav-feature-body">
+    <span class="nav-feature-title">--dangerously-skip-permissions</span>
+    <span class="nav-feature-text">Why a coding agent on your laptop has every key you have, and a side-by-side comparison of sandboxing it locally, in Docker, a VM, a CI/CD runner or Kubernetes.</span>
+    <span class="nav-feature-action">Watch the talk<svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+  </span>
+</a></div>
+          </div>
+        
+      
+        
+        
+          <div class="nav-block" id="nav-training" data-nav-block="training" role="group" aria-label="Training" inert>
+            <div class="nav-block-main">
+              <div class="nav-cols nav-cols--split nav-cols--training">
+                <div class="nav-col">
+<div class="nav-head">
+  <p class="nav-label">Workshops</p>
+  <a class="nav-more" href="/training/">All details<svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+</div>
+<ul class="nav-items">
+    <li><a class="nav-item" href="/training/#hands-on-hacking-automotive-systems"><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg><span><span class="nav-item-title">Hacking Automotive Systems</span><span class="nav-item-text">Talk, workshop or Car Hacking Village</span></span>
+    </a></li>
+    <li><a class="nav-item" href="/training/#hands-on-hardware-hacking"><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg><span><span class="nav-item-title">Hardware Hacking</span><span class="nav-item-text">Talk, half day or full day</span></span>
+    </a></li>
+</ul></div><div class="nav-col">
+<div class="nav-head">
+  <p class="nav-label">Playground</p>
+  <a class="nav-more" href="/playground/">All exercises<svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+</div>
+<ul class="nav-items">
+    <li><a class="nav-item" href="/playground/virtual-cluster/"><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg><span><span class="nav-item-title">Hack the Virtual Cluster</span><span class="nav-item-text">16 CAN bus and UDS challenges</span></span>
+    </a></li>
+    <li><a class="nav-item" href="/playground/pretext/"><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg><span><span class="nav-item-title">Write the Pretext</span><span class="nav-item-text">Social engineering exercise</span></span>
+    </a></li>
+    <li><a class="nav-item" href="/playground/think-like-an-attacker/"><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19h8"/><path d="m4 17 6-6-6-6"/></svg><span><span class="nav-item-title">Think Like an Attacker</span><span class="nav-item-text">Two-hour workshop for developers</span></span>
+    </a></li>
+</ul></div>
+              </div>
+              <div class="nav-follow">
+  <span>Follow</span>
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+      <a href="https://github.com/roaldnefs" rel="me noopener" target="_blank" aria-label="GitHub"><svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2c-3.33.73-4.03-1.6-4.03-1.6-.55-1.38-1.33-1.75-1.33-1.75-1.08-.74.08-.73.08-.73 1.2.08 1.83 1.23 1.83 1.23 1.08 1.83 2.8 1.3 3.5 1 .1-.78.42-1.3.77-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.3.47-2.38 1.23-3.22-.12-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.4 11.4 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.92 1.23 3.22 0 4.6-2.8 5.63-5.47 5.92.42.36.82 1.1.82 2.22v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .3"/></svg></a>
+    
+  
+    
+      <a href="https://www.linkedin.com/in/roaldnefs/" rel="me noopener" target="_blank" aria-label="LinkedIn"><svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.8 0 0 .77 0 1.72v20.56C0 23.23.8 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg></a>
+    
+  
+    
+      <a href="https://infosec.exchange/@roald" rel="me noopener" target="_blank" aria-label="Mastodon"><svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.27 5.32c-.36-2.67-2.7-4.78-5.5-5.19C17.3.06 15.48 0 12.14 0h-.03c-3.34 0-4.05.06-4.52.13-2.72.4-5.18 2.3-5.77 5-.28 1.33-.31 2.8-.26 4.15.07 1.95.08 3.89.26 5.83.12 1.28.33 2.56.6 3.82.5 2.33 2.83 4.27 5.11 5.06 2.45.85 5.08.99 7.61.4.28-.06.55-.14.82-.23.6-.2 1.3-.42 1.81-.8a.06.06 0 0 0 .03-.05v-1.76a.05.05 0 0 0-.07-.05c-1.57.37-3.18.56-4.8.56-2.78 0-3.53-1.32-3.74-1.87a5.76 5.76 0 0 1-.33-1.5.05.05 0 0 1 .06-.05c1.55.37 3.13.56 4.72.56.38 0 .76 0 1.14-.01 1.6-.04 3.28-.13 4.85-.43.04 0 .08-.01.11-.02 2.48-.48 4.84-1.97 5.08-5.74.01-.15.04-1.56.04-1.71.01-.53.18-3.74-.03-5.7zm-3.9 9.46h-2.42V8.9c0-1.24-.52-1.87-1.56-1.87-1.15 0-1.72.74-1.72 2.22v3.2h-2.4v-3.2c0-1.47-.58-2.22-1.73-2.22-1.04 0-1.56.63-1.56 1.87v5.88H5.56V8.72c0-1.23.31-2.22.94-2.94.65-.72 1.5-1.1 2.56-1.1 1.22 0 2.15.47 2.77 1.4l.6 1.01.6-1.01c.63-.93 1.55-1.4 2.77-1.4 1.05 0 1.9.38 2.56 1.1.63.72.94 1.71.94 2.94v6.06z"/></svg></a>
+    
+  
+</div>
+
+            </div>
+            <div class="nav-block-aside"><a class="nav-feature" href="/training/">
+  <span class="nav-feature-media">
+    <img src="/images/training/car-hacking-village-cluster_hu_46e052db7a878e76.webp" alt="" width="880" height="380" loading="lazy" draggable="false">
+    <span class="nav-feature-credit">Photo: DLH</span>
+    <span class="nav-feature-label">Training</span>
+  </span>
+  <span class="nav-feature-body">
+    <span class="nav-feature-title">From a one-hour talk to a full day in the lab</span>
+    <span class="nav-feature-text">For conferences, meetups, and internal training days, on-site in the Netherlands and across Europe.</span>
+    <span class="nav-feature-action">See the training<svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+  </span>
+</a></div>
+          </div>
+        
+      
+        
+        
+          <div class="nav-block" id="nav-about" data-nav-block="about" role="group" aria-label="About" inert>
+            <div class="nav-block-main">
+              <div class="nav-cols">
+                <div class="nav-col">
+<ul class="nav-items">
+    <li><a class="nav-item" href="/about/"><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span><span class="nav-item-title">About me</span><span class="nav-item-text">CTO at Warpnet and Enlite</span></span>
+    </a></li>
+    <li><a class="nav-item" href="/about/#community"><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg><span><span class="nav-item-title">Community</span><span class="nav-item-text">BSides Groningen, BSides Amsterdam and Cloud Native Groningen</span></span>
+    </a></li>
+    <li><a class="nav-item" href="/tools/"><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg><span><span class="nav-item-title">Tools</span><span class="nav-item-text">Hardware for car, RF and USB hacking</span></span>
+    </a></li>
+    <li><a class="nav-item" href="/about/#get-in-touch"><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg><span><span class="nav-item-title">Get in touch</span><span class="nav-item-text">Email, LinkedIn, Mastodon or GitHub</span></span>
+    </a></li>
+</ul></div>
+              </div>
+              <div class="nav-follow">
+  <span>Follow</span>
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+      <a href="https://github.com/roaldnefs" rel="me noopener" target="_blank" aria-label="GitHub"><svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2c-3.33.73-4.03-1.6-4.03-1.6-.55-1.38-1.33-1.75-1.33-1.75-1.08-.74.08-.73.08-.73 1.2.08 1.83 1.23 1.83 1.23 1.08 1.83 2.8 1.3 3.5 1 .1-.78.42-1.3.77-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.3.47-2.38 1.23-3.22-.12-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.4 11.4 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.92 1.23 3.22 0 4.6-2.8 5.63-5.47 5.92.42.36.82 1.1.82 2.22v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .3"/></svg></a>
+    
+  
+    
+      <a href="https://www.linkedin.com/in/roaldnefs/" rel="me noopener" target="_blank" aria-label="LinkedIn"><svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.8 0 0 .77 0 1.72v20.56C0 23.23.8 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg></a>
+    
+  
+    
+      <a href="https://infosec.exchange/@roald" rel="me noopener" target="_blank" aria-label="Mastodon"><svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.27 5.32c-.36-2.67-2.7-4.78-5.5-5.19C17.3.06 15.48 0 12.14 0h-.03c-3.34 0-4.05.06-4.52.13-2.72.4-5.18 2.3-5.77 5-.28 1.33-.31 2.8-.26 4.15.07 1.95.08 3.89.26 5.83.12 1.28.33 2.56.6 3.82.5 2.33 2.83 4.27 5.11 5.06 2.45.85 5.08.99 7.61.4.28-.06.55-.14.82-.23.6-.2 1.3-.42 1.81-.8a.06.06 0 0 0 .03-.05v-1.76a.05.05 0 0 0-.07-.05c-1.57.37-3.18.56-4.8.56-2.78 0-3.53-1.32-3.74-1.87a5.76 5.76 0 0 1-.33-1.5.05.05 0 0 1 .06-.05c1.55.37 3.13.56 4.72.56.38 0 .76 0 1.14-.01 1.6-.04 3.28-.13 4.85-.43.04 0 .08-.01.11-.02 2.48-.48 4.84-1.97 5.08-5.74.01-.15.04-1.56.04-1.71.01-.53.18-3.74-.03-5.7zm-3.9 9.46h-2.42V8.9c0-1.24-.52-1.87-1.56-1.87-1.15 0-1.72.74-1.72 2.22v3.2h-2.4v-3.2c0-1.47-.58-2.22-1.73-2.22-1.04 0-1.56.63-1.56 1.87v5.88H5.56V8.72c0-1.23.31-2.22.94-2.94.65-.72 1.5-1.1 2.56-1.1 1.22 0 2.15.47 2.77 1.4l.6 1.01.6-1.01c.63-.93 1.55-1.4 2.77-1.4 1.05 0 1.9.38 2.56 1.1.63.72.94 1.71.94 2.94v6.06z"/></svg></a>
+    
+  
+</div>
+
+            </div>
+            <div class="nav-block-aside"><a class="nav-feature" href="https://roaldnefs.github.io/car-hacking-village/" rel="noopener" target="_blank">
+  <span class="nav-feature-media">
+    <img src="/images/training/car-hacking-village-bsides-luxembourg-2026_hu_d7bd4e055d925e7f.webp" alt="" width="880" height="380" loading="lazy" draggable="false">
+    <span class="nav-feature-credit">Photo: DLH</span>
+    <span class="nav-feature-label">Community</span>
+  </span>
+  <span class="nav-feature-body">
+    <span class="nav-feature-title">Car Hacking Village</span>
+    <span class="nav-feature-text">A drop-in conference booth with rotating demos and try-it-yourself stations.</span>
+    <span class="nav-feature-action">Visit the village<svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+  </span>
+</a></div>
+          </div>
+        
+      
+    </div>
     <div class="site-header-actions">
       <a class="btn header-cta" href="/training/#book-a-session">Book a workshop</a>
       <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Menu">
@@ -120,75 +380,214 @@
       </button>
     </div>
   </div>
-  <div class="menu" id="menu">
-    <nav class="menu-links" aria-label="Menu">
+  <nav class="menu" id="menu" aria-label="Menu">
+    
       
         
-          
-          <a href="/">Home<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <div class="menu-item" style="--i: 0">
         
+          <button type="button" class="menu-row" data-menu-trigger aria-expanded="false" aria-controls="menu-blog" aria-current="true">Blog<svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="menu-sub" id="menu-blog" inert>
+            <div class="menu-sub-clip">
+              <div class="menu-sub-inner">
+                <div class="menu-group">
+<div class="nav-head">
+  <p class="nav-label">Latest posts</p>
+  <a class="nav-more" href="/posts/">All posts<svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+</div>
+<ul class="nav-items">
+    <li><a class="nav-item" href="/posts/2026/11/does-an-faq-help-ai-assistants-find-your-blog-post/"><span><span class="nav-item-title">Does an FAQ Help AI Assistants Find Your Blog Post?</span><span class="nav-item-text">November 14, 2026</span></span>
+    </a></li>
+    <li><a class="nav-item" href="/posts/2026/11/slides-as-a-single-html-file/"><span><span class="nav-item-title">Slides as a Single HTML File</span><span class="nav-item-text">November 14, 2026</span></span>
+    </a></li>
+    <li><a class="nav-item" href="/posts/2026/11/a-can-bus-console-in-a-browser-tab/"><span><span class="nav-item-title">A CAN Bus Console in a Browser Tab</span><span class="nav-item-text">November 13, 2026</span></span>
+    </a></li>
+</ul></div><div class="menu-group">
+<div class="nav-head">
+  <p class="nav-label">Topics</p>
+  
+</div>
+<ul class="nav-items">
+    <li><a class="nav-item" href="/categories/ai/"><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg><span><span class="nav-item-title">AI</span></span> <span class="nav-item-count">4<span class="sr-only"> posts</span></span>
+    </a></li>
+    <li><a class="nav-item" href="/categories/hardware-hacking/"><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg><span><span class="nav-item-title">Hardware Hacking</span></span> <span class="nav-item-count">7<span class="sr-only"> posts</span></span>
+    </a></li>
+    <li><a class="nav-item" href="/categories/information-security/"><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg><span><span class="nav-item-title">Information Security</span></span> <span class="nav-item-count">6<span class="sr-only"> posts</span></span>
+    </a></li>
+    <li><a class="nav-item" href="/categories/software-engineering/" aria-current="page"><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg><span><span class="nav-item-title">Software Engineering</span></span> <span class="nav-item-count">6<span class="sr-only"> posts</span></span>
+    </a></li>
+</ul></div>
+                <a class="nav-feature" href="/posts/2026/12/the-week-post-quantum-stopped-being-about-quantum/">
+  <span class="nav-feature-media">
+    <img src="/covers/the-week-post-quantum-stopped-being-about-quantum.svg" alt="" width="880" height="380" loading="lazy" draggable="false">
+    
+    <span class="nav-feature-label">Information security</span>
+  </span>
+  <span class="nav-feature-body">
+    <span class="nav-feature-title">The Week Post-Quantum Stopped Being About Quantum</span>
+    <span class="nav-feature-text">AI did not break encryption, but models at Anthropic and OpenAI found weaknesses in some of the algorithms we use today, and it is not public which ones. I go …</span>
+    <span class="nav-feature-action">Read the post<svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+  </span>
+</a>
+              </div>
+            </div>
+          </div>
+        
+      </div>
+    
       
         
-          
-          <a href="/posts/">Blog<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <div class="menu-item" style="--i: 1">
         
+          <button type="button" class="menu-row" data-menu-trigger aria-expanded="false" aria-controls="menu-videos">Videos<svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="menu-sub" id="menu-videos" inert>
+            <div class="menu-sub-clip">
+              <div class="menu-sub-inner">
+                <div class="menu-group">
+<div class="nav-head">
+  <p class="nav-label">Recent talks</p>
+  <a class="nav-more" href="/videos/">All talks<svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+</div>
+<ul class="nav-items">
+    <li><a class="nav-item" href="/videos/#HH47sE9umsA"><span><span class="nav-item-title">Auto&#39;s hacken voor beginners: van keyless entry tot CAN-bus exploits</span><span class="nav-item-text">EHGN, May 2026</span></span>
+    </a></li>
+    <li><a class="nav-item" href="/videos/#ujLLlRNcvJ8"><span><span class="nav-item-title">Revving Up with Java: A Beginner&#39;s Journey into Automotive Hacking</span><span class="nav-item-text">NLJUG, December 2025</span></span>
+    </a></li>
+    <li><a class="nav-item" href="/videos/#ii90UM4S5B0"><span><span class="nav-item-title">Teaching AI to Hunt for Vulnerabilities</span><span class="nav-item-text">pyGrunn and aiGrunn, December 2025</span></span>
+    </a></li>
+    <li><a class="nav-item" href="/videos/#Wnn3krHydwE"><span><span class="nav-item-title">Python on Wheels: Hacking Automotive Systems</span><span class="nav-item-text">pyGrunn and aiGrunn, June 2025</span></span>
+    </a></li>
+</ul></div>
+                <a class="nav-feature" href="/videos/#zl8k_aF1VR0">
+  <span class="nav-feature-media">
+    <img src="/images/videos/zl8k_aF1VR0_hu_b177d22f143c185b.webp" alt="" width="880" height="380" loading="lazy" draggable="false">
+    
+    <span class="nav-feature-label">Latest talk</span>
+  </span>
+  <span class="nav-feature-body">
+    <span class="nav-feature-title">--dangerously-skip-permissions</span>
+    <span class="nav-feature-text">Why a coding agent on your laptop has every key you have, and a side-by-side comparison of sandboxing it locally, in Docker, a VM, a CI/CD runner or Kubernetes.</span>
+    <span class="nav-feature-action">Watch the talk<svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+  </span>
+</a>
+              </div>
+            </div>
+          </div>
+        
+      </div>
+    
       
         
-          
-          <a href="/videos/">Videos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <div class="menu-item" style="--i: 2">
         
+          <button type="button" class="menu-row" data-menu-trigger aria-expanded="false" aria-controls="menu-training">Training<svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="menu-sub" id="menu-training" inert>
+            <div class="menu-sub-clip">
+              <div class="menu-sub-inner">
+                <div class="menu-group">
+<div class="nav-head">
+  <p class="nav-label">Workshops</p>
+  <a class="nav-more" href="/training/">All details<svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+</div>
+<ul class="nav-items">
+    <li><a class="nav-item" href="/training/#hands-on-hacking-automotive-systems"><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg><span><span class="nav-item-title">Hacking Automotive Systems</span><span class="nav-item-text">Talk, workshop or Car Hacking Village</span></span>
+    </a></li>
+    <li><a class="nav-item" href="/training/#hands-on-hardware-hacking"><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg><span><span class="nav-item-title">Hardware Hacking</span><span class="nav-item-text">Talk, half day or full day</span></span>
+    </a></li>
+</ul></div><div class="menu-group">
+<div class="nav-head">
+  <p class="nav-label">Playground</p>
+  <a class="nav-more" href="/playground/">All exercises<svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+</div>
+<ul class="nav-items">
+    <li><a class="nav-item" href="/playground/virtual-cluster/"><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg><span><span class="nav-item-title">Hack the Virtual Cluster</span><span class="nav-item-text">16 CAN bus and UDS challenges</span></span>
+    </a></li>
+    <li><a class="nav-item" href="/playground/pretext/"><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg><span><span class="nav-item-title">Write the Pretext</span><span class="nav-item-text">Social engineering exercise</span></span>
+    </a></li>
+    <li><a class="nav-item" href="/playground/think-like-an-attacker/"><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19h8"/><path d="m4 17 6-6-6-6"/></svg><span><span class="nav-item-title">Think Like an Attacker</span><span class="nav-item-text">Two-hour workshop for developers</span></span>
+    </a></li>
+</ul></div>
+                <a class="nav-feature" href="/training/">
+  <span class="nav-feature-media">
+    <img src="/images/training/car-hacking-village-cluster_hu_46e052db7a878e76.webp" alt="" width="880" height="380" loading="lazy" draggable="false">
+    <span class="nav-feature-credit">Photo: DLH</span>
+    <span class="nav-feature-label">Training</span>
+  </span>
+  <span class="nav-feature-body">
+    <span class="nav-feature-title">From a one-hour talk to a full day in the lab</span>
+    <span class="nav-feature-text">For conferences, meetups, and internal training days, on-site in the Netherlands and across Europe.</span>
+    <span class="nav-feature-action">See the training<svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+  </span>
+</a>
+              </div>
+            </div>
+          </div>
+        
+      </div>
+    
       
         
-          
-          <a href="/training/">Training<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <div class="menu-item" style="--i: 3">
         
-      
+          <button type="button" class="menu-row" data-menu-trigger aria-expanded="false" aria-controls="menu-about">About<svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="menu-sub" id="menu-about" inert>
+            <div class="menu-sub-clip">
+              <div class="menu-sub-inner">
+                <div class="menu-group">
+<ul class="nav-items">
+    <li><a class="nav-item" href="/about/"><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span><span class="nav-item-title">About me</span><span class="nav-item-text">CTO at Warpnet and Enlite</span></span>
+    </a></li>
+    <li><a class="nav-item" href="/about/#community"><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg><span><span class="nav-item-title">Community</span><span class="nav-item-text">BSides Groningen, BSides Amsterdam and Cloud Native Groningen</span></span>
+    </a></li>
+    <li><a class="nav-item" href="/tools/"><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg><span><span class="nav-item-title">Tools</span><span class="nav-item-text">Hardware for car, RF and USB hacking</span></span>
+    </a></li>
+    <li><a class="nav-item" href="/about/#get-in-touch"><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg><span><span class="nav-item-title">Get in touch</span><span class="nav-item-text">Email, LinkedIn, Mastodon or GitHub</span></span>
+    </a></li>
+</ul></div>
+                <a class="nav-feature" href="https://roaldnefs.github.io/car-hacking-village/" rel="noopener" target="_blank">
+  <span class="nav-feature-media">
+    <img src="/images/training/car-hacking-village-bsides-luxembourg-2026_hu_d7bd4e055d925e7f.webp" alt="" width="880" height="380" loading="lazy" draggable="false">
+    <span class="nav-feature-credit">Photo: DLH</span>
+    <span class="nav-feature-label">Community</span>
+  </span>
+  <span class="nav-feature-body">
+    <span class="nav-feature-title">Car Hacking Village</span>
+    <span class="nav-feature-text">A drop-in conference booth with rotating demos and try-it-yourself stations.</span>
+    <span class="nav-feature-action">Visit the village<svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+  </span>
+</a>
+              </div>
+            </div>
+          </div>
         
-          
-          <a href="/tools/">Tools<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
-        
-      
-        
-          
-          <a href="/about/">About<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
-        
-      
-        
-      
-        
-      
-        
-      
-    </nav>
-    <div class="menu-follow">
-      <span>Follow</span>
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-          <a href="https://github.com/roaldnefs" rel="me noopener" target="_blank" aria-label="GitHub"><svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2c-3.33.73-4.03-1.6-4.03-1.6-.55-1.38-1.33-1.75-1.33-1.75-1.08-.74.08-.73.08-.73 1.2.08 1.83 1.23 1.83 1.23 1.08 1.83 2.8 1.3 3.5 1 .1-.78.42-1.3.77-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.3.47-2.38 1.23-3.22-.12-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.4 11.4 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.92 1.23 3.22 0 4.6-2.8 5.63-5.47 5.92.42.36.82 1.1.82 2.22v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .3"/></svg></a>
-        
-      
-        
-          <a href="https://www.linkedin.com/in/roaldnefs/" rel="me noopener" target="_blank" aria-label="LinkedIn"><svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.8 0 0 .77 0 1.72v20.56C0 23.23.8 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg></a>
-        
-      
-        
-          <a href="https://infosec.exchange/@roald" rel="me noopener" target="_blank" aria-label="Mastodon"><svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.27 5.32c-.36-2.67-2.7-4.78-5.5-5.19C17.3.06 15.48 0 12.14 0h-.03c-3.34 0-4.05.06-4.52.13-2.72.4-5.18 2.3-5.77 5-.28 1.33-.31 2.8-.26 4.15.07 1.95.08 3.89.26 5.83.12 1.28.33 2.56.6 3.82.5 2.33 2.83 4.27 5.11 5.06 2.45.85 5.08.99 7.61.4.28-.06.55-.14.82-.23.6-.2 1.3-.42 1.81-.8a.06.06 0 0 0 .03-.05v-1.76a.05.05 0 0 0-.07-.05c-1.57.37-3.18.56-4.8.56-2.78 0-3.53-1.32-3.74-1.87a5.76 5.76 0 0 1-.33-1.5.05.05 0 0 1 .06-.05c1.55.37 3.13.56 4.72.56.38 0 .76 0 1.14-.01 1.6-.04 3.28-.13 4.85-.43.04 0 .08-.01.11-.02 2.48-.48 4.84-1.97 5.08-5.74.01-.15.04-1.56.04-1.71.01-.53.18-3.74-.03-5.7zm-3.9 9.46h-2.42V8.9c0-1.24-.52-1.87-1.56-1.87-1.15 0-1.72.74-1.72 2.22v3.2h-2.4v-3.2c0-1.47-.58-2.22-1.73-2.22-1.04 0-1.56.63-1.56 1.87v5.88H5.56V8.72c0-1.23.31-2.22.94-2.94.65-.72 1.5-1.1 2.56-1.1 1.22 0 2.15.47 2.77 1.4l.6 1.01.6-1.01c.63-.93 1.55-1.4 2.77-1.4 1.05 0 1.9.38 2.56 1.1.63.72.94 1.71.94 2.94v6.06z"/></svg></a>
-        
-      
-    </div>
-  </div>
+      </div>
+    
+    <div class="menu-item menu-item--last" style="--i: 4"><div class="nav-follow">
+  <span>Follow</span>
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+      <a href="https://github.com/roaldnefs" rel="me noopener" target="_blank" aria-label="GitHub"><svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2c-3.33.73-4.03-1.6-4.03-1.6-.55-1.38-1.33-1.75-1.33-1.75-1.08-.74.08-.73.08-.73 1.2.08 1.83 1.23 1.83 1.23 1.08 1.83 2.8 1.3 3.5 1 .1-.78.42-1.3.77-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.3.47-2.38 1.23-3.22-.12-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.4 11.4 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.92 1.23 3.22 0 4.6-2.8 5.63-5.47 5.92.42.36.82 1.1.82 2.22v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .3"/></svg></a>
+    
+  
+    
+      <a href="https://www.linkedin.com/in/roaldnefs/" rel="me noopener" target="_blank" aria-label="LinkedIn"><svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.8 0 0 .77 0 1.72v20.56C0 23.23.8 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg></a>
+    
+  
+    
+      <a href="https://infosec.exchange/@roald" rel="me noopener" target="_blank" aria-label="Mastodon"><svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.27 5.32c-.36-2.67-2.7-4.78-5.5-5.19C17.3.06 15.48 0 12.14 0h-.03c-3.34 0-4.05.06-4.52.13-2.72.4-5.18 2.3-5.77 5-.28 1.33-.31 2.8-.26 4.15.07 1.95.08 3.89.26 5.83.12 1.28.33 2.56.6 3.82.5 2.33 2.83 4.27 5.11 5.06 2.45.85 5.08.99 7.61.4.28-.06.55-.14.82-.23.6-.2 1.3-.42 1.81-.8a.06.06 0 0 0 .03-.05v-1.76a.05.05 0 0 0-.07-.05c-1.57.37-3.18.56-4.8.56-2.78 0-3.53-1.32-3.74-1.87a5.76 5.76 0 0 1-.33-1.5.05.05 0 0 1 .06-.05c1.55.37 3.13.56 4.72.56.38 0 .76 0 1.14-.01 1.6-.04 3.28-.13 4.85-.43.04 0 .08-.01.11-.02 2.48-.48 4.84-1.97 5.08-5.74.01-.15.04-1.56.04-1.71.01-.53.18-3.74-.03-5.7zm-3.9 9.46h-2.42V8.9c0-1.24-.52-1.87-1.56-1.87-1.15 0-1.72.74-1.72 2.22v3.2h-2.4v-3.2c0-1.47-.58-2.22-1.73-2.22-1.04 0-1.56.63-1.56 1.87v5.88H5.56V8.72c0-1.23.31-2.22.94-2.94.65-.72 1.5-1.1 2.56-1.1 1.22 0 2.15.47 2.77 1.4l.6 1.01.6-1.01c.63-.93 1.55-1.4 2.77-1.4 1.05 0 1.9.38 2.56 1.1.63.72.94 1.71.94 2.94v6.06z"/></svg></a>
+    
+  
+</div>
+</div>
+  </nav>
 </header>
 
   <main id="main">
@@ -360,10 +759,6 @@
           
         
           
-        
-          
-        
-          
             <li><a href="https://github.com/roaldnefs" rel="me noopener" target="_blank"><svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2c-3.33.73-4.03-1.6-4.03-1.6-.55-1.38-1.33-1.75-1.33-1.75-1.08-.74.08-.73.08-.73 1.2.08 1.83 1.23 1.83 1.23 1.08 1.83 2.8 1.3 3.5 1 .1-.78.42-1.3.77-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.3.47-2.38 1.23-3.22-.12-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.4 11.4 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.92 1.23 3.22 0 4.6-2.8 5.63-5.47 5.92.42.36.82 1.1.82 2.22v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .3"/></svg><span>GitHub</span></a></li>
           
         
@@ -384,30 +779,29 @@
         <ul class="footer-links">
           
             
-          
-            
               
               <li><a href="/posts/">Blog</a></li>
+              
             
           
             
               
               <li><a href="/videos/">Videos</a></li>
+              
             
           
             
               
               <li><a href="/training/">Training</a></li>
-            
-          
-            
               
-              <li><a href="/tools/">Tools</a></li>
             
           
             
               
               <li><a href="/about/">About</a></li>
+              
+                <li><a href="/tools/">Tools</a></li>
+              
             
           
             
