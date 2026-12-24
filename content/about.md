@@ -1,11 +1,11 @@
 ---
 title: About Roald Nefs
 layout: about
-description: Roald Nefs is CTO at Warpnet and Enlite, a software engineer working across security, platform engineering, and AI, and a co-organizer of BSides Groningen.
+description: Roald Nefs is CTO at Warpnet and Enlite, working on resilience across security, platform engineering, and AI, and a co-organizer of BSides Groningen.
 # The page is built from the fields below by layouts/_default/about.html, and its
 # Markdown version by layouts/_default/about.md. Text fields are Markdown.
 lede:
-  - I build software, secure it, and take hardware apart to see how it works.
+  - I build software, break it, and work on what makes it hold up.
   - I'm a software engineer with over ten years of experience in security and platform engineering, and CTO at two companies.
 portrait:
   image: images/authors/roald-nefs-avatar.webp
@@ -23,11 +23,11 @@ sections:
   - title: Background
     style: split
     text: |
-      I build things every day, and my other job is breaking into them. At [Enlite](https://enlite.nl) we build secure and effective software; at [Warpnet](https://warpnet.nl) we secure technology, from code and cloud to hardware.
+      I build things every day, and my other job is breaking into them. The two meet in resilience: knowing how something fails, so it can take a hit and recover. At [Enlite](https://enlite.nl) we build secure and effective software; at [Warpnet](https://warpnet.nl) we secure technology, from code and cloud to hardware.
 
-      Over the past decade I've worked on software engineering, security, and platform engineering at organizations like [DUO](https://duo.nl/), [KPN](https://www.kpn.com/), [CJIB](https://www.cjib.nl/), and [DICTU](https://www.dictu.nl/). My early talks were about site reliability engineering: running production systems, and learning from failure when they break.
+      Over the past decade I've worked on software engineering, security, and platform engineering at organizations like [DUO](https://duo.nl/), [KPN](https://www.kpn.com/), [CJIB](https://www.cjib.nl/), and [DICTU](https://www.dictu.nl/). My early talks at DUO and KPN were about reliability: keeping production systems running, and learning from failure when they break.
 
-      These days I'm as likely to be looking at a CAN bus or a coding agent. I share what I learn along the way: on [this blog](/posts/), in [talks](/videos/), and in [hands-on workshops](/training/).
+      The question stayed the same, but these days I'm as likely to ask it about a CAN bus or a coding agent. I share what I learn along the way: on [this blog](/posts/), in [talks](/videos/), and in [hands-on workshops](/training/).
     image: images/training/car-hacking-village-bsides-luxembourg-2026.jpeg
     size: 1200x900
     anchor: Top
@@ -38,7 +38,7 @@ sections:
     text: CTO at two companies in the Netherlands.
   - title: What I work on
     style: list
-    text: Find out how it works, then find out how it breaks.
+    text: "One question in different fields: what happens when it fails?"
     items:
       - name: Automotive security
         text: Reading, spoofing, and replaying CAN traffic
@@ -60,7 +60,7 @@ sections:
         url: /playground/think-like-an-attacker/
   - title: Speaking
     style: list
-    text: A few recent talks. See [all sessions](/training/#past-sessions) or [watch the recordings](/videos/).
+    text: A selection of talks. See [all sessions](/training/#past-sessions) or [watch the recordings](/videos/).
     items:
       - name: "--dangerously-skip-permissions"
         text: aiGrunn, 2026
@@ -74,6 +74,12 @@ sections:
       - name: Python on Wheels
         text: PyGrunn, 2025
         url: /videos/#Wnn3krHydwE
+      - name: Site Reliability Engineering
+        text: KPN, 2021, slides
+        url: /slides/Site_Reliability_Engineering_KPN.pdf
+      - name: Learning from Failure
+        text: DUO, 2019, slides
+        url: /slides/Learning_from_Failure.pdf
   - title: Community
     style: list
     text: Grassroots events for the curious, the technical, and the occasionally reckless.

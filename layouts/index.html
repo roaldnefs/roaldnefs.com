@@ -53,6 +53,18 @@
   </section>
 {{ end }}
 
+{{ with .Params.quote }}
+  {{ $text := .text }}
+  {{ with site.GetPage (printf "/posts/%s" .post) }}
+    <figure class="container quote">
+      <blockquote><p>{{ $text }}</p></blockquote>
+      <figcaption>From <a href="{{ .RelPermalink }}">{{ .Title }}</a></figcaption>
+    </figure>
+  {{ else }}
+    {{ errorf "content/_index.md: no post %q" .post }}
+  {{ end }}
+{{ end }}
+
 {{ with .Params.themes }}
   <section class="band">
     <div class="container">
@@ -72,7 +84,7 @@
               <div class="tour-text">
                 <span class="tour-number" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
                 <h3>{{ .title }}</h3>
-                <p>{{ .text }}</p>
+                <p>{{ .text | markdownify }}</p>
                 <ul>
                   {{ range .posts }}
                     {{ with site.GetPage (printf "/posts/%s" .) }}
@@ -101,11 +113,13 @@
     <h2 class="section-title">{{ .title }}</h2>
     <ul>
       {{ $icons := dict "ai" "sparkles" "hardware-hacking" "cpu" "information-security" "shield" "software-engineering" "code" }}
+      {{ $questions := .questions }}
       {{ range site.Taxonomies.categories.Alphabetical }}
         <li>
           <a href="{{ .Page.RelPermalink }}">
             {{ with index $icons (urlize .Page.Title) }}{{ partial "icon.html" . }}{{ end }}
             <span class="topics-name">{{ .Page.Title }}</span>
+            {{ with index $questions (urlize .Page.Title) }}<span class="topics-question">{{ . }}</span>{{ end }}
             <span class="topics-count">{{ .Count }} {{ cond (eq .Count 1) "post" "posts" }}</span>
           </a>
         </li>

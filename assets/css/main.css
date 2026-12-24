@@ -1596,6 +1596,52 @@ button {
   }
 }
 
+/* A sentence from a post, on its own */
+.quote {
+  padding-top: 6rem;
+  text-align: center;
+}
+
+.quote blockquote {
+  margin: 0;
+}
+
+.quote p {
+  max-width: 46rem;
+  margin-inline: auto;
+  color: #fff;
+  font-size: clamp(1.75rem, 4.4vw, 3.25rem);
+  font-weight: 300;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.quote figcaption {
+  margin-top: 1.5rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.quote figcaption a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.28);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 0.15s;
+}
+
+.quote figcaption a:hover {
+  color: var(--primary);
+}
+
+@media (min-width: 1024px) {
+  .quote {
+    padding-top: 10rem;
+  }
+}
+
 .band {
   margin-top: 6rem;
   padding-block: 5rem;
@@ -1863,8 +1909,16 @@ button {
   font-weight: 400;
 }
 
-.topics-count {
+.topics-question {
   margin-top: 0.375rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.topics-count {
+  margin-top: 0.625rem;
   color: var(--muted);
   font-size: 0.75rem;
   font-weight: 400;
